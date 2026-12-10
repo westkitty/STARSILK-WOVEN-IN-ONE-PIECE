@@ -1,0 +1,14 @@
+import {mkdir,cp,readFile,writeFile,rm} from 'node:fs/promises';
+import {resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const out=resolve(root,'dist-pages');
+await rm(out,{recursive:true,force:true});
+await mkdir(resolve(out,'vendor'),{recursive:true});
+for(const name of ['index.html','styles.css','app.js','.nojekyll','LICENSE','src']) await cp(resolve(root,name),resolve(out,name),{recursive:true});
+for(const name of ['three.module.js','three.core.js']) await cp(resolve(root,'node_modules/three/build',name),resolve(out,'vendor',name));
+await cp(resolve(root,'node_modules/three/examples/jsm/controls/OrbitControls.js'),resolve(out,'vendor/OrbitControls.js'));
+await cp(resolve(root,'node_modules/three/LICENSE'),resolve(out,'vendor/THREE-LICENSE.txt'));
+const pkg=JSON.parse(await readFile(resolve(root,'package.json'),'utf8'));
+await writeFile(resolve(out,'build.json'),JSON.stringify({project:pkg.name,version:pkg.version,commit:process.env.GITHUB_SHA||'local',three:pkg.dependencies.three},null,2));
+console.log('Built complete static application in dist-pages; relative asset paths, no runtime CDN.');

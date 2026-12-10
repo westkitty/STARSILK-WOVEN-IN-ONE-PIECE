@@ -1,28 +1,70 @@
-# Deploy with GitHub Pages
+# Build and deploy Woven in One Piece
 
-## Enable the workflow source
+## Production artifact
 
-1. Open **Settings → Pages** for the repository. Under **Build and deployment → Source**, select **GitHub Actions**. The repository must be eligible for Pages and have Actions enabled.
-2. Check **Settings → Environments → github-pages**. GitHub can create it during the first deployment. If you manage environment protection rules, allow deployments from the configured default branch and satisfy any required approvals.
-3. Push to the configured default branch, or open **Actions → Deploy GitHub Pages → Run workflow**, choose the default branch, and run it.
+`npm run build` executes `scripts/build.mjs` and recreates `dist-pages/` from an explicit allowlist:
 
-GitHub's trigger filter accepts branch pushes, then the build job compares the event ref with the repository's current configured default branch. Other branch pushes and manual runs selected on other branches skip build and deploy. Tag pushes do not trigger deployment. The independent validation workflow checks pushes and pull requests. The workflow file supplies the automation. The publishing source and environment settings are managed per repository.
+| Output | Purpose |
+| --- | --- |
+| `index.html`, `styles.css`, `app.js`, `.nojekyll` | Entry shell and application lifecycle. |
+| `src/` | All application modules, including simulation, textile, renderer, environments, storage, audio and public source data. |
+| `vendor/three.module.js`, `vendor/three.core.js` | Locally served, pinned Three.js runtime. |
+| `vendor/OrbitControls.js` | Matching upstream camera controls. |
+| `LICENSE`, `vendor/THREE-LICENSE.txt` | Project and dependency notices. |
+| `build.json` | Project, version, pinned Three.js version and build commit identity. |
 
-## What gets published
+Do not restore the starter's four-file staging command. It omits the application modules and rendering runtime.
 
-The build validates the checkout and stages only `index.html`, `styles.css`, `app.js`, and `.nojekyll` into `dist-pages/`. Add public files to the staging step when needed. Use site-relative asset references such as `./styles.css` because project Pages sites can be served below a repository path. Keep Git metadata, source tooling, local configuration, and anything private out of the artifact.
+All runtime references are relative to the project path. The import map resolves `three` to `./vendor/three.module.js`. Private reference assets, source records, credentials, node_modules and Git metadata are not uploaded.
 
-With a framework, add the necessary dependency installation, validation, and build steps. Upload the static export directory with `index.html` at its root. Set the framework's base path for the configured Pages URL, confirm asset references, and adapt the starter tests to the new entry point. Pages serves static output. An application requiring a server needs a separate host for the server component.
+## Local validation
 
-## Diagnose a failed or skipped run
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run validate
+python3 -m http.server --bind 127.0.0.1 --directory dist-pages 8000
+```
 
-- **Jobs skipped** — Confirm the event selected the repository's configured default branch and that the workflow exists there.
-- **Configure Pages fails** — Confirm Pages is available and enabled and its source is **GitHub Actions**. Confirm repository policy permits the official Pages actions.
-- **Deploy cannot get authorization** — Check the deploy job's `pages: write` and `id-token: write` permissions. Check environment branch rules and any pending approval. The repository-wide token default can stay read-only.
-- **Deployment succeeds but the site or assets return 404** — Inspect the deployment URL, the artifact's root `index.html`, filename case, and asset paths at the repository subpath. Verify the action uploaded the intended output directory.
+For repository-subpath testing, serve a parent directory containing a copy or link named `STARSILK-WOVEN-IN-ONE-PIECE` that points to the built output. Open that subpath, inspect requests and exercise the connection → journey → textile path. A root-only preview does not establish subpath correctness.
 
-## Verify the live site
+## GitHub Actions
 
-Open the successful run, match its commit to the intended release, and check both jobs. Follow the deployment URL displayed under the `github-pages` environment. Load the page and its CSS and JavaScript, exercise the checklist on the live site, and repeat the affected behavior at narrow and wide viewport widths. Record the commit, run link, live URL and results in [EVIDENCE.md](../EVIDENCE.md). Update the live URL in [PROJECT_STATE.md](../PROJECT_STATE.md).
+`pages.yml` uses Node.js 24, installs the lockfile with scripts disabled, runs the JavaScript and Python validation, builds the complete static artifact, verifies that `build.json.commit` matches `GITHUB_SHA` and uploads `dist-pages`. The separate deploy job then runs `configure-pages@v5` and the official deployment action. Thus validation and artifact upload can complete even when repository-level Pages configuration blocks the deployment job.
 
-[GitHub Pages publishing source documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+The build job runs only when the event is a branch whose name equals the repository's configured default branch. Deployment depends on that build. The independent validation workflow runs on pushes and pull requests.
+
+Repository permissions remain `contents: read`, `pages: write` and `id-token: write`; the build job has narrower permissions. Deployment concurrency prevents overlapping releases.
+
+## Repository settings
+
+The repository must use **GitHub Actions** as its Pages source. The `github-pages` environment must allow the authorized publication branch and satisfy any configured protection rules. Those settings are separate from workflow files; the presence of a workflow is not proof they are correct.
+
+Target repository: <https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE>
+
+Expected destination, subject to deployment verification: <https://westkitty.github.io/STARSILK-WOVEN-IN-ONE-PIECE/>
+
+### Current configuration blocker
+
+The original starter [run 48449204541](https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE/actions/runs/48449204541) failed at `actions/configure-pages@v5`, with a Pages site lookup returning 404; deployment was skipped. This is not a run of a released application. The repository needs its Pages source set to **GitHub Actions** through an authenticated administrative path.
+
+The workflow token cannot enable Pages. The current connector supports code writes but has no supported Pages administration operation. An authenticated administrative browser/session or an appropriately authorized provider capability is therefore needed for that configuration step. Changing the source files alone cannot prove that the site is enabled. Preserve the validated candidate and its evidence while this boundary remains unresolved.
+
+No release commit or successful deployment has been recorded at this checkpoint. The release engineer will append the eventual commit and matching run after actual publication.
+
+## Release evidence
+
+After validation:
+
+1. Recheck the remote, branch, HEAD and diff. Stage only intended project changes.
+2. Create the release commit and push using the already authorized repository and branch. Never force-push.
+3. Find the deployment workflow run for that exact commit.
+4. Verify both the build and deployment jobs succeeded; record the run URL.
+5. Open the public destination and `build.json`. Confirm its commit equals the released commit.
+6. Exercise representative public functionality and check for failed requests and console errors.
+7. Record the released branch, SHA, run URL, live URL, browser evidence and remaining limitations in `EVIDENCE.md` and `PROJECT_STATE.md`.
+
+A push, uploaded artifact or successful build alone does not satisfy the release contract.
+
+## Recovery
+
+If CI fails, fix the recorded failure before publishing another release. If deployment is blocked by repository settings or provider permissions, retain the validated commit and report the exact blocker. Do not change unrelated repositories or sharing settings. A corrective release should be a new ordinary commit, preserving history and the prior deploy evidence.

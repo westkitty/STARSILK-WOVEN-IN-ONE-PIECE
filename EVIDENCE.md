@@ -1,27 +1,73 @@
 # Evidence
 
-Add a record when you verify a change. Capture the exact commit and target environment. Use **PASS**, **FAIL**, **BLOCKED**, or **NOT RUN**, and state the scope of each result.
+This record distinguishes domain execution, actual browser behavior, publication and physical-device performance. Source presence alone is not verification.
 
-| Field | What to record |
+## Admitted baseline · 2026-12-09 America/Detroit
+
+Exact public target: `westkitty/STARSILK-WOVEN-IN-ONE-PIECE`, default branch `main`. The clean isolated checkout and remote matched starting commit `2f47ecd04b2fdf553ed50cabcac65de2df8a44c5`. The current commission explicitly authorizes implementation, staging, commits, push and Pages deployment for this repository. Canon repositories and private reference originals remained read-only.
+
+## Executed validation
+
+| Check | Observed result |
 | --- | --- |
-| Date | Calendar date and time zone |
-| Change | Issue, pull request, commit or release, and the behavior verified |
-| Environment | OS, runtime and browser versions, URL or fixture when relevant |
-| Commands | Exact commands and the working directory, or reproducible UI steps |
-| Result | Outcome and checks covered |
-| Artifact | Actions run, deployment URL, log, screenshot, or other reviewable evidence |
-| Known limitations | Checks outside the scope, unresolved failures, and dependencies |
+| JavaScript domain suite | **55 passed**, zero failures: 19 simulation, 22 textile, 11 persistence and three audio-contract tests. |
+| Python application/build checks | **Seven passed**, one optional Ruby/Psych YAML-parser check skipped locally. |
+| Independent YAML parse | Both workflow files also parsed successfully with the installed PyYAML parser. |
+| Complete static build | **Passed**; all local runtime imports, copied source hashes, pinned Three.js files and build identity were checked. |
+| Full Chromium regression | **22 passed**, zero failures, on its recorded built-source snapshot. |
+| Final source and visual followups | **Zero unresolved findings**; exact snapshots and resolved harness observations retained in the consolidated report. |
+| Browser errors and requests | Zero console errors, page exceptions or failed assets in the recorded runs. |
+| Privacy check | 37 private reference identifiers scanned against public candidate files; no matches. No private original image is shipped. |
 
-## Initial template evidence
+Raw execution: [validation output](docs/evidence/validation.txt). Full browser evidence, exact SHA-256 source hashes, inputs, observations and screenshot hashes: [browser-qa.json](docs/evidence/browser-qa.json). The final built files were independently compared with the latest visual-run hashes before release preparation.
 
-| Field | Initial record |
-| --- | --- |
-| Date | 2026-12-09 (America/Detroit) |
-| Change | Static starter, GitHub workflows, tests, and project guides in the commit introducing this record |
-| Environment | macOS 27.2.1, Python 3.13 and 3.15, Ruby/Psych 5.3.1, Node 26, Chrome 158, actionlint 1.7.11 |
-| Commands | `python3 -m unittest discover -s tests -v`, `actionlint`, and `node --check app.js` from the repository root. Serve the four staged site files under a repository subpath, then load the page and use Tab and Space to reach and check a setup item. |
-| Result | PASS locally. Eight tests passed with YAML parsing enabled. Both workflows passed actionlint. At 320 and 1440 pixels Chrome loaded the page and local assets, honored the motion preference, fit the viewport, and updated the checklist through keyboard input. |
-| Artifact | Starter files and tests in this commit. GitHub stores the hosted workflow runs and Pages deployment history. |
-| Known limitations | This local record covers a Chrome run with emulated viewport sizes. Capture hosted and project-board verification for each repository separately. |
+### What the browser actually exercised
 
-A repository created from this template starts with its own unverified configuration. Record the first validation run, browser preview, and any live deployment for that repository using the fields above.
+The built application ran beneath `/STARSILK-WOVEN-IN-ONE-PIECE/` in Chromium **158.0.8127.0**, with real WebGL2. Desktop viewport: 1440 × 1000. Touch viewport: 390 × 844. This was software rendering in the included Linux environment.
+
+The full suite used actual controls to commission a corridor, observe every Hookshot phase, record a real arrival, manufacture a 6,144-crossing textile, install it, select a woven crossing and return to the same vessel. A disconnected negative control recorded no arrival. It also exercised all five demonstrations, all five observation scales, all five vessel cameras, the complete presentation, read-only historical exhibits, audio unlock and independent buses, IndexedDB save/load and real reload, keyboard controls, reduced motion, touch drag/pinch and repeated environment navigation.
+
+The final focused checks established:
+
+- A saved textile restores its captured journey and operational source when a reset has reused the same vessel ID. Undo returns to the disconnected configuration; a rejected edit preserves Redo.
+- A ground crossing cannot fabricate a journey or replace the network.
+- A distant selected crossing changes the actual displayed thread neighborhood. Three-dimensional picking resolves the global cell, and the close-up renders in **two draw calls**.
+- Manufacturing updates existing resources instead of rebuilding the cloth and thread geometry every tick.
+- PNG and JSON downloads contain actual produced artwork and the complete session; the JSON was reimported through the UI.
+- Presentation at the 1,000-vessel cap reuses an eligible actual vessel, tracks its exact journey, and cancels safely.
+- The actual architectural carrier moves first; unfolding begins only after transport. The newest of two installed works is centered and unobscured.
+
+The full suite predates the late repairs. The report retains its hashes, a focused final-source run and a latest visual run separately; it does not pretend they tested identical builds. Two focused-run observations were resolved by the latest run: a screenshot timeout under simultaneous software-rendered browsers, and a sparse carrier sample that missed its intermediate interval. The latest run recorded the physical carrier positions from -18.4 through intermediate positions to zero, with reveal remaining zero during transport and increasing afterward. There are no unresolved browser failures.
+
+## Bounded state and performance observations
+
+[Simulation benchmark](docs/evidence/simulation-benchmark.json): 1,000 actual vessels, 1,200 fixed ticks / 120 simulated seconds, **1,770.25 ms total CPU execution**, averaging **1.48 ms per tick** in that run. It produced 2,686 completed journeys, retained 2,400 arrival records, and serialized to 3,737,059 bytes. This measures CPU simulation; it is not a browser frame-rate result.
+
+Three final representative scene cycles held at **108 geometries, four textures and 18 programs**. Twelve active-manufacturing samples held at 59 geometries, three textures and 15 programs while produced crossings increased from zero to 1,134. These are observed bounded counts for the tested configurations, not an assertion about every possible save.
+
+The earlier full suite reported capped simulation deltas as frame samples. Final rendering records uncapped RAF intervals. Those mixed-interaction samples include software rendering, synchronous simulation advances and browser-test contention; they must not be converted into a physical-device FPS promise. Physical iOS, Android, Brave, Safari and Firefox execution remains untested. Web Audio state was verified, but no human listening assessment is claimed.
+
+Automatic quality begins low on narrow screens and medium on desktop. A sustained median above 28 ms in its bounded sample reduces medium to low; manual presets override adaptation. The browser observed Auto reducing the effective tier to low.
+
+## Source and canon verification
+
+Public source hierarchy: [docs/REFERENCES.md](docs/REFERENCES.md).
+
+- Dossier revision: `a3f6a32dd86da46054d6dbd6334a6408e7398e84`.
+- Map precedent revision: `6705374c0c3b8dd66514827265dafb94643b9819`.
+
+Private production reviews and actual reference pixels were inspected outside this public repository. No technical review was treated as human canon approval or redistribution permission. The runtime uses newly authored procedural geometry. Public canon, explicit commission constraints and visual-reference influence remain distinguishable. No canonical source repository, original reference asset or sharing permission was modified.
+
+The historical Syrin exhibit cannot manufacture an operational solution. The Siege Wall is an appropriate missing-sky observation; Blood Rings are rigid vitrified remains. Routine Hookshot travel, stellar extraction and the ordinary artistic textile remain distinct.
+
+## Release and hosted verification
+
+Publication is the next step after this validated checkpoint. The release engineer records the actual code SHA and matching workflow result here after the attempt; no successful live deployment is inferred from a push.
+
+The starter's original [Pages run 48449204541](https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE/actions/runs/48449204541) failed at `configure-pages@v5` with a Pages site lookup 404. It is evidence about the baseline, not the new application. The new workflow builds, validates and uploads the complete artifact before checking Pages configuration in the deployment job.
+
+Required repository setting: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The standard workflow token cannot enable a missing Pages site. A new release run must be checked rather than assuming this old failure still describes the current provider state.
+
+## Practical limits
+
+The atlas and local scenes are bounded procedural compositions. Observation uses staged coordinate frames instead of a continuous physically scaled universe. Textile drape is analytic; actual interlacing and manufacture are explicit persistent data. Transportation models capacity, routing, journeys and local activity rather than an entire society. Twelve save slots, twelve installed works, bounded histories and explicit import limits are deliberate constraints. No actual-device or hosted runtime claim is made without its own evidence.

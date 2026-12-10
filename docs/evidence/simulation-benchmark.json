@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-10T02:09:18.302Z",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64"
+  },
+  "scope": "CPU-only deterministic simulation; not browser frame rate or physical-device performance",
+  "demo": "thousand",
+  "seed": 73,
+  "vessels": 1000,
+  "fixedTicks": 1200,
+  "simulatedSeconds": 120,
+  "elapsedMilliseconds": 1770.2528180000002,
+  "averageMillisecondsPerTick": 1.4752106816666668,
+  "completedJourneys": 2686,
+  "retainedArrivals": 2400,
+  "serializedWorldBytes": 3737059
+}

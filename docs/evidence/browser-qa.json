@@ -1,0 +1,2382 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-10T02:03:01.623Z",
+  "scope": "Built static application in a real headless Chromium with WebGL2. Software rendering in CI is not a physical-device performance result.",
+  "interactionPolicy": "Actual UI actions. The test hook stepTicks advances only simulation time. No session fixture or test-only mode mutation is used.",
+  "browser": {
+    "version": "158.0.8127.0",
+    "headless": true,
+    "renderer": "Chromium software WebGL2",
+    "desktopViewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "mobileViewport": {
+      "width": 390,
+      "height": 844
+    },
+    "gpu": {
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "vendor": "Google Inc. (Google)"
+    }
+  },
+  "files": {
+    "app.js": "22ad3bacfa74165488f4baccb518bf1e854d238d1bb3df176a7b6fccfd326618",
+    "styles.css": "193d7f317c03ef4a248e156df37743a7618c7b10a2ddd48b222db6d3bd8084f3",
+    "src/panels.js": "48a72aa15fc31630a8a66cfe691fe10938b64e8e647ae6c8766ef3000a60ca86",
+    "src/renderer.js": "7143abef51d5d9c475039f8a1bc049824ffe33b43691aba41ca08311fe140526",
+    "src/environments.js": "c57d9aa729ecae37ddfa46b8841b3acf6821ba04c0a178fc73ba1d93f3f905ca",
+    "src/simulation.js": "409c1308619efdb0cab8111b3d0a39366192a3462a360c70845e33519cc44d4a",
+    "src/textile.js": "ae4d31f245078d5c4f1d73ab51ca4f702d71b6d600297d032996bf146b9c0904",
+    "src/audio.js": "78c4e2306868af6351fe75b15cbbd0324107751e4aa5363cde41045b92e243b8",
+    "src/storage.js": "6274b332121112831f171aab3b65c1b20f28472966912d89d146b87657e91362"
+  },
+  "checks": [
+    {
+      "name": "desktop initial observatory renders",
+      "status": "passed",
+      "durationMs": 8213,
+      "details": {
+        "camera": {
+          "position": [
+            67,
+            34.000000000000014,
+            85.00000000000004
+          ],
+          "target": [
+            5,
+            13.000000000000002,
+            0
+          ],
+          "mode": "observatory",
+          "view": "exterior"
+        },
+        "renderer": "WebGL2",
+        "three": "187",
+        "quality": "medium",
+        "qualityRequested": "auto",
+        "drawCalls": 206,
+        "triangles": 52604,
+        "points": 14400,
+        "geometries": 72,
+        "textures": 1,
+        "programs": 8,
+        "frameMedianMs": 16.700000000000273,
+        "frameP95Ms": 250,
+        "frameSamples": 79
+      }
+    },
+    {
+      "name": "all five observation scales retain the same celestial reference",
+      "status": "passed",
+      "durationMs": 32396,
+      "details": [
+        {
+          "scale": "all",
+          "mode": "all",
+          "camera": {
+            "position": [
+              82.00000000000003,
+              86.99999999999999,
+              119.00000000000003
+            ],
+            "target": [
+              0,
+              0,
+              8
+            ],
+            "mode": "all",
+            "view": "exterior"
+          }
+        },
+        {
+          "scale": "region",
+          "mode": "all",
+          "camera": {
+            "position": [
+              10.625124999999997,
+              36.505875,
+              36.219625
+            ],
+            "target": [
+              -33.374874999999996,
+              1.305875,
+              -7.780374999999999
+            ],
+            "mode": "all",
+            "view": "exterior"
+          }
+        },
+        {
+          "scale": "cluster",
+          "mode": "all",
+          "camera": {
+            "position": [
+              -2,
+              13.600000000000009,
+              9.000000000000004
+            ],
+            "target": [
+              -19,
+              0,
+              -8
+            ],
+            "mode": "all",
+            "view": "exterior"
+          }
+        },
+        {
+          "scale": "system",
+          "mode": "system",
+          "camera": {
+            "position": [
+              28.000000000000007,
+              11.999999999999993,
+              30
+            ],
+            "target": [
+              0,
+              -7,
+              -45
+            ],
+            "mode": "system",
+            "view": "exterior"
+          }
+        },
+        {
+          "scale": "anchor",
+          "mode": "foundry",
+          "camera": {
+            "position": [
+              35,
+              18.999999999999996,
+              38.999999999999986
+            ],
+            "target": [
+              0,
+              4,
+              -5
+            ],
+            "mode": "foundry",
+            "view": "exterior"
+          }
+        }
+      ]
+    },
+    {
+      "name": "first connection waits until a corridor exists",
+      "status": "passed",
+      "durationMs": 4315,
+      "details": {
+        "vesselId": "vessel-00100",
+        "ticksWithoutConnection": 50,
+        "arrivals": 0
+      }
+    },
+    {
+      "name": "UI commission and single step own real state",
+      "status": "passed",
+      "durationMs": 1359,
+      "details": {
+        "tickDelta": 1,
+        "status": "commissioning",
+        "progress": 0.03333333333333333
+      }
+    },
+    {
+      "name": "all nine Hookshot phases use one persistent vessel",
+      "status": "passed",
+      "durationMs": 7050,
+      "details": {
+        "vesselId": "vessel-00100",
+        "journeyId": "journey-00101",
+        "phases": [
+          "waiting",
+          "lock-on",
+          "launch",
+          "mag-lock",
+          "tension",
+          "transit",
+          "arrival",
+          "release",
+          "retraction",
+          "reorientation"
+        ],
+        "arrival": {
+          "id": "journey-00101",
+          "vesselId": "vessel-00100",
+          "origin": "anchor-01",
+          "destination": "anchor-02",
+          "route": [
+            "anchor-01",
+            "anchor-02"
+          ],
+          "time": 21.3,
+          "category": "passenger",
+          "units": 24
+        }
+      }
+    },
+    {
+      "name": "every journey camera retains live WebGL",
+      "status": "passed",
+      "durationMs": 23719,
+      "details": [
+        {
+          "camera": "exterior",
+          "pose": {
+            "position": [
+              19,
+              9,
+              7
+            ],
+            "target": [
+              0,
+              0,
+              -24
+            ],
+            "mode": "journey",
+            "view": "exterior"
+          },
+          "drawCalls": 48
+        },
+        {
+          "camera": "chase",
+          "pose": {
+            "position": [
+              0,
+              4.999999999999996,
+              1.9999999999999787
+            ],
+            "target": [
+              0,
+              0,
+              -56
+            ],
+            "mode": "journey",
+            "view": "chase"
+          },
+          "drawCalls": 45
+        },
+        {
+          "camera": "cockpit",
+          "pose": {
+            "position": [
+              0,
+              1.3999999999999952,
+              -17
+            ],
+            "target": [
+              0,
+              1,
+              -106
+            ],
+            "mode": "journey",
+            "view": "cockpit"
+          },
+          "drawCalls": 9
+        },
+        {
+          "camera": "mechanism",
+          "pose": {
+            "position": [
+              4.999999999999999,
+              4,
+              -15
+            ],
+            "target": [
+              0,
+              1,
+              -21
+            ],
+            "mode": "journey",
+            "view": "mechanism"
+          },
+          "drawCalls": 25
+        },
+        {
+          "camera": "arrival",
+          "pose": {
+            "position": [
+              23.999999999999993,
+              7.999999999999991,
+              14.999999999999964
+            ],
+            "target": [
+              0,
+              -10.000000000000002,
+              -62.00000000000001
+            ],
+            "mode": "journey",
+            "view": "arrival"
+          },
+          "drawCalls": 55
+        }
+      ]
+    },
+    {
+      "name": "a subsequent real transit shows the same vessel in motion",
+      "status": "passed",
+      "durationMs": 5508,
+      "details": {
+        "id": "vessel-00100",
+        "phase": "transit",
+        "progress": 0.3588787713163359,
+        "arrivals": 1
+      }
+    },
+    {
+      "name": "journey creates a textile with the same recorded identity",
+      "status": "passed",
+      "durationMs": 9024,
+      "details": {
+        "artId": "textile-427b68c9",
+        "sourceJourney": "journey-00101",
+        "sourceVessel": "vessel-00100",
+        "partialCrossings": 3152,
+        "total": 6144
+      }
+    },
+    {
+      "name": "manufacture and install a complete textile",
+      "status": "passed",
+      "durationMs": 10652,
+      "details": {
+        "artId": "textile-427b68c9",
+        "crossings": 6144,
+        "collectionSize": 1
+      }
+    },
+    {
+      "name": "actual woven crossing returns to its persistent vessel",
+      "status": "passed",
+      "durationMs": 11514,
+      "details": {
+        "column": 3,
+        "row": 3,
+        "journeyId": "journey-00101",
+        "vesselId": "vessel-00100",
+        "mode": "journey"
+      }
+    },
+    {
+      "name": "archive is read only and attempted acquisition cannot create arrivals",
+      "status": "passed",
+      "durationMs": 24666,
+      "details": {
+        "observations": 7,
+        "attemptResult": "Target acquisition ends without an operational magnetic lock. Biological interference remains. Conventional starship access is a separate possibility. No route or arrival has been added."
+      }
+    },
+    {
+      "name": "audio unlock and independent volumes",
+      "status": "passed",
+      "durationMs": 425,
+      "details": {
+        "supported": true,
+        "unlocked": true,
+        "muted": false,
+        "state": "running",
+        "volumes": {
+          "music": 0,
+          "ambience": 0.2,
+          "effects": 0.4
+        },
+        "voices": 5,
+        "voiceLimit": 16,
+        "lastError": ""
+      }
+    },
+    {
+      "name": "IndexedDB saves a complete session and UI restores it",
+      "status": "passed",
+      "durationMs": 17128,
+      "details": {
+        "backend": "indexeddb",
+        "slotCount": 1,
+        "artId": "textile-427b68c9",
+        "vesselId": "vessel-00100"
+      }
+    },
+    {
+      "name": "keyboard pause, view navigation, focus and visibility",
+      "status": "passed",
+      "durationMs": 10095,
+      "details": {
+        "modeKeys": 7,
+        "spaceToggle": true,
+        "visibilityToggle": true,
+        "focused": {
+          "tag": "BUTTON",
+          "label": "Return to the Grand Observatory"
+        }
+      }
+    },
+    {
+      "name": "orbit and wheel controls across every environment",
+      "status": "passed",
+      "durationMs": 120239,
+      "details": [
+        {
+          "mode": "observatory",
+          "changedCanvas": true,
+          "before": {
+            "position": [
+              67,
+              34.000000000000014,
+              85.00000000000004
+            ],
+            "target": [
+              5,
+              13.000000000000002,
+              0
+            ],
+            "mode": "observatory",
+            "view": "chase"
+          },
+          "after": {
+            "position": [
+              16.2665825498704,
+              59.08734325392126,
+              87.85877658374689
+            ],
+            "target": [
+              5,
+              13.000000000000002,
+              0
+            ],
+            "mode": "observatory",
+            "view": "chase"
+          },
+          "drawCalls": 121
+        },
+        {
+          "mode": "all",
+          "changedCanvas": true,
+          "before": {
+            "position": [
+              82.00000000000003,
+              86.99999999999999,
+              119.00000000000003
+            ],
+            "target": [
+              0,
+              0,
+              8
+            ],
+            "mode": "all",
+            "view": "chase"
+          },
+          "after": {
+            "position": [
+              13.420291488968212,
+              113.59032573345968,
+              107.85289501487652
+            ],
+            "target": [
+              0,
+              0,
+              8
+            ],
+            "mode": "all",
+            "view": "chase"
+          },
+          "drawCalls": 8
+        },
+        {
+          "mode": "foundry",
+          "changedCanvas": true,
+          "before": {
+            "position": [
+              35,
+              18.999999999999996,
+              38.999999999999986
+            ],
+            "target": [
+              0,
+              4,
+              -5
+            ],
+            "mode": "foundry",
+            "view": "chase"
+          },
+          "after": {
+            "position": [
+              7.810735280285847,
+              32.00503231193141,
+              40.69154446761621
+            ],
+            "target": [
+              0,
+              4,
+              -5
+            ],
+            "mode": "foundry",
+            "view": "chase"
+          },
+          "drawCalls": 44
+        },
+        {
+          "mode": "network",
+          "changedCanvas": true,
+          "before": {
+            "position": [
+              2.9999999999999996,
+              130,
+              89.99999999999999
+            ],
+            "target": [
+              0,
+              0,
+              6
+            ],
+            "mode": "network",
+            "view": "chase"
+          },
+          "after": {
+            "position": [
+              -18.62235191550739,
+              138.0130483048627,
+              42.93870399133762
+            ],
+            "target": [
+              0,
+              0,
+              6
+            ],
+            "mode": "network",
+            "view": "chase"
+          },
+          "drawCalls": 8
+        },
+        {
+          "mode": "journey",
+          "changedCanvas": true,
+          "before": {
+            "position": [
+              0,
+              4.999999999999996,
+              5.723870994972231
+            ],
+            "target": [
+              0,
+              0,
+              -52.27612900502775
+            ],
+            "mode": "journey",
+            "view": "chase"
+          },
+          "after": {
+            "position": [
+              -24.347508943997898,
+              19.52898386198759,
+              -7.9881746477802125
+            ],
+            "target": [
+              0,
+              0,
+              -52.27612900502775
+            ],
+            "mode": "journey",
+            "view": "chase"
+          },
+          "drawCalls": 15
+        },
+        {
+          "mode": "archive",
+          "changedCanvas": true,
+          "before": {
+            "position": [
+              22,
+              6.999999999999998,
+              28.000000000000014
+            ],
+            "target": [
+              0,
+              -1,
+              -50
+            ],
+            "mode": "archive",
+            "view": "chase"
+          },
+          "after": {
+            "position": [
+              -15.884903819122144,
+              27.19361464001199,
+              18.538551388554367
+            ],
+            "target": [
+              0,
+              -1,
+              -50
+            ],
+            "mode": "archive",
+            "view": "chase"
+          },
+          "drawCalls": 15
+        },
+        {
+          "mode": "loom",
+          "changedCanvas": true,
+          "before": {
+            "position": [
+              25.999999999999996,
+              19.000000000000004,
+              38
+            ],
+            "target": [
+              0,
+              8,
+              0
+            ],
+            "mode": "loom",
+            "view": "chase"
+          },
+          "after": {
+            "position": [
+              3.723881239083114,
+              29.78687302907286,
+              38.113704251475966
+            ],
+            "target": [
+              0,
+              8,
+              0
+            ],
+            "mode": "loom",
+            "view": "chase"
+          },
+          "drawCalls": 50
+        },
+        {
+          "mode": "threads",
+          "changedCanvas": true,
+          "before": {
+            "position": [
+              0,
+              8.572527594031472e-16,
+              14
+            ],
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "mode": "threads",
+            "view": "chase"
+          },
+          "after": {
+            "position": [
+              -6.027957640429416,
+              3.6352262160793436,
+              10.964814242837416
+            ],
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "mode": "threads",
+            "view": "chase"
+          },
+          "drawCalls": 604
+        },
+        {
+          "mode": "exhibition",
+          "changedCanvas": true,
+          "before": {
+            "position": [
+              0,
+              18.999999999999996,
+              60
+            ],
+            "target": [
+              0,
+              19.999999999999996,
+              -17
+            ],
+            "mode": "exhibition",
+            "view": "chase"
+          },
+          "after": {
+            "position": [
+              -33.278858707060884,
+              39.09999199507605,
+              43.53401926536452
+            ],
+            "target": [
+              0,
+              19.999999999999996,
+              -17
+            ],
+            "mode": "exhibition",
+            "view": "chase"
+          },
+          "drawCalls": 30
+        },
+        {
+          "mode": "system",
+          "changedCanvas": true,
+          "before": {
+            "position": [
+              28.000000000000007,
+              11.999999999999993,
+              30
+            ],
+            "target": [
+              0,
+              -7,
+              -45
+            ],
+            "mode": "system",
+            "view": "chase"
+          },
+          "after": {
+            "position": [
+              -9.648455518902939,
+              30.768613596952733,
+              20.91449016705893
+            ],
+            "target": [
+              0,
+              -7,
+              -45
+            ],
+            "mode": "system",
+            "view": "chase"
+          },
+          "drawCalls": 16
+        }
+      ]
+    },
+    {
+      "name": "repeated scene transitions keep GPU resources bounded after warmup",
+      "status": "passed",
+      "durationMs": 133602,
+      "details": {
+        "warm": {
+          "cycle": 1,
+          "camera": {
+            "position": [
+              67,
+              34.000000000000014,
+              85.00000000000004
+            ],
+            "target": [
+              5,
+              13.000000000000002,
+              0
+            ],
+            "mode": "observatory",
+            "view": "chase"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "low",
+          "qualityRequested": "auto",
+          "drawCalls": 118,
+          "triangles": 46388,
+          "points": 2400,
+          "geometries": 69,
+          "textures": 3,
+          "programs": 17,
+          "frameMedianMs": 16.79999999998836,
+          "frameP95Ms": 250,
+          "frameSamples": 600
+        },
+        "last": {
+          "cycle": 3,
+          "camera": {
+            "position": [
+              67,
+              34.000000000000014,
+              85.00000000000004
+            ],
+            "target": [
+              5,
+              13.000000000000002,
+              0
+            ],
+            "mode": "observatory",
+            "view": "chase"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "low",
+          "qualityRequested": "auto",
+          "drawCalls": 118,
+          "triangles": 46388,
+          "points": 2400,
+          "geometries": 69,
+          "textures": 3,
+          "programs": 17,
+          "frameMedianMs": 16.70000000001164,
+          "frameP95Ms": 250,
+          "frameSamples": 600
+        }
+      }
+    },
+    {
+      "name": "saved slot survives a real page reload",
+      "status": "passed",
+      "durationMs": 17431,
+      "details": {
+        "slots": 1,
+        "artId": "textile-427b68c9",
+        "vesselId": "vessel-00100",
+        "backend": {
+          "mode": "indexeddb",
+          "persistent": true,
+          "volatile": false,
+          "reason": "",
+          "recovery": "current"
+        }
+      }
+    },
+    {
+      "name": "presentation traverses the complete real journey-to-textile sequence",
+      "status": "passed",
+      "durationMs": 21731,
+      "details": {
+        "stages": [
+          "I / A REAL DEPARTURE",
+          "II / SOMEWHERE, IT ARRIVED",
+          "III / ONE ARRIVAL, WITHIN THE ALL",
+          "IV / THE CONNECTIONS YOU MADE",
+          "V / THE INSTRUMENT REMEMBERS",
+          "VI / EACH CROSSING, MANUFACTURED",
+          "VII / OVER. UNDER. REMEMBER.",
+          "VIII / A JOURNEY WITHIN THE THREAD"
+        ],
+        "modes": [
+          "journey",
+          "all",
+          "observatory",
+          "loom",
+          "threads",
+          "exhibition"
+        ],
+        "ended": true,
+        "vesselId": "vessel-00443",
+        "artId": "textile-37510f97",
+        "crossings": 6144
+      }
+    },
+    {
+      "name": "all five demonstrations load through UI with persistent simulation data",
+      "status": "passed",
+      "durationMs": 78593,
+      "details": [
+        {
+          "demo": "first",
+          "nodes": 2,
+          "corridors": 0,
+          "vessels": 1,
+          "rendering": {
+            "camera": {
+              "position": [
+                35,
+                18.999999999999996,
+                38.999999999999986
+              ],
+              "target": [
+                0,
+                4,
+                -5
+              ],
+              "mode": "foundry",
+              "view": "chase"
+            },
+            "renderer": "WebGL2",
+            "three": "187",
+            "quality": "low",
+            "qualityRequested": "auto",
+            "drawCalls": 43,
+            "triangles": 3960,
+            "points": 2400,
+            "geometries": 57,
+            "textures": 3,
+            "programs": 14,
+            "frameMedianMs": 33.299999999995634,
+            "frameP95Ms": 250,
+            "frameSamples": 600
+          }
+        },
+        {
+          "demo": "interchange",
+          "nodes": 24,
+          "corridors": 43,
+          "vessels": 72,
+          "rendering": {
+            "camera": {
+              "position": [
+                82.00000000000003,
+                86.99999999999999,
+                119.00000000000003
+              ],
+              "target": [
+                0,
+                0,
+                8
+              ],
+              "mode": "all",
+              "view": "chase"
+            },
+            "renderer": "WebGL2",
+            "three": "187",
+            "quality": "low",
+            "qualityRequested": "auto",
+            "drawCalls": 94,
+            "triangles": 7008,
+            "points": 2400,
+            "geometries": 100,
+            "textures": 3,
+            "programs": 15,
+            "frameMedianMs": 16.69999999999709,
+            "frameP95Ms": 83.40000000000146,
+            "frameSamples": 600
+          }
+        },
+        {
+          "demo": "thousand",
+          "nodes": 24,
+          "corridors": 42,
+          "vessels": 1000,
+          "rendering": {
+            "camera": {
+              "position": [
+                82.00000000000003,
+                86.99999999999999,
+                119.00000000000003
+              ],
+              "target": [
+                0,
+                0,
+                8
+              ],
+              "mode": "all",
+              "view": "chase"
+            },
+            "renderer": "WebGL2",
+            "three": "187",
+            "quality": "low",
+            "qualityRequested": "auto",
+            "drawCalls": 93,
+            "triangles": 14432,
+            "points": 2400,
+            "geometries": 99,
+            "textures": 3,
+            "programs": 15,
+            "frameMedianMs": 16.700000000004366,
+            "frameP95Ms": 133.3000000000029,
+            "frameSamples": 600
+          }
+        },
+        {
+          "demo": "silence",
+          "nodes": 8,
+          "corridors": 3,
+          "vessels": 12,
+          "rendering": {
+            "camera": {
+              "position": [
+                82.00000000000003,
+                86.99999999999999,
+                119.00000000000003
+              ],
+              "target": [
+                0,
+                0,
+                8
+              ],
+              "mode": "all",
+              "view": "chase"
+            },
+            "renderer": "WebGL2",
+            "three": "187",
+            "quality": "low",
+            "qualityRequested": "auto",
+            "drawCalls": 22,
+            "triangles": 2560,
+            "points": 2400,
+            "geometries": 60,
+            "textures": 3,
+            "programs": 15,
+            "frameMedianMs": 16.69999999999709,
+            "frameP95Ms": 133.3000000000029,
+            "frameSamples": 600
+          }
+        },
+        {
+          "demo": "woven",
+          "nodes": 24,
+          "corridors": 42,
+          "vessels": 96,
+          "rendering": {
+            "camera": {
+              "position": [
+                82.00000000000003,
+                86.99999999999999,
+                119.00000000000003
+              ],
+              "target": [
+                0,
+                0,
+                8
+              ],
+              "mode": "all",
+              "view": "chase"
+            },
+            "renderer": "WebGL2",
+            "three": "187",
+            "quality": "low",
+            "qualityRequested": "auto",
+            "drawCalls": 93,
+            "triangles": 7200,
+            "points": 2400,
+            "geometries": 99,
+            "textures": 3,
+            "programs": 15,
+            "frameMedianMs": 16.69999999999709,
+            "frameP95Ms": 66.59999999999127,
+            "frameSamples": 600
+          }
+        }
+      ]
+    },
+    {
+      "name": "390\u00d7844 reduced-motion touch entry remains usable",
+      "status": "passed",
+      "durationMs": 19699,
+      "details": {
+        "width": {
+          "inner": 390,
+          "scroll": 390,
+          "body": 390
+        },
+        "quality": "auto",
+        "reducedMotion": true,
+        "renderer": {
+          "camera": {
+            "position": [
+              0,
+              1.399999999999995,
+              -1
+            ],
+            "target": [
+              0,
+              0.9999999999999999,
+              -90
+            ],
+            "mode": "journey",
+            "view": "cockpit"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "low",
+          "qualityRequested": "auto",
+          "drawCalls": 9,
+          "triangles": 17856,
+          "points": 2900,
+          "geometries": 50,
+          "textures": 1,
+          "programs": 13,
+          "frameMedianMs": 83.40000000000146,
+          "frameP95Ms": 250,
+          "frameSamples": 141
+        }
+      }
+    },
+    {
+      "name": "touch drag and pinch modify the scene without changing simulation",
+      "status": "passed",
+      "durationMs": 7483,
+      "details": {
+        "touchDrag": true,
+        "pinch": true,
+        "tickUnchanged": true,
+        "before": {
+          "position": [
+            82.00000000000003,
+            86.99999999999999,
+            119.00000000000003
+          ],
+          "target": [
+            0,
+            0,
+            8
+          ],
+          "mode": "all",
+          "view": "cockpit"
+        },
+        "after": {
+          "position": [
+            4.325773872023805,
+            74.19681514735548,
+            71.69911221833972
+          ],
+          "target": [
+            -0.6434835524983236,
+            -4.4786515809520946e-18,
+            8.050238680483613
+          ],
+          "mode": "all",
+          "view": "cockpit"
+        }
+      }
+    },
+    {
+      "name": "no console errors, page exceptions or failed assets",
+      "status": "passed",
+      "durationMs": 0,
+      "details": {
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "assetFailures": 0,
+        "warnings": 0
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "observatory",
+      "file": "observatory.png (temporary evidence)",
+      "sha256": "136c568a9941329b623513d14755f75dea3c3fbd74cb262b2d760ee6774eff33",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "review": "Reviewed pixels: monumental mechanical rings, physical supports and shared atlas render; title and entry actions are legible."
+    },
+    {
+      "name": "journey",
+      "file": "journey.png (temporary evidence)",
+      "sha256": "936c74aa2276a26dcd27e4bcdf83490ddf56127b5615caee97f513b902edfb8e",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "review": "Captured automatically; related state/render assertions passed. Not separately reviewed pixel by pixel."
+    },
+    {
+      "name": "camera-exterior",
+      "file": "camera-exterior.png (temporary evidence)",
+      "sha256": "4c65e09a3f0153823cad04079c1436c3e2a20e875625a72a8267ca1b5678b152",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "review": "Captured automatically; related state/render assertions passed. Not separately reviewed pixel by pixel."
+    },
+    {
+      "name": "camera-chase",
+      "file": "camera-chase.png (temporary evidence)",
+      "sha256": "57622b4a9f0162cedcf385f6f5dd827730b0bec40ce7195ceeb880420e79d970",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "review": "Captured automatically; related state/render assertions passed. Not separately reviewed pixel by pixel."
+    },
+    {
+      "name": "camera-cockpit",
+      "file": "camera-cockpit.png (temporary evidence)",
+      "sha256": "d3b6a5e9ab3644656b5210267b54cd10313d3169bed5d71a9870fa2f3c71a2ec",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "review": "Reviewed pixels: passenger window frame is visible; camera remains outside the destination sphere."
+    },
+    {
+      "name": "camera-mechanism",
+      "file": "camera-mechanism.png (temporary evidence)",
+      "sha256": "00dd226ea1e7c5d50950f8e80822f96a7c457c4fff7314bcb832e2abe8d701da",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "review": "Reviewed pixels: launcher/clamp and vessel hardware remain visible against the destination; no inside-sphere blank frame."
+    },
+    {
+      "name": "camera-arrival",
+      "file": "camera-arrival.png (temporary evidence)",
+      "sha256": "c96a9d61a6b9867ca6396f4ae61fb3051c3249728baf115b3537252f7b845b0a",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "review": "Captured automatically; related state/render assertions passed. Not separately reviewed pixel by pixel."
+    },
+    {
+      "name": "journey-transit",
+      "file": "journey-transit.png (temporary evidence)",
+      "sha256": "323342a39f038e2c01bcc6bb292be6f293d1f2553f5aedc0f6f8e9d71bb8b4ee",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "review": "Reviewed pixels: physical vessel and tether, coherent star streaks, lit destination environment and live phase display render together."
+    },
+    {
+      "name": "loom",
+      "file": "loom.png (temporary evidence)",
+      "sha256": "5ec99ef84563bc2b93652031b33e38f7848040edaf113506eb717f2657b6dfda",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "review": "Reviewed pixels: manufactured pattern, unwoven warp, roller and loom structure are visible; partial progress is represented."
+    },
+    {
+      "name": "exhibition",
+      "file": "exhibition.png (temporary evidence)",
+      "sha256": "999c330f917e2af3709a45c66160553a8b83fba8587eccdc66caa901b4c3a512",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "review": "Reviewed pixels: first completed work is centered, mounted and fully visible."
+    },
+    {
+      "name": "presentation-exhibition",
+      "file": "presentation-exhibition.png (temporary evidence)",
+      "sha256": "1d0fd412a315639147d1b49320da645a82d38028a3da2dc7df9d375b5bfb1a16",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "review": "Reviewed pixels: two works are retained. This snapshot placed the newest work behind the right panel; the final-gallery-and-rendering followup verifies corrected central mounting."
+    },
+    {
+      "name": "thousand-vessels",
+      "file": "thousand-vessels.png (temporary evidence)",
+      "sha256": "13baedd4967bcf3d46e62569bf0b4c916820bdd6c22399e5309570a36dd902d1",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "review": "Reviewed pixels: the atlas, corridor geometry, study labels and instruments remain legible with the real 1000-vessel simulation loaded."
+    },
+    {
+      "name": "mobile-observatory",
+      "file": "mobile-observatory.png (temporary evidence)",
+      "sha256": "6ee8ba1a651034f23adea366dc3ee63d72bf3e060c729d91092075ff6dffa4c3",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "review": "Reviewed pixels at 390 by 844: readable entry, accessible navigation and no horizontal overflow."
+    },
+    {
+      "name": "mobile",
+      "file": "mobile.png (temporary evidence)",
+      "sha256": "2f6bebf671ec3f403aef933c944d23ef2aed4c3edf4a87977bea7ef3d73679db",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "review": "Reviewed pixels at 390 by 844: vessel and phase remain visible; contextual instruments collapse and reopen."
+    },
+    {
+      "name": "mobile-touch-atlas",
+      "file": "mobile-touch-atlas.png (temporary evidence)",
+      "sha256": "9b4037bfdabd54a7898a62dbede1aee5d83ffea04e711ae8177100dadcf4ad59",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "review": "Captured automatically; related state/render assertions passed. Not separately reviewed pixel by pixel."
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "assetFailures": [],
+  "resourceCycles": [
+    {
+      "cycle": 0,
+      "camera": {
+        "position": [
+          67,
+          34.000000000000014,
+          85.00000000000004
+        ],
+        "target": [
+          5,
+          13.000000000000002,
+          0
+        ],
+        "mode": "observatory",
+        "view": "chase"
+      },
+      "renderer": "WebGL2",
+      "three": "187",
+      "quality": "low",
+      "qualityRequested": "auto",
+      "drawCalls": 118,
+      "triangles": 46388,
+      "points": 2400,
+      "geometries": 69,
+      "textures": 3,
+      "programs": 17,
+      "frameMedianMs": 16.70000000001164,
+      "frameP95Ms": 250,
+      "frameSamples": 600
+    },
+    {
+      "cycle": 1,
+      "camera": {
+        "position": [
+          67,
+          34.000000000000014,
+          85.00000000000004
+        ],
+        "target": [
+          5,
+          13.000000000000002,
+          0
+        ],
+        "mode": "observatory",
+        "view": "chase"
+      },
+      "renderer": "WebGL2",
+      "three": "187",
+      "quality": "low",
+      "qualityRequested": "auto",
+      "drawCalls": 118,
+      "triangles": 46388,
+      "points": 2400,
+      "geometries": 69,
+      "textures": 3,
+      "programs": 17,
+      "frameMedianMs": 16.79999999998836,
+      "frameP95Ms": 250,
+      "frameSamples": 600
+    },
+    {
+      "cycle": 2,
+      "camera": {
+        "position": [
+          67,
+          34.000000000000014,
+          85.00000000000004
+        ],
+        "target": [
+          5,
+          13.000000000000002,
+          0
+        ],
+        "mode": "observatory",
+        "view": "chase"
+      },
+      "renderer": "WebGL2",
+      "three": "187",
+      "quality": "low",
+      "qualityRequested": "auto",
+      "drawCalls": 118,
+      "triangles": 46388,
+      "points": 2400,
+      "geometries": 69,
+      "textures": 3,
+      "programs": 17,
+      "frameMedianMs": 16.79999999998836,
+      "frameP95Ms": 250,
+      "frameSamples": 600
+    },
+    {
+      "cycle": 3,
+      "camera": {
+        "position": [
+          67,
+          34.000000000000014,
+          85.00000000000004
+        ],
+        "target": [
+          5,
+          13.000000000000002,
+          0
+        ],
+        "mode": "observatory",
+        "view": "chase"
+      },
+      "renderer": "WebGL2",
+      "three": "187",
+      "quality": "low",
+      "qualityRequested": "auto",
+      "drawCalls": 118,
+      "triangles": 46388,
+      "points": 2400,
+      "geometries": 69,
+      "textures": 3,
+      "programs": 17,
+      "frameMedianMs": 16.70000000001164,
+      "frameP95Ms": 250,
+      "frameSamples": 600
+    }
+  ],
+  "limitations": [
+    "No physical iOS, Android, Safari or Firefox device was available.",
+    "Audible output is checked by Web Audio state and bounded voice accounting; no human listening assessment is claimed.",
+    "Camera and touch checks use real browser input; screenshot review is recorded separately."
+  ],
+  "completedAt": "2026-12-10T02:12:28.446Z",
+  "summary": {
+    "passed": 22,
+    "failed": 0
+  },
+  "status": "passed",
+  "suite": "full-regression",
+  "snapshotId": "full-regression",
+  "timingCaveat": "This snapshot received application dt capped at 250 ms. Its frame p95 cannot describe longer stalls. It is a software-rendered functional test, not a physical-device benchmark.",
+  "followupRuns": [
+    {
+      "schemaVersion": 1,
+      "suite": "provenance",
+      "startedAt": "2026-12-10T02:09:36.800Z",
+      "scope": "Built static application in a real headless Chromium with WebGL2. Software rendering in CI is not a physical-device performance result.",
+      "interactionPolicy": "Actual UI actions. The test hook stepTicks advances only simulation time. No session fixture or test-only mode mutation is used.",
+      "browser": {
+        "version": "158.0.8127.0",
+        "headless": true,
+        "renderer": "Chromium software WebGL2",
+        "desktopViewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "mobileViewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "files": {
+        "index.html": "e6a9f55a0bb5cd6f31dfb53d6a13f415dc02359ea54fe8326bf977adcd163aca",
+        "app.js": "423a66a3f9102860ccab8503b96920cac8c5c3294e1a35815df304bde2b92583",
+        "styles.css": "193d7f317c03ef4a248e156df37743a7618c7b10a2ddd48b222db6d3bd8084f3",
+        "src/canon.js": "4bbbbd13a88f9e0cf53e96e74d156287035ecf13e8895cd35715b5e698e88560",
+        "vendor/three.module.js": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+        "vendor/three.core.js": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+        "vendor/OrbitControls.js": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c",
+        "src/panels.js": "48a72aa15fc31630a8a66cfe691fe10938b64e8e647ae6c8766ef3000a60ca86",
+        "src/renderer.js": "69a1af3b8c880e741c37f0c709e2be6c9fabcb4c08ebd36233f2ba63e4d51936",
+        "src/environments.js": "b4dcaa069041879b1e9c66ff286cef710818d0ab3153fcca1f8a1bf3e284e758",
+        "src/simulation.js": "b98db9a33480b153b59dc58ebcacccff385e244069d84309079ab87ded00087d",
+        "src/textile.js": "45aaea58646d1c5b5d945628a932ee7cbf90604725c3118db081db0d17d292b1",
+        "src/audio.js": "78c4e2306868af6351fe75b15cbbd0324107751e4aa5363cde41045b92e243b8",
+        "src/storage.js": "6274b332121112831f171aab3b65c1b20f28472966912d89d146b87657e91362"
+      },
+      "checks": [
+        {
+          "name": "prepare an installed traffic textile through real controls",
+          "status": "passed",
+          "durationMs": 21313,
+          "details": {
+            "artId": "textile-7de5c94f",
+            "vesselId": "vessel-00100",
+            "journeyId": "journey-00101",
+            "sourceArrival": {
+              "id": "journey-00101",
+              "vesselId": "vessel-00100",
+              "origin": "anchor-01",
+              "destination": "anchor-02",
+              "route": [
+                "anchor-01",
+                "anchor-02"
+              ],
+              "time": 16.7,
+              "category": "passenger",
+              "units": 24
+            }
+          }
+        },
+        {
+          "name": "demo reset creates a real colliding vessel ID while retaining the old work",
+          "status": "passed",
+          "durationMs": 7180,
+          "details": {
+            "collidingVesselId": "vessel-00100",
+            "corridors": 0,
+            "arrivals": 0,
+            "collection": 1
+          }
+        },
+        {
+          "name": "far textile crossing controls the actual thread display window",
+          "status": "failed",
+          "durationMs": 54827,
+          "error": "page.screenshot: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n",
+          "resolution": {
+            "snapshotId": "final-gallery-and-rendering",
+            "check": "far textile crossing controls the actual thread display window",
+            "result": "passed",
+            "explanation": "The earlier failure was a 20-second screenshot timeout after the functional assertions. The single-browser followup completed the screenshot and independently repeated the actual window, 3D picking and two-draw-call assertions."
+          }
+        },
+        {
+          "name": "return restores recorded journey provenance despite a colliding live vessel ID",
+          "status": "passed",
+          "durationMs": 5537,
+          "details": {
+            "vesselId": "vessel-00100",
+            "arrival": {
+              "id": "journey-00101",
+              "vesselId": "vessel-00100",
+              "origin": "anchor-01",
+              "destination": "anchor-02",
+              "route": [
+                "anchor-01",
+                "anchor-02"
+              ],
+              "time": 16.7,
+              "category": "passenger",
+              "units": 24
+            },
+            "operational": 1,
+            "tracedEdges": [
+              "corridor-00103"
+            ]
+          }
+        },
+        {
+          "name": "Undo and Redo preserve both sides of the provenance restoration",
+          "status": "passed",
+          "durationMs": 15882,
+          "details": {
+            "undo": "disconnected reset",
+            "failedEditPreservedRedo": true,
+            "redo": "connected source",
+            "journeyId": "journey-00101"
+          }
+        },
+        {
+          "name": "selecting a ground crossing cannot alter the network or invent a return",
+          "status": "passed",
+          "durationMs": 13356,
+          "details": {
+            "col": 0,
+            "row": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "name": "manufacturing updates maintain bounded allocated resources",
+          "status": "passed",
+          "durationMs": 35548,
+          "details": {
+            "before": 0,
+            "after": 1134,
+            "samples": [
+              {
+                "geometries": 59,
+                "textures": 3,
+                "programs": 15
+              },
+              {
+                "geometries": 59,
+                "textures": 3,
+                "programs": 15
+              },
+              {
+                "geometries": 59,
+                "textures": 3,
+                "programs": 15
+              },
+              {
+                "geometries": 59,
+                "textures": 3,
+                "programs": 15
+              },
+              {
+                "geometries": 59,
+                "textures": 3,
+                "programs": 15
+              },
+              {
+                "geometries": 59,
+                "textures": 3,
+                "programs": 15
+              },
+              {
+                "geometries": 59,
+                "textures": 3,
+                "programs": 15
+              },
+              {
+                "geometries": 59,
+                "textures": 3,
+                "programs": 15
+              },
+              {
+                "geometries": 59,
+                "textures": 3,
+                "programs": 15
+              },
+              {
+                "geometries": 59,
+                "textures": 3,
+                "programs": 15
+              },
+              {
+                "geometries": 59,
+                "textures": 3,
+                "programs": 15
+              },
+              {
+                "geometries": 59,
+                "textures": 3,
+                "programs": 15
+              }
+            ],
+            "frameTiming": "Raw uncapped RAF interval supplied by final renderer"
+          }
+        },
+        {
+          "name": "presentation physically transports the carrier before unfolding the textile",
+          "status": "failed",
+          "durationMs": 24223,
+          "error": "Carrier did not physically translate through an intermediate position",
+          "resolution": {
+            "snapshotId": "final-gallery-and-rendering",
+            "check": "latest carrier moves before unfolding and centrally displays the second work",
+            "result": "passed",
+            "explanation": "The earlier sparse sample did not satisfy an intermediate-position assertion. The final check records actual carriage matrices on every rendered frame: x moves from -18.4 through intermediate values to 0; reveal stays 0 until transport completes, then increases."
+          }
+        },
+        {
+          "name": "actual PNG and JSON downloads contain the manufactured work and session",
+          "status": "passed",
+          "durationMs": 13019,
+          "details": {
+            "png": {
+              "filename": "Starsilk_Woven_Textile.png",
+              "bytes": 4396098,
+              "width": 3072,
+              "height": 4608,
+              "sha256": "bfe67cd172a7d9d67d3d93a2f6dc1ba4712d922d9862c4e6235c1b8f4ca4526c"
+            },
+            "json": {
+              "filename": "Starsilk_Woven_Configuration.json",
+              "bytes": 2708639,
+              "artId": "textile-65bb2622",
+              "vessels": 2,
+              "collection": 2,
+              "sha256": "e9a3ec1431563404d402bb22dda2f8a6a396dedc3e25013e5c5cccdae84625c9"
+            },
+            "uiImport": true
+          }
+        },
+        {
+          "name": "presentation safely reuses a vessel from the full 1000-vessel pool and cancels",
+          "status": "passed",
+          "durationMs": 31058,
+          "details": {
+            "reusedVessel": "vessel-00184",
+            "vessels": 1000,
+            "cancelled": true
+          }
+        },
+        {
+          "name": "final renderer resource counts remain bounded across representative scenes",
+          "status": "passed",
+          "durationMs": 107055,
+          "details": [
+            {
+              "cycle": 0,
+              "geometries": 108,
+              "textures": 4,
+              "programs": 18,
+              "quality": "low"
+            },
+            {
+              "cycle": 1,
+              "geometries": 108,
+              "textures": 4,
+              "programs": 18,
+              "quality": "low"
+            },
+            {
+              "cycle": 2,
+              "geometries": 108,
+              "textures": 4,
+              "programs": 18,
+              "quality": "low"
+            }
+          ]
+        },
+        {
+          "name": "focused final source has no browser errors or failed assets",
+          "status": "passed",
+          "durationMs": 7,
+          "details": {
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "assetFailures": 0,
+            "stats": {
+              "camera": {
+                "position": [
+                  67,
+                  34.000000000000014,
+                  85.00000000000004
+                ],
+                "target": [
+                  5,
+                  13.000000000000002,
+                  0
+                ],
+                "mode": "observatory",
+                "view": "chase"
+              },
+              "renderer": "WebGL2",
+              "three": "187",
+              "quality": "low",
+              "qualityRequested": "auto",
+              "threadWindow": {
+                "startCol": 0,
+                "startRow": 0,
+                "columns": 16,
+                "rows": 20
+              },
+              "tracedEdges": [],
+              "carrierPositions": [
+                0,
+                0,
+                0
+              ],
+              "drawCalls": 203,
+              "triangles": 59836,
+              "points": 2400,
+              "geometries": 108,
+              "textures": 4,
+              "programs": 18,
+              "frameMedianMs": 50.09999999997672,
+              "frameP95Ms": 266.5999999999767,
+              "frameSamples": 600
+            }
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "name": "focused-gallery",
+          "file": "focused-gallery.png (temporary evidence)",
+          "sha256": "f48a92364269610e389d99a4948a546dc41e5ee18b5f009ad492c7f4620e5c8c",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "review": "Diagnostic capture; not used as the final visual acceptance image."
+        },
+        {
+          "name": "focused-manufacturing",
+          "file": "focused-manufacturing.png (temporary evidence)",
+          "sha256": "1b620db91b0869f12ed5c7a4226b0f8331bf47fc8724f6312270dae03a106f1e",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "review": "Diagnostic capture; not used as the final visual acceptance image."
+        },
+        {
+          "name": "carrier-partial",
+          "file": "carrier-partial.png (temporary evidence)",
+          "sha256": "d5497724dcaa995f2c55e14653aa987dba2f3d716afbe23f00d598ce9b772480",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "review": "Reviewed pixels: carriage is physically offset and cloth remains rolled. Final frame-by-frame trajectory is recorded in the latest followup."
+        }
+      ],
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "assetFailures": [],
+      "resourceCycles": [
+        {
+          "cycle": 0,
+          "geometries": 108,
+          "textures": 4,
+          "programs": 18,
+          "quality": "low"
+        },
+        {
+          "cycle": 1,
+          "geometries": 108,
+          "textures": 4,
+          "programs": 18,
+          "quality": "low"
+        },
+        {
+          "cycle": 2,
+          "geometries": 108,
+          "textures": 4,
+          "programs": 18,
+          "quality": "low"
+        }
+      ],
+      "limitations": [
+        "No physical iOS, Android, Safari or Firefox device was available.",
+        "Audible output is checked by Web Audio state and bounded voice accounting; no human listening assessment is claimed.",
+        "Camera and touch checks use real browser input; screenshot review is recorded separately."
+      ],
+      "harnessSha256": "f55bad2da3e0bfab749278d82ce0bcfc4359d2958d4162cc67ffa3547a07c1f9",
+      "completedAt": "2026-12-10T02:15:09.016Z",
+      "summary": {
+        "passed": 10,
+        "failed": 2
+      },
+      "status": "failed",
+      "snapshotId": "final-semantic-fixes",
+      "timingCaveat": "Raw uncapped RAF intervals are recorded. Software rendering and deliberate synchronous test advances make these unsuitable for physical-device FPS claims."
+    },
+    {
+      "schemaVersion": 1,
+      "suite": "visual",
+      "startedAt": "2026-12-10T02:15:35.661Z",
+      "scope": "Built static application in a real headless Chromium with WebGL2. Software rendering in CI is not a physical-device performance result.",
+      "interactionPolicy": "Actual UI actions. The test hook stepTicks advances only simulation time. No session fixture or test-only mode mutation is used.",
+      "browser": {
+        "version": "158.0.8127.0",
+        "headless": true,
+        "renderer": "Chromium software WebGL2",
+        "desktopViewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "mobileViewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "files": {
+        "index.html": "e6a9f55a0bb5cd6f31dfb53d6a13f415dc02359ea54fe8326bf977adcd163aca",
+        "app.js": "423a66a3f9102860ccab8503b96920cac8c5c3294e1a35815df304bde2b92583",
+        "styles.css": "193d7f317c03ef4a248e156df37743a7618c7b10a2ddd48b222db6d3bd8084f3",
+        "src/canon.js": "4bbbbd13a88f9e0cf53e96e74d156287035ecf13e8895cd35715b5e698e88560",
+        "vendor/three.module.js": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+        "vendor/three.core.js": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+        "vendor/OrbitControls.js": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c",
+        "src/panels.js": "48a72aa15fc31630a8a66cfe691fe10938b64e8e647ae6c8766ef3000a60ca86",
+        "src/renderer.js": "54c15996303185ca74cf69c330b62556583a5b541fda6ce0e9e024a34e4608cd",
+        "src/environments.js": "b4dcaa069041879b1e9c66ff286cef710818d0ab3153fcca1f8a1bf3e284e758",
+        "src/simulation.js": "b98db9a33480b153b59dc58ebcacccff385e244069d84309079ab87ded00087d",
+        "src/textile.js": "45aaea58646d1c5b5d945628a932ee7cbf90604725c3118db081db0d17d292b1",
+        "src/audio.js": "78c4e2306868af6351fe75b15cbbd0324107751e4aa5363cde41045b92e243b8",
+        "src/storage.js": "6274b332121112831f171aab3b65c1b20f28472966912d89d146b87657e91362"
+      },
+      "checks": [
+        {
+          "name": "prepare an installed traffic textile through real controls",
+          "status": "passed",
+          "durationMs": 15114,
+          "details": {
+            "artId": "textile-ff0a7fe4",
+            "vesselId": "vessel-00100",
+            "journeyId": "journey-00101",
+            "sourceArrival": {
+              "id": "journey-00101",
+              "vesselId": "vessel-00100",
+              "origin": "anchor-01",
+              "destination": "anchor-02",
+              "route": [
+                "anchor-01",
+                "anchor-02"
+              ],
+              "time": 16.4,
+              "category": "passenger",
+              "units": 24
+            }
+          }
+        },
+        {
+          "name": "far textile crossing controls the actual thread display window",
+          "status": "passed",
+          "durationMs": 29877,
+          "details": {
+            "selected": {
+              "col": 31,
+              "row": 92,
+              "journeyId": "journey-00101"
+            },
+            "display": {
+              "startCol": 23,
+              "startRow": 76,
+              "columns": 16,
+              "rows": 20
+            },
+            "drawCalls": 2,
+            "picked3D": {
+              "col": 31,
+              "row": 86
+            }
+          }
+        },
+        {
+          "name": "latest carrier moves before unfolding and centrally displays the second work",
+          "status": "passed",
+          "durationMs": 26953,
+          "details": {
+            "stages": [
+              "I / A REAL DEPARTURE",
+              "II / SOMEWHERE, IT ARRIVED",
+              "III / ONE ARRIVAL, WITHIN THE ALL",
+              "IV / THE CONNECTIONS YOU MADE",
+              "V / THE INSTRUMENT REMEMBERS",
+              "VI / EACH CROSSING, MANUFACTURED",
+              "VII / OVER. UNDER. REMEMBER.",
+              "VIII / THE CARRIER RECEIVES A JOURNEY"
+            ],
+            "trajectory": [
+              {
+                "transport": 0.2333333333333333,
+                "reveal": 0,
+                "positions": [
+                  0,
+                  -18.400000000000002,
+                  0
+                ]
+              },
+              {
+                "transport": 0.36666666666666664,
+                "reveal": 0,
+                "positions": [
+                  0,
+                  -15.2,
+                  0
+                ]
+              },
+              {
+                "transport": 0.39999999999999997,
+                "reveal": 0,
+                "positions": [
+                  0,
+                  -14.400000000000002,
+                  0
+                ]
+              },
+              {
+                "transport": 0.43333333333333335,
+                "reveal": 0,
+                "positions": [
+                  0,
+                  -13.6,
+                  0
+                ]
+              },
+              {
+                "transport": 0.5000000000000001,
+                "reveal": 0,
+                "positions": [
+                  0,
+                  -11.999999999999996,
+                  0
+                ]
+              },
+              {
+                "transport": 0.5333333333333334,
+                "reveal": 0,
+                "positions": [
+                  0,
+                  -11.199999999999998,
+                  0
+                ]
+              },
+              {
+                "transport": 0.6666666666666669,
+                "reveal": 0,
+                "positions": [
+                  0,
+                  -7.999999999999996,
+                  0
+                ]
+              },
+              {
+                "transport": 0.8000000000000003,
+                "reveal": 0,
+                "positions": [
+                  0,
+                  -4.799999999999994,
+                  0
+                ]
+              },
+              {
+                "transport": 0.9666666666666671,
+                "reveal": 0,
+                "positions": [
+                  0,
+                  -0.7999999999999892,
+                  0
+                ]
+              },
+              {
+                "transport": 1,
+                "reveal": 0.08333333333333363,
+                "positions": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "transport": 1,
+                "reveal": 0.13333333333333366,
+                "positions": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "works": [
+              {
+                "id": "textile-ff0a7fe4",
+                "title": "Journey journey-00117"
+              },
+              {
+                "id": "textile-b4c148e0",
+                "title": "Woven in One Piece"
+              }
+            ],
+            "selected": "textile-b4c148e0",
+            "renderer": {
+              "camera": {
+                "position": [
+                  0,
+                  18.999999999999996,
+                  60
+                ],
+                "target": [
+                  0,
+                  19.999999999999996,
+                  -17
+                ],
+                "mode": "exhibition",
+                "view": ""
+              },
+              "renderer": "WebGL2",
+              "three": "187",
+              "quality": "low",
+              "qualityRequested": "auto",
+              "threadWindow": {
+                "startCol": 23,
+                "startRow": 76,
+                "columns": 16,
+                "rows": 20
+              },
+              "tracedEdges": [
+                "corridor-00103"
+              ],
+              "carrierPositions": [
+                0,
+                0,
+                0
+              ],
+              "drawCalls": 34,
+              "triangles": 17068,
+              "points": 0,
+              "geometries": 63,
+              "textures": 4,
+              "programs": 18,
+              "frameMedianMs": 83.39999999999418,
+              "frameP95Ms": 466.59999999999854,
+              "frameSamples": 500
+            },
+            "review": "Confirmed from actual pixels: newest work is on the central mount, fully visible beside the earlier left-hand work."
+          }
+        },
+        {
+          "name": "visual followup has no console, page or asset errors",
+          "status": "passed",
+          "durationMs": 0,
+          "details": {
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "assetFailures": 0
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "name": "focused-gallery",
+          "file": "focused-gallery.png (temporary evidence)",
+          "sha256": "4bbdb7817a7aaeec91a5412476dd83e07b106af83acd48be9f730a7607fbcee4",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "review": "Captured setup image; final acceptance uses the separately reviewed thread and gallery captures."
+        },
+        {
+          "name": "focused-thread-window",
+          "file": "focused-thread-window.png (temporary evidence)",
+          "sha256": "9076f9df03915a110f817bf005378f0331f35ab045be3ef7e7b0d29c2414a92c",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "review": "Reviewed pixels: over/under thread geometry is visible, selected far crossing is column 31 row 92, and the actual 16 by 20 display window covers it. Actual 3D pick returned column 31 row 86; scene used two draw calls."
+        },
+        {
+          "name": "visual-carrier-unfolding",
+          "file": "visual-carrier-unfolding.png (temporary evidence)",
+          "sha256": "c7896707c2aa5ce020d5754835e971a66062f152f171e95412a29426310331bd",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "review": "Reviewed pixels: the newest textile unfolds from the center mount after carrier transport; the retained older work remains at the left."
+        },
+        {
+          "name": "visual-two-work-gallery",
+          "file": "visual-two-work-gallery.png (temporary evidence)",
+          "sha256": "e89bb94028a97a5c57572ecd7309186c21fc5d6d5816813ec840a1d043ca8c4f",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "review": "Reviewed pixels: the newly completed selected work is centered, fully unfolded and unobscured by instruments; the earlier work remains at the left."
+        }
+      ],
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "assetFailures": [],
+      "resourceCycles": [],
+      "limitations": [
+        "No physical iOS, Android, Safari or Firefox device was available.",
+        "Audible output is checked by Web Audio state and bounded voice accounting; no human listening assessment is claimed.",
+        "Camera and touch checks use real browser input; screenshot review is recorded separately."
+      ],
+      "harnessSha256": "5c5ef4e65086f006c171266081e75d396a76b38c1b914c480f311085d96add9f",
+      "completedAt": "2026-12-10T02:16:51.008Z",
+      "summary": {
+        "passed": 4,
+        "failed": 0
+      },
+      "status": "passed",
+      "snapshotId": "final-gallery-and-rendering",
+      "timingCaveat": "Raw uncapped RAF intervals are recorded. Software rendering and deliberate synchronous test advances make these unsuitable for physical-device FPS claims."
+    },
+    {
+      "schemaVersion": 1,
+      "suite": "release-captures",
+      "startedAt": "2026-12-10T02:18:29.960Z",
+      "scope": "Built static application in a real headless Chromium with WebGL2. Software rendering in CI is not a physical-device performance result.",
+      "interactionPolicy": "Actual UI actions. The test hook stepTicks advances only simulation time. No session fixture or test-only mode mutation is used.",
+      "browser": {
+        "version": "158.0.8127.0",
+        "headless": true,
+        "renderer": "Chromium software WebGL2",
+        "desktopViewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "mobileViewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "files": {
+        "index.html": "e6a9f55a0bb5cd6f31dfb53d6a13f415dc02359ea54fe8326bf977adcd163aca",
+        "app.js": "423a66a3f9102860ccab8503b96920cac8c5c3294e1a35815df304bde2b92583",
+        "styles.css": "193d7f317c03ef4a248e156df37743a7618c7b10a2ddd48b222db6d3bd8084f3",
+        "src/canon.js": "4bbbbd13a88f9e0cf53e96e74d156287035ecf13e8895cd35715b5e698e88560",
+        "vendor/three.module.js": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+        "vendor/three.core.js": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+        "vendor/OrbitControls.js": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c",
+        "src/panels.js": "48a72aa15fc31630a8a66cfe691fe10938b64e8e647ae6c8766ef3000a60ca86",
+        "src/renderer.js": "54c15996303185ca74cf69c330b62556583a5b541fda6ce0e9e024a34e4608cd",
+        "src/environments.js": "b4dcaa069041879b1e9c66ff286cef710818d0ab3153fcca1f8a1bf3e284e758",
+        "src/simulation.js": "b98db9a33480b153b59dc58ebcacccff385e244069d84309079ab87ded00087d",
+        "src/textile.js": "45aaea58646d1c5b5d945628a932ee7cbf90604725c3118db081db0d17d292b1",
+        "src/audio.js": "78c4e2306868af6351fe75b15cbbd0324107751e4aa5363cde41045b92e243b8",
+        "src/storage.js": "6274b332121112831f171aab3b65c1b20f28472966912d89d146b87657e91362"
+      },
+      "checks": [
+        {
+          "name": "capture native observatory JPEG from the latest built app",
+          "status": "passed",
+          "durationMs": 4637,
+          "details": {
+            "name": "observatory",
+            "file": "docs/evidence/observatory.jpg",
+            "sha256": "f27d1ac800ef14f05fae856f3a7965ed912f42515fb02a9d3ee80b1aae257084",
+            "bytes": 103676,
+            "viewport": {
+              "width": 1440,
+              "height": 1000
+            },
+            "method": "Native Playwright JPEG screenshot, quality 70",
+            "review": "pending pixel inspection"
+          }
+        },
+        {
+          "name": "restore exported QA configuration through Import UI and capture centered gallery JPEG",
+          "status": "passed",
+          "durationMs": 24145,
+          "details": {
+            "capture": {
+              "name": "exhibition",
+              "file": "docs/evidence/exhibition.jpg",
+              "sha256": "d33e4d66526a55ebd79ebb9b6b140be83e110e21a4ece9e3d3121b6c28263ade",
+              "bytes": 160747,
+              "viewport": {
+                "width": 1440,
+                "height": 1000
+              },
+              "method": "Native Playwright JPEG screenshot, quality 70",
+              "review": "pending pixel inspection"
+            },
+            "setup": "Actual UI import of the session exported by the earlier focused browser test; screenshot setup only.",
+            "artId": "textile-65bb2622",
+            "works": 2
+          }
+        },
+        {
+          "name": "native capture session has no browser or asset errors",
+          "status": "passed",
+          "durationMs": 0,
+          "details": {
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "assetFailures": 0
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "name": "observatory",
+          "file": "docs/evidence/observatory.jpg",
+          "sha256": "f27d1ac800ef14f05fae856f3a7965ed912f42515fb02a9d3ee80b1aae257084",
+          "bytes": 103676,
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "method": "Native Playwright JPEG screenshot, quality 70",
+          "review": "Reviewed actual native JPEG pixels: authored observatory and legible entry controls."
+        },
+        {
+          "name": "exhibition",
+          "file": "docs/evidence/exhibition.jpg",
+          "sha256": "d33e4d66526a55ebd79ebb9b6b140be83e110e21a4ece9e3d3121b6c28263ade",
+          "bytes": 160747,
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "method": "Native Playwright JPEG screenshot, quality 70",
+          "review": "Reviewed actual native JPEG pixels: newest completed work is centered and fully visible; earlier work remains at left. Imported QA session contains two completed works."
+        }
+      ],
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "assetFailures": [],
+      "resourceCycles": [],
+      "limitations": [
+        "No physical iOS, Android, Safari or Firefox device was available.",
+        "Audible output is checked by Web Audio state and bounded voice accounting; no human listening assessment is claimed.",
+        "Camera and touch checks use real browser input; screenshot review is recorded separately."
+      ],
+      "harnessSha256": "693c088760e354d5541f4397b83617c439fdedfe50298588cb7cae9d79ddb0eb",
+      "completedAt": "2026-12-10T02:19:01.784Z",
+      "summary": {
+        "passed": 3,
+        "failed": 0
+      },
+      "status": "passed",
+      "snapshotId": "native-jpeg-release-evidence"
+    }
+  ],
+  "overall": {
+    "status": "passed",
+    "unresolvedFailures": 0,
+    "fullRegression": {
+      "passed": 22,
+      "failed": 0
+    },
+    "finalSourceRegression": {
+      "passed": 10,
+      "failed": 2,
+      "resolvedByLatestRun": 2,
+      "unresolved": 0
+    },
+    "latestVisualVerification": {
+      "passed": 4,
+      "failed": 0
+    },
+    "sourceHashPolicy": "Each run retains the exact SHA-256 hashes of the built runtime it tested. The full regression predates the semantic fixes; focused regression covers those fixes; the final gallery/renderer run covers the subsequent slot-mapping change and resolves both harness observations.",
+    "changesFromFullToFocused": [
+      "app.js",
+      "src/environments.js",
+      "src/renderer.js",
+      "src/simulation.js",
+      "src/textile.js"
+    ],
+    "changesFromFocusedToVisual": [
+      "src/renderer.js"
+    ],
+    "latestBuiltFilesMatchVisualSnapshot": true,
+    "nativeJpegCaptures": {
+      "passed": 3,
+      "failed": 0,
+      "runtimeMatchesFinalVisualVerification": true
+    }
+  },
+  "resolvedObservations": [
+    {
+      "failedSnapshot": "final-semantic-fixes",
+      "failedCheck": "far textile crossing controls the actual thread display window",
+      "snapshotId": "final-gallery-and-rendering",
+      "check": "far textile crossing controls the actual thread display window",
+      "result": "passed",
+      "explanation": "The earlier failure was a 20-second screenshot timeout after the functional assertions. The single-browser followup completed the screenshot and independently repeated the actual window, 3D picking and two-draw-call assertions."
+    },
+    {
+      "failedSnapshot": "final-semantic-fixes",
+      "failedCheck": "presentation physically transports the carrier before unfolding the textile",
+      "snapshotId": "final-gallery-and-rendering",
+      "check": "latest carrier moves before unfolding and centrally displays the second work",
+      "result": "passed",
+      "explanation": "The earlier sparse sample did not satisfy an intermediate-position assertion. The final check records actual carriage matrices on every rendered frame: x moves from -18.4 through intermediate values to 0; reveal stays 0 until transport completes, then increases."
+    }
+  ],
+  "visualReview": {
+    "status": "passed",
+    "latestRepresentativeImages": [
+      "focused-thread-window.png",
+      "visual-carrier-unfolding.png",
+      "visual-two-work-gallery.png"
+    ],
+    "findings": "The first-work and newest-work gallery composition, out-of-sphere journey cameras, far-crossing 3D inspection, actual carrier movement followed by unfolding, observatory, working loom and touch layouts were inspected from captured pixels."
+  },
+  "finalizedAt": "2026-12-10T02:19:19.139718+00:00",
+  "releaseImages": [
+    {
+      "name": "observatory",
+      "file": "docs/evidence/observatory.jpg",
+      "sha256": "f27d1ac800ef14f05fae856f3a7965ed912f42515fb02a9d3ee80b1aae257084",
+      "bytes": 103676,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "Native Playwright JPEG screenshot, quality 70",
+      "review": "Reviewed actual native JPEG pixels: authored observatory and legible entry controls."
+    },
+    {
+      "name": "exhibition",
+      "file": "docs/evidence/exhibition.jpg",
+      "sha256": "d33e4d66526a55ebd79ebb9b6b140be83e110e21a4ece9e3d3121b6c28263ade",
+      "bytes": 160747,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "Native Playwright JPEG screenshot, quality 70",
+      "review": "Reviewed actual native JPEG pixels: newest completed work is centered and fully visible; earlier work remains at left. Imported QA session contains two completed works."
+    }
+  ]
+}

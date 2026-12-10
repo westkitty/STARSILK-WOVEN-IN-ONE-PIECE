@@ -2,40 +2,42 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142d28">
-  <title>Project Template · Static Starter</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07131b">
+  <meta name="description" content="Construct a connection across the All. Follow the journey it makes possible. Weave its memory into something that endures.">
+  <title>STARSILK — Woven in One Piece</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307131b'/%3E%3Cpath d='M12 18L52 46M12 32L52 18M12 46L52 32M20 12V52M44 12V52' stroke='%23d3b984' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" defer></script>
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
 <body>
-  <a class="skip-link" href="#content">Skip to content</a>
-  <main id="content" tabindex="-1">
-    <header class="hero">
-      <div class="container">
-        <p class="eyebrow">Static starter preview</p>
-        <h1>&lt;PROJECT_NAME&gt;</h1>
-        <p class="purpose">&lt;PROJECT_PURPOSE&gt;</p>
-        <a class="setup-link" href="#setup">Go to setup checklist <span aria-hidden="true">↓</span></a>
-      </div>
+  <a class="skip-link" href="#workspace">Skip to instruments</a>
+  <main id="experience">
+    <canvas id="universe" aria-label="Interactive three-dimensional observatory. Drag to orbit, scroll to approach. Use the instruments for keyboard-accessible selection." tabindex="0"></canvas>
+    <div id="scene-labels" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="masthead">
+      <button class="wordmark" data-action="mode" data-mode="observatory" aria-label="Return to the Grand Observatory"><span class="sigil" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 40 40" fill="none"><path d="M20 2V38M2 20H38M7 7L33 33M7 33L33 7" stroke="currentColor" stroke-width="1"/><path d="M20 11L29 20L20 29L11 20Z" stroke="currentColor"/></svg></span><span>STARSILK<small>WOVEN IN ONE PIECE</small></span></button>
+      <div class="masthead-right"><span id="sim-status" class="eyebrow">AN EXPERIMENTAL INSTRUMENT</span><button id="sound-button" class="icon-button" data-action="sound" aria-label="Enable sound" title="Sound">♪</button><button class="icon-button" data-action="settings" aria-label="Open settings" title="Settings">⚙</button><button class="icon-button" data-action="fullscreen" aria-label="Toggle fullscreen presentation" title="Fullscreen">⛶</button></div>
     </header>
-    <section id="setup" aria-labelledby="setup-title">
-      <div class="container">
-        <h2 id="setup-title">Set up your project</h2>
-        <ol class="checklist" role="list">
-          <li>
-            <label><input type="checkbox"> <span><strong>Add your project details</strong><span>Replace the example name and purpose, then set the page title and theme color.</span></span></label>
-          </li>
-          <li>
-            <label><input type="checkbox"> <span><strong>Preview and validate</strong><span>Check the page at narrow and wide widths, then run the Python validation suite.</span></span></label>
-          </li>
-          <li>
-            <label><input type="checkbox"> <span><strong>Publish and verify</strong><span>Select GitHub Actions in Settings → Pages, then open the deployment URL.</span></span></label>
-          </li>
-        </ol>
-        <p class="progress" aria-live="polite"></p>
-      </div>
-    </section>
+    <section id="intro" class="intro" aria-labelledby="intro-title"><p class="eyebrow">I / THE GRAND OBSERVATORY</p><h1 id="intro-title">The distance exists.<br><em>The connection<br>is yours to make.</em></h1><p class="intro-copy">Build a passage through the All.<br>Follow a life it carries.<br>Weave the journey into memory.</p><div class="intro-actions"><button class="primary-button" data-action="mode" data-mode="all">Enter the All <span>↗</span></button><button class="text-button" data-action="first">Begin with one connection <span>→</span></button></div><p class="authorship">STINKY WEASEL PRODUCTIONS <span>·</span> ACROSS THE ALL</p></section>
+    <section id="scene-heading" class="scene-heading" hidden><p class="eyebrow" id="scene-kicker"></p><h1 id="scene-title"></h1><p id="scene-description"></p></section>
+    <section id="workspace" class="instrument" aria-label="Contextual instruments" tabindex="-1" hidden><div class="instrument-top"><span id="panel-title">Instruments</span><button class="icon-button" data-action="collapse" aria-label="Collapse instruments">−</button></div><div id="panel-content"></div></section>
+    <button id="reopen" class="reopen" data-action="collapse" hidden>Open instruments +</button>
+    <div id="journey-caption" class="journey-caption" hidden></div>
+    <div id="presentation-banner" class="presentation-banner" hidden><span id="presentation-text"></span><button data-action="cancel-presentation">Return to free observation ×</button></div>
+    <footer class="footer">
+      <div class="time-controls" aria-label="Simulation time"><button data-action="pause" id="pause-button" aria-label="Pause simulation">Ⅱ</button><button data-action="step" aria-label="Advance one simulation step" title="Step 0.1 simulation units">▷</button><select id="speed" aria-label="Simulation speed"><option value="1">1×</option><option value="4">4×</option><option value="12">12×</option></select><span id="clock">00:00</span></div>
+      <nav id="mode-nav" class="mode-nav" aria-label="Environments"><button data-action="mode" data-mode="observatory" class="active" aria-current="page"><span>01</span>Observatory</button><button data-action="mode" data-mode="all"><span>02</span>The All</button><button data-action="mode" data-mode="foundry"><span>03</span>Foundry</button><button data-action="mode" data-mode="network"><span>04</span>Network</button><button data-action="mode" data-mode="journey"><span>05</span>Journey</button><button data-action="mode" data-mode="archive"><span>06</span>Absence</button><button data-action="mode" data-mode="loom"><span>07</span>The Loom</button></nav>
+      <button class="reset-view" data-action="reset-camera" title="Reset camera (R)" aria-label="Reset camera">↺ <span>View</span></button>
+    </footer>
+    <div id="status-line" class="status-line"><span class="live-dot"></span><span id="status-text">The instrument is waking.</span><span class="interaction-hint">DRAG TO ORBIT · SCROLL TO APPROACH</span></div>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <dialog id="dialog"><form method="dialog"><button class="dialog-close icon-button" aria-label="Close dialog">×</button></form><div id="dialog-content"></div></dialog>
+    <input id="import-file" type="file" accept="application/json,.json" hidden>
+    <section id="graphics-fallback" hidden><h2>The instrument can still be operated.</h2><p>Three-dimensional rendering is unavailable in this browser. Network construction, journeys, textile design, saving and export remain available through the instruments.</p></section>
   </main>
+  <noscript>This instrument needs JavaScript. Enable JavaScript to construct connections and weave journeys.</noscript>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>

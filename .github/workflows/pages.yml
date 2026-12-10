@@ -23,13 +23,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/configure-pages@v5
-      - name: Validate repository
-        run: python3 -m unittest discover -s tests -v
-      - name: Stage public files
-        run: |
-          mkdir -p dist-pages
-          install -m 0644 index.html styles.css app.js .nojekyll dist-pages/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install pinned runtime
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Validate domain behavior and release packaging
+        run: npm run validate
+      - name: Verify release identity
+        run: node --input-type=module -e "import fs from 'node:fs'; const b=JSON.parse(fs.readFileSync('dist-pages/build.json','utf8')); if(b.commit!==process.env.GITHUB_SHA) throw new Error('Build identity mismatch');"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-pages
@@ -47,6 +50,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Verify repository Pages configuration
+        uses: actions/configure-pages@v5
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4

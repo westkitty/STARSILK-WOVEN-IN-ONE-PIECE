@@ -1,0 +1,14 @@
+{
+  "name": "starsilk-woven-in-one-piece",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An experimental instrument for infrastructure, journeys and woven memory across the All.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "validate": "npm test && python3 -m unittest discover -s tests -v && npm run build"
+  },
+  "dependencies": {"three": "0.187.0"},
+  "engines": {"node": ">=22"}
+}

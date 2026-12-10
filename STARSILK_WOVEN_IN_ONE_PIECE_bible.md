@@ -1,0 +1,176 @@
+# STARSILK — Woven in One Piece · Project Bible
+
+## Purpose and governing commission
+
+**Across the All · Stinky Weasel Productions**
+
+This experience makes a reversible causal relationship playable:
+
+1. An experimental infrastructure connection admits a valid route.
+2. A persistent vessel actually travels that route and records arrival.
+3. A textile manufactures a source-linked artistic record.
+4. That record can lead back to the original journey and network.
+
+The observatory, foundry, loom, exhibition and their mechanics are experience-design inventions. No puzzle, prescribed solution or progression gate is permitted. Scale and beauty do not excuse fabricated simulation outcomes.
+
+## Baseline and authorized target
+
+- Repository: <https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE>.
+- Verified starting commit: `2f47ecd04b2fdf553ed50cabcac65de2df8a44c5`.
+- Default and authorized publication branch at admission: `main`.
+- Expected Pages destination: <https://westkitty.github.io/STARSILK-WOVEN-IN-ONE-PIECE/>.
+- Current author commission explicitly authorizes implementation, staging, commits, push and Pages updates for this target.
+- No force-push, unrelated repository mutation, canon-source mutation, private-original publication or sharing changes are authorized.
+
+Reverify the target and head before each publication. Preserve unrelated user changes. A changed remote or repository identity is a stop condition for mutation.
+
+## Source hierarchy and canon boundaries
+
+The current author commission governs the delivered experience. The pinned public Dossier supplies authored prose authority; machine-enforced invariants are only a subset. The existing Map supplies precedent with explicit cartographic limits. Reference collection completion and QA receipts do not constitute human approval.
+
+See [docs/REFERENCES.md](docs/REFERENCES.md) for exact public source paths and pins. Public code separates public canon, author-commission constraints and privately inspected visual-reference influence. No private identifier belongs in this Bible or the build.
+
+Protected distinctions:
+
+- Hookshot is anchored, connection-dependent infrastructure. A temporary physical line is not an abstract mapped corridor.
+- Starsilk is the literal underlying substrate. Routine transportation never extracts it from stars; extraction causes immediate collapse.
+- The ordinary manufactured textile is artistic representation, not Starsilk manipulation.
+- The Siege Wall appears as appropriate missing sky, not a fence, net or decorative grid.
+- Blood Rings are rigid vitrified atrocity remains, not ornamental halos.
+- Tiger's heliocide and the later Starbinding remain separate events.
+- Syrin biological inerting is concentration-dependent. Historical Hookshot isolation is not an upgrade puzzle. Conventional starship access remains a distinct concept.
+- All simulation coordinates, operating capacities, timings, populations, vessels, arrangements and routes are experimental.
+- No Dexter, unrelated universe, new canonical protagonist, invented historical campaign or factual claim inferred from an unapproved illustration.
+
+## Architecture decisions
+
+Vanilla ES modules preserve the starter's JavaScript lane. Three.js is pinned at 0.187.0 and served as local production assets. No additional UI framework, runtime CDN, paid service, backend or telemetry is required.
+
+| Owner | Responsibility |
+| --- | --- |
+| `app.js` | Sole animation lifecycle, domain command routing, DOM state, undo/redo orchestration and presentation state. |
+| `src/simulation.js` | Serializable graph, infrastructure lifecycle, deterministic routing, capacity, vessel phases and arrival history. |
+| `src/textile.js` | Persistent crossing plan, manufactured crossing flags, mapping modes and motif provenance. |
+| `src/renderer.js` | Renderer, staged camera frames, input-to-selection, derived scene state and resource disposal. |
+| `src/environments.js` | Original procedural observatory, anchors, vessels, worlds, loom and exhibition geometry. |
+| `src/canon.js` | Read-only public exhibit/reference data and source distinctions. |
+| `src/storage.js` | Validated session admission, atomic IndexedDB storage and explicit volatile fallback. |
+| `src/audio.js` | Gesture-unlocked original synthesis, independent buses, phase cues and bounded voice cleanup. |
+| `scripts/build.mjs` | Explicit complete production allowlist and build identity. |
+
+The simulation uses fixed 0.1-unit steps. Rendering reads it; it cannot create arrival history. A capped rendering catch-up policy protects responsiveness. Spatial scales are bounded staged frames, not a single literal astronomical coordinate system. Persistent groups and shared geometry bound resources; replacement owns disposal.
+
+## Network and transit contract
+
+Five demonstrations share one original celestial atlas. First Connection begins with two nodes, no corridor and a waiting vessel. No arrival can occur before valid operational connectivity.
+
+Each vessel retains a persistent identity. Each completed journey has its own identity and actual route. Six categories are passenger, freight, research, exploration, maintenance and humanitarian.
+
+The nine transit phases are lock-on, launch, mag-lock, tension, transit, arrival, release, retraction and reorientation. Manual mode pauses at phase boundaries; time controls never bypass route validity.
+
+New departures cannot use closed infrastructure. An uncommitted departure is canceled when its corridor becomes unavailable. A magnetically committed leg may complete using retained suspended/retiring infrastructure. Removed infrastructure remains only until committed traffic releases it, and admits no new traffic. Tests exercise these distinctions.
+
+Graph crossings do not create interchanges. An interchange requires actual shared node identity. Route tie breaking is deterministic.
+
+## Textile and artistic provenance
+
+Six material responses: spun linen, brushed wool, ordinary silk, copper filament, glass fiber and carbon fiber. Eight structural drafts: plain, twill, five-shaft satin, basket, warp rib, herringbone, double-cloth study and jacquard study.
+
+The default grid contains 64 × 96 = 6,144 crossings. Bounds are 128 columns and 192 rows. Each crossing records its over/under relation and actual manufactured flag. Shuttle direction alternates across rows. Bare warp exists ahead of production; the renderer must not present a completed texture mask as manufacturing.
+
+Five mapping modes:
+
+- Topology: source nodes and edges.
+- Traffic: actual recorded arrivals only.
+- Regional: selected experimental regions and their relationships.
+- Comparative: changed network relationships against another saved configuration.
+- Free: authored pattern without implied transport.
+
+Each artwork retains an independent network snapshot and source motifs. A journey motif carries arrival and vessel IDs. Cell edits change the weave, never the network. Dense captures are bounded and disclose omitted motif count. `complete: true` in the Canvas renderer is explicitly a draft preview and must not be represented as manufactured output.
+
+Optional living capture is an explicit opt-in to `appendTrafficJourneys`. Only newly recorded actual arrivals can be appended. It protects all made crossings and existing motif-bearing cells, uses unused ground bands, then extends to at most 192 rows. Exact previously captured arrival records survive live-history eviction. `source.liveFull` and the omitted count expose capacity exhaustion. The artwork identity remains stable; render caches must observe revision and row-count changes. Ordinary captures are unchanged unless this operation is enabled.
+
+## Persistence
+
+Session schema version 1 contains world, current art, collection and allowlisted preferences. Every import validates before changing the active session. Unsupported versions fail rather than guessing a migration.
+
+The local database is `starsilk-woven-v1`; named sessions and two rotating autosave checkpoints share a snapshots store. Twelve named slots and twelve artworks per session are supported. An invalid current checkpoint may recover the independently validated previous checkpoint. Failed writes must surface. The memory adapter is explicitly volatile and never described as a durable save.
+
+JSON export is the portable record. A failed import must leave both current state and last good recovery data intact.
+
+## Sound and interaction
+
+No audio begins before user unlock. Music, ambience and effects are independent; silence remains available. The original synthesizer uses one context, a small set of shared ambient/music oscillators and bounded transient phase cues. At most16 total voices are active, with explicit disconnect/stop ownership. The archive suppresses transit cues and fades its beds.
+
+Semantic DOM instruments accompany visual picking. Preserve visible focus, keyboard operation, touch targets, reduced-motion alternatives, pause/step, reset camera and confirmation of destructive local-save actions.
+
+## Validation commands
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm test
+python3 -m unittest discover -s tests -v
+npm run build
+python3 -m http.server --bind 127.0.0.1 --directory dist-pages 8000
+```
+
+The aggregate command is `npm run validate`. Domain tests, build checks, browser observation, complete user path and actual-device measurements are separate proof states. Reference [EVIDENCE.md](EVIDENCE.md) before making any claim.
+
+## Build and deployment contract
+
+The build includes all source modules, the local Three.js runtime and matching controls, notices and `build.json`. It excludes private references, provenance, development dependencies, Git metadata and execution logs. All runtime paths are relative.
+
+CI uses Node.js 24 and installs the pinned lockfile with scripts disabled. Only the configured default branch passes the Pages deployment gate. The released commit, matching Actions run, live `build.json` and public interactive check are required evidence. Push success alone is insufficient.
+
+## Limitations and continuation
+
+The atlas, environments and staged travel frames are bounded authored approximations. They do not establish full astrophysical geography, population behavior or a canon-approved industrial design. Distant traffic uses identity-preserving signals; the selected vessel has articulated geometry. Textile folds are analytic drape approximations rather than full cloth physics. The historical archive preserves source constraints, not a playable reenactment of atrocities. No target-device frame rate is claimed without measurement.
+
+To continue:
+
+1. Read this Bible, operational state, feature matrix and latest evidence.
+2. Verify repository identity, branch, head and the actual current files.
+3. Resume the earliest incomplete acceptance path; keep the shared domain state authoritative.
+4. Add a focused regression only for a concrete protected behavior.
+5. Record measured outcomes and preserve unknowns.
+6. After authorized release, verify the exact deployed commit and live user path.
+
+## Additive ledger
+
+### 2026-12-09 · Foundation and domain proof
+
+The clean template baseline was admitted. Source access and private visual review established the canon boundaries and procedural-only art policy. The deterministic graph/vessel, textile, persistence and audio modules were implemented.
+
+At this checkpoint, `npm test` ran 48 tests with zero failures or skips. The integrated CPU fixture proved the disconnected negative control, a commissioned connection, real arrival, 6,144 manufactured crossings and preserved identity after reload. Browser rendering, audible output, actual IndexedDB and hosted deployment remained unverified. No release SHA or live-deployment claim was invented.
+
+Future work should append a dated evidence-backed ledger entry; preserve this original checkpoint.
+
+### 2026-12-09 · Complete artifact packaging
+
+The Pages and validation workflows now install the pinned runtime with Node.js 24 and invoke the project validation/build path. The old four-file staging command is removed. The built artifact includes all local modules, Three.js core/module files, matching OrbitControls, notices and build identity. Seven Python shell/module/packaging checks passed; the optional Ruby/Psych syntax check was skipped because that parser was unavailable. Browser, hosted deployment and actual-device claims remain separate pending evidence.
+
+### 2026-12-09 · Living traffic and release-candidate status
+
+Five focused live-weaving tests were added and the full JavaScript suite now passes 53 tests: 18 simulation, 21 textile, 11 persistence and three audio. The new opt-in capture grows from real arrival records without rewriting made crossings, remains bounded, and reloads with its earlier source records intact.
+
+Initial Chromium 158 / WebGL2 desktop observation exercised the real causal path and IndexedDB. A consolidated browser QA pass is active; its final report must be read before broadening proof states. The old missing-browser-executable limitation is no longer the active blocker.
+
+The original starter Pages run 48449204541 failed at configure-pages with a site lookup 404 and skipped deployment. Pages Actions configuration requires an administrative capability absent from the current authenticated code-write path; the workflow token cannot enable the site. No release commit, successful application deployment or verified live build is recorded at this checkpoint. The release engineer owns the next evidence entry.
+
+### 2026-12-09 · Initial browser findings and publication separation
+
+The initial software-WebGL2 Chromium 158 report records 17 passed scenarios and one failed save/restore harness assertion, which selected the first anchor rather than the actual selected destination. The harness was corrected and a final run is active; that assertion does not establish an application restore defect. Separately, an application audit found a cross-reset vessel identity-lineage collision in artwork return. Its repair and focused regression remain pending. Do not mark all browser paths verified before the final current-build readback.
+
+Automatic quality now starts low on narrow screens and reduces desktop medium to low after a qualifying sustained frame-time sample; manual settings override it. This is an adaptive policy, not a frame-rate guarantee. GPU resource counts were stable in the initial warmed navigation sample, but later changed builds still need their own readback.
+
+Pages configuration checking moved into the deploy job. Build validation and artifact upload can now produce a recoverable candidate even when the repository still lacks enabled Pages configuration. This preserves the publication gate and does not claim the site is live.
+
+### 2026-12-09 · Verified release candidate
+
+All 55 JavaScript tests pass: 19 simulation, 22 textile, 11 persistence and three audio. The new regressions prove atomic anchor metadata validation and executable source restoration after more than 2,700 actual arrivals. Seven Python checks and the complete build pass; both YAML files were additionally parsed with PyYAML.
+
+The completed Chromium158/WebGL2 full suite passed 22 scenarios. Focused source repairs and latest visual readbacks leave zero unresolved failures. Each run retains its own exact runtime hashes in `docs/evidence/browser-qa.json`; the latest build matches the final visual snapshot. Real exports, IndexedDB reload, touch, all phases/cameras/demonstrations, full-pool presentation, identity collision recovery, Undo/Redo preservation and source-linked crossings were exercised.
+
+Close thread inspection now uses two instanced batches and shows the selected global cell neighborhood. The carrier physically translates before unfolding; the newest work is centrally mounted. Three representative final scene cycles retained identical GPU resource counts. The CPU-only 1,000-vessel benchmark averaged1.48ms per fixed tick in this environment; no physical-device frame rate is implied.
+
+The application is validated for publication. The release engineer must still record the actual pushed SHA, matching Actions outcome and public build identity, or the exact provider/configuration blocker. The earlier starter failure is not evidence of the new release outcome.
