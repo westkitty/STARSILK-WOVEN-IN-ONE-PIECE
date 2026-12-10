@@ -20,6 +20,12 @@ The artifact/asset benchmark records exact payload totals and compatible procedu
 
 The current browser evidence covers all **22 distinct general scenarios** across an interrupted broad snapshot (15 observed passes) and the final-patch closeout (seven remaining scenarios plus one setup, eight passes). Focused UI **17/17** and capacity **10/10** use the broad snapshot; null-art import **3/3** and final captures **3/3** use the final patch. Only app.js differs between those runtime snapshots. Four final native captures were individually inspected. Zero console/page/asset errors were recorded in the final closeout and focused runs; the interrupted partial run does not retain its complete session accumulators. The [sweep evidence index](docs/evidence/sweep-2026-12-09/README.md) identifies the retained pre-fix failures and async-harness timing correction separately.
 
+## Verified sweep publication
+
+Application checkpoint **f7efaae220f3a7aeec875e3300e6dd59cb737d65** is published. [Validation 48471370886](https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE/actions/runs/48471370886) and [Pages 48471370855](https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE/actions/runs/48471370855) succeeded. CI passed **85/85 JavaScript and 8/8 Python checks**; the optional parser skipped locally ran successfully there. All **20 public files** (18 application assets and two diagnostic JSON files) match the local build byte-for-byte.
+
+The hosted controls created a connection, produced a real arrival, captured and installed the textile for **journey-00117 / vessel-00100**, then returned to that same vessel. WebGL is explicitly disabled in the cloud browser, so this establishes hosted fallback behavior; local WebGL2 reports/captures establish rendering. [Complete publication evidence](docs/evidence/sweep-2026-12-09/release-verification.json). This evidence-only checkpoint changes no runtime files; its later deployed branch-head identity must be read back separately.
+
 ## Historical initial-release evidence
 
 The following sections describe the original application checkpoint and its own run snapshots. They are retained for continuity rather than relabeled as tests of 0.1.1.

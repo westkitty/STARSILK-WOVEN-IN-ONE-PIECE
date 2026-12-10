@@ -7,11 +7,13 @@
 | Publication branch | main |
 | Release version | 0.1.1 |
 | Sweep baseline | 86648b5806e12667ac5f91136f874e3ca3323b93 |
-| State | VALIDATED_RELEASE_CANDIDATE |
+| State | PUBLISHED_AND_VERIFIED |
+| Application checkpoint | f7efaae220f3a7aeec875e3300e6dd59cb737d65 |
+| Live site | https://westkitty.github.io/STARSILK-WOVEN-IN-ONE-PIECE/ |
 | Current objective | Comprehensive bug sweep, repairs, twenty performance/asset improvements and verified Pages publication. |
 | Domain validation | 85 passing JavaScript checks: 27 simulation, 31 textile, 15 storage, five audio, seven rendering resources. |
 | Build validation | Seven Python checks, one optional local Ruby/Psych skip; clean lockfile installation with scripts disabled. |
-| Browser | All 22 general scenarios covered (15 broad + seven final closeout); UI 17/17, capacity 10/10, null-art import 3/3 and final captures 3/3. Exact snapshot scopes retained; publication readback pending. |
+| Browser | All 22 general scenarios covered (15 broad + seven final closeout); UI 17/17, capacity 10/10, null-art import 3/3 and final captures 3/3. Exact snapshot scopes retained; public artifact and hosted fallback roundtrip verified. |
 | Dependency audit | Zero reported known vulnerabilities in the recorded npm audit. |
 | Updated | 2026-12-09 · America/Detroit |
 
@@ -29,9 +31,13 @@ The final simulation comparison against the exact baseline completes the 1,000-v
 
 The [evidence index](EVIDENCE.md), [sweep reports](docs/evidence/sweep-2026-12-09/), [simulation benchmark](benchmarks/simulation-performance.json), [textile/storage browser report](tests/benchmarks/textile-storage-browser-results.json) and [asset benchmark](benchmarks/renderer-assets.json) retain the exact scope and source hashes. History measurements count serialization code units, not measured heap reductions. Texture and submission counts do not establish GPU FPS.
 
-## Publication boundary
+## Published release
 
-The user authorized staging, commits, push and Pages for this verified repository and main. The next release must compare the exact local/remote tree, guard the expected branch head, observe successful validation and Pages runs, and read the public build/artifact back. Until those observations are recorded, the previous published application remains the live reference. Its successful initial-release evidence remains in EVIDENCE.md; the original starter Pages failure is resolved.
+Application checkpoint `f7efaae220f3a7aeec875e3300e6dd59cb737d65` was published to main after exact local/remote tree comparison and an expected-head-guarded, non-force update. [Validation 48471370886](https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE/actions/runs/48471370886) and [Pages 48471370855](https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE/actions/runs/48471370855) succeeded, including actual deployment. CI passed all 85 JavaScript and eight Python checks.
+
+Public build.json identifies version 0.1.1 and that exact application commit. All 18 application assets plus both diagnostic files matched the local build byte-for-byte. The hosted controls completed a new connection → actual arrival → manufactured textile → exhibition → same vessel roundtrip. The cloud browser disables WebGL; local software-WebGL2 tests and inspected captures provide rendering proof. [Release evidence](docs/evidence/sweep-2026-12-09/release-verification.json).
+
+This state record is a later evidence-only checkpoint; it does not alter runtime or build inputs. Any subsequent Pages publication must read back its own final build identity. Earlier release evidence remains intact and is explicitly historical.
 
 ## Practical limits and continuation
 

@@ -26,6 +26,6 @@ Domain execution and browser proof are separate. See the [0.1.1 sweep](docs/BUG_
 | Final presentation and cancellation | Full sequence + full-pool regression | Actual vessel and exact journey; separate reduced-motion behavior. |
 | Adaptive quality and resource cleanup | Browser, actual context loss/restoration and instance-buffer accounting | Lazy asset construction, static instancing and bounded cloth quality; no physical-device frame-rate promise. |
 | Complete static production artifact | Parsed module graph + source/output hash and build tests | Minified local modules/CSS, integrity manifest, pinned Three.js and notices; no runtime CDN. |
-| GitHub Pages publication | Initial release historically passed both workflows, public SHA and 17-file verification; 0.1.1 readback pending | Hosted semantic controls and local WebGL2 rendering retain separate proof scopes. Current identity belongs in PROJECT_STATE.md and the matching release evidence. |
+| GitHub Pages publication | Release 0.1.1 passed both workflows, public commit and all 20 deployed-file comparisons; hosted fallback roundtrip passed | Hosted semantic controls and local WebGL2 rendering retain separate proof scopes. Current identity belongs in PROJECT_STATE.md and the matching release evidence. |
 
 All player coordinates, durations, capacities, populations and routes are experimental. No private reference artwork is distributed. The scene scale and cloth folds are bounded approximations, while graph, journey and crossing state are actual data.

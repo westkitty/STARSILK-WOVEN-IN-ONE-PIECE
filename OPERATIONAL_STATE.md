@@ -20,13 +20,13 @@ Packet schema 1 remains current. IndexedDB version 2 adds metadata indexing with
 
 ## Current verification state
 
-VALIDATED_RELEASE_CANDIDATE for release 0.1.1. The domain suite has 85 passing checks: 27 simulation, 31 textile, 15 persistence, five audio and seven rendering-resource tests. Seven Python application/build checks pass; optional Ruby/Psych parsing is skipped locally. The lockfile installs with scripts disabled. Recorded npm audit reports zero known vulnerabilities.
+PUBLISHED_AND_VERIFIED application release 0.1.1. The domain suite has 85 passing checks: 27 simulation, 31 textile, 15 persistence, five audio and seven rendering-resource tests. Seven Python application/build checks pass; optional Ruby/Psych parsing is skipped locally. The lockfile installs with scripts disabled. Recorded npm audit reports zero known vulnerabilities.
 
 The [sweep report](docs/BUG_SWEEP_2026-12-09.md) owns the exact twenty-item ledger and defect details. Simulation performance comparisons retain identical outputs, twenty released-state parity fixtures and 1,200 seeded mutation actions. Textile drawing has 1,347 exact pixel comparisons; IndexedDB migration preserves twelve records and both checkpoints. Browser general, focused, capacity and capture reports each retain their own built-source hashes.
 
-All 22 distinct browser integration scenarios are covered: 15 observed passes on the broad snapshot and the remaining seven on the final patch; that closeout also passes one setup. Focused UI 17/17 and capacity 10/10 use the broad snapshot. Null-art import 3/3, final captures 3/3 and domain/build checks use the final patch. Four final captures were individually inspected. Only app.js differs between those runtime snapshots. The actual publication identity still requires matching Actions and public readback. Do not relabel a previous snapshot's successful run as proof of a later changed build. Original release history is retained in EVIDENCE.md and the additive Bible ledger.
+All 22 distinct browser integration scenarios are covered: 15 observed passes on the broad snapshot and the remaining seven on the final patch; that closeout also passes one setup. Focused UI 17/17 and capacity 10/10 use the broad snapshot. Null-art import 3/3, final captures 3/3 and domain/build checks use the final patch. Four final captures were individually inspected. Only app.js differs between those runtime snapshots. Application checkpoint f7efaae220f3a7aeec875e3300e6dd59cb737d65 has matching successful validation and Pages runs and exact public 20-file readback. CI passed all eight Python checks, including the parser skipped locally. Hosted fallback controls completed the new journey-to-textile-to-same-vessel roundtrip. Do not relabel a previous snapshot's successful run as proof of a later changed build. Original release history is retained in EVIDENCE.md and the additive Bible ledger.
 
-## Release procedure
+## Subsequent release procedure
 
 1. Preserve the completed exact-source checks, final screenshots and per-snapshot evidence.
 2. Verify repository, branch, remote head, intended diff and absence of private reference data.
@@ -37,6 +37,8 @@ All 22 distinct browser integration scenarios are covered: 15 observed passes on
 7. Append actual release evidence, publish the documentation checkpoint if needed, and verify that final public SHA too.
 
 The Pages configuration action remains in the deploy job after complete artifact validation and upload. The old starter site-lookup 404 is historical; the initial application deployment already resolved it. Push, upload or build success alone is not deployment proof.
+
+The completed application publication is recorded in docs/evidence/sweep-2026-12-09/release-verification.json: validation run 48471370886, Pages run 48471370855, exact tree a89703b28a61b8d5ec3626634e9dfdf43a589541. This later evidence checkpoint changes no runtime/build input. The release engineer must verify its own final public build identity after publishing it.
 
 ## Evidence and limitations
 

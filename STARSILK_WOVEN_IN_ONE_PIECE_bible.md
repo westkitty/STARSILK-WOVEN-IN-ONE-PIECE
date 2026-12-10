@@ -195,3 +195,13 @@ The domain suite now contains 85 passing checks: 27 simulation, 31 textile, 15 s
 Combined simulation benchmarks show 4.27× faster traffic stepping on the recorded workload, with identical hashes. Representative browser manufacture drawing takes 67.6% less time. These measurements, production payload counts, before/after UI work probes, source hashes and remaining limits are retained in the sweep evidence rather than generalized into hardware FPS claims. Incremental canvas caches add bounded auxiliary pixel storage, a deliberate documented tradeoff.
 
 The candidate uses release 0.1.1. Publication must append the actual checkpoint, matching Actions success and public file/build verification; local success alone does not complete that boundary. Previous release and source/canon ledgers remain intact. No private references, canonical sources or unrelated repositories were changed.
+
+### 2026-12-09 · Sweep release published and verified
+
+Release 0.1.1 application checkpoint `f7efaae220f3a7aeec875e3300e6dd59cb737d65` was published to main with exact local/remote tree `a89703b28a61b8d5ec3626634e9dfdf43a589541`, a guarded expected-head update and no force push. Validation run 48471370886 and Pages run 48471370855 succeeded, including actual deployment. CI passed 85 JavaScript and eight Python checks.
+
+All 20 public files match the local final-source build byte-for-byte. The hosted fallback controls commissioned a connection, recorded an actual arrival, manufactured and installed the textile for journey-00117 / vessel-00100, and returned to that same vessel. Cloud graphics are explicitly disabled; local WebGL2 tests and inspected native captures retain the rendering proof. The two scopes are not conflated.
+
+All 22 distinct general browser scenarios are covered across 15 observed broad-snapshot passes and seven final-patch closeout passes. The closeout also passes one setup. Focused UI 17/17 and capacity 10/10 belong to the broad snapshot; final null-art import 3/3 and captures 3/3 belong to the final patch. Exact hashes and retained pre-fix failures are indexed in the sweep evidence. Complete publication observations are in `docs/evidence/sweep-2026-12-09/release-verification.json`.
+
+This ledger entry is an evidence-only checkpoint. Runtime and build inputs remain identical to the verified application release; the final documentation deployment must read back its own build identity after publication.

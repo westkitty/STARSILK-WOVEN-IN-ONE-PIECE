@@ -1,0 +1,222 @@
+{
+  "url": "https://westkitty.github.io/STARSILK-WOVEN-IN-ONE-PIECE/",
+  "recordedAtUtc": "2026-12-10T04:22:43.522978+00:00",
+  "build": {
+    "project": "starsilk-woven-in-one-piece",
+    "version": "0.1.1",
+    "commit": "f7efaae220f3a7aeec875e3300e6dd59cb737d65",
+    "three": "0.187.0",
+    "minifier": "0.28.2"
+  },
+  "files": [
+    {
+      "path": ".nojekyll",
+      "status": 200,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "LICENSE",
+      "status": 200,
+      "bytes": 1066,
+      "sha256": "f746b4984b42edec23f7f8a0ee4a4f4b9f0c295196db4761e38cb61fdef72604",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "bytes": 37714,
+      "sha256": "83cfc6971cf19d5d5bc6c11deba9ff2a83b13d6c3d0bbe2374fe5b4aacc705c5",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "asset-manifest.json",
+      "status": 200,
+      "bytes": 5215,
+      "sha256": "520f45e17e55831c39681edfb553a81da0a82dd0dacbcf485fb5fd4f79ff7380",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "build.json",
+      "status": 200,
+      "bytes": 171,
+      "sha256": "f1d8db6c692b1eee6e1cba43c22a143d46ee72183d7fc74d84636eae7fccfc09",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 6008,
+      "sha256": "370c03de44dfb4630048a9889bebe19c121f36460cc805b9f0e29edcb163ba2f",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "src/audio.js",
+      "status": 200,
+      "bytes": 7862,
+      "sha256": "fd7750e30655e2a741010eb25f07b994cefa90ecd8a4c13b7ca2d1252b48eae7",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "src/canon.js",
+      "status": 200,
+      "bytes": 7593,
+      "sha256": "2a6c6916d81f2ea12ca21a10dd40ab4b1f11891ea15c2f75f4a177cd06856d17",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "src/environments.js",
+      "status": 200,
+      "bytes": 22487,
+      "sha256": "91558a5f8c8a65599510bbcd49cd9e89b2eab217907d2a1da38fa0644ac81f85",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "src/panels.js",
+      "status": 200,
+      "bytes": 27881,
+      "sha256": "be50f4aaf0b9878b2a4ac933dec6c6f09c922e4403981fb58e84f6c2c4cf2458",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "src/render-resources.js",
+      "status": 200,
+      "bytes": 2814,
+      "sha256": "76b1bed65aecd7bbf762070a143d8b09acee3aeaedc1fbd1251151eb654ed34c",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "src/renderer.js",
+      "status": 200,
+      "bytes": 33075,
+      "sha256": "228a2aca66e2a7d39d1cf15345e5c33a3aa26b1948fcf6625afd57110b887186",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "src/simulation.js",
+      "status": 200,
+      "bytes": 29719,
+      "sha256": "e32cef3e496eb167fa02b9b336b8bbd59ebacf107c72891ec41783f5209aad41",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "src/storage.js",
+      "status": 200,
+      "bytes": 9048,
+      "sha256": "7667bfd6b54c21eb11befdaf90c154f6d9df96085231c85f44aec4f29f9c4250",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "src/textile.js",
+      "status": 200,
+      "bytes": 26327,
+      "sha256": "1f598f022bcecba262fadbdde5390a7294ec947b452ec41c8f6837302e3c7e22",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "styles.css",
+      "status": 200,
+      "bytes": 16635,
+      "sha256": "cf870fe52c6827c263ef64d70492709c724ff004ab7a0e24b0ea31f2743c8599",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "vendor/OrbitControls.js",
+      "status": 200,
+      "bytes": 20562,
+      "sha256": "58c0a6538b23a869abf9e9e5cead829213874b36bcbad46bd3f1f02919a798b1",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "vendor/THREE-LICENSE.txt",
+      "status": 200,
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "vendor/three.core.js",
+      "status": 200,
+      "bytes": 407537,
+      "sha256": "46a96b859e9920e9dd9e3a751797d394f458e2442c7061b63b6c702ea6bd037d",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "vendor/three.module.js",
+      "status": 200,
+      "bytes": 385768,
+      "sha256": "b089b06c2779d90eb1e2db1b6c484ddf048c6053eeab3db170d39a4068b6cdd7",
+      "matchesLocalBuild": true
+    }
+  ],
+  "allMatch": true,
+  "applicationAssets": 18,
+  "diagnosticFiles": 2,
+  "scope": "All 18 application assets plus build.json and asset-manifest.json fetched from public Pages with the expected release query and compared byte-for-byte to the local final-source build.",
+  "applicationCommit": "f7efaae220f3a7aeec875e3300e6dd59cb737d65",
+  "branch": "main",
+  "previousHead": "86648b5806e12667ac5f91136f874e3ca3323b93",
+  "localAndRemoteTree": "a89703b28a61b8d5ec3626634e9dfdf43a589541",
+  "branchUpdate": {
+    "force": false,
+    "expectedHeadGuard": true
+  },
+  "validationRun": {
+    "id": 48471370886,
+    "url": "https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE/actions/runs/48471370886",
+    "conclusion": "success",
+    "job": 148896142865,
+    "javascript": {
+      "passed": 85,
+      "failed": 0
+    },
+    "python": {
+      "passed": 8,
+      "skipped": 0,
+      "failed": 0
+    }
+  },
+  "deploymentRun": {
+    "id": 48471370855,
+    "url": "https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE/actions/runs/48471370855",
+    "conclusion": "success",
+    "buildJob": 148896142612,
+    "deployJob": 148896278255,
+    "configuration": "success",
+    "artifactUpload": "success",
+    "actualDeployment": "success"
+  },
+  "hostedBrowser": {
+    "method": "Cloud browser; actual semantic UI actions and visible accessibility readbacks",
+    "url": "https://westkitty.github.io/STARSILK-WOVEN-IN-ONE-PIECE/?release=f7efaae220f3a7aeec875e3300e6dd59cb737d65",
+    "result": "passed",
+    "scope": "Hosted fallback controls and persistent relationships; not a hosted 3D or hardware performance test.",
+    "webgl": "Cloud GL_VENDOR and GL_RENDERER explicitly report Disabled; the designed graphics fallback remains operational.",
+    "expectedGraphicsErrors": "Three.js context creation fails; the application displays graphics unavailable. Browser extension metadata errors are separate from application behavior. No whole-console zero-error claim is made for this hosted session.",
+    "observedSteps": [
+      "Recovered the previous saved network, textile and collection through the live v0.1.1 application.",
+      "Begin with one connection opened two anchors, zero operational corridors and zero arrivals.",
+      "Commission this connection at 12x produced one operational corridor and the first real passenger arrival.",
+      "The journey manifest followed vessel-00100 from Study 01 to Study 02 and showed arrival.",
+      "Weave this vessel completed journeys captured journey-00117 from vessel-00100, two motifs, and initially zero of 6144 manufactured crossings.",
+      "Install in exhibition became enabled after manufacture and installed Journey journey-00117, two recorded motifs, captured tick 372. The previous saved textile remained in the collection.",
+      "Return through this woven relationship selected vessel-00100 with explicit recorded journey journey-00117 association.",
+      "Returned to the observatory and paused the simulation; the live tab was retained for review."
+    ]
+  },
+  "renderedEvidence": {
+    "source": "Local Chromium 158.0.8127.0 with WebGL2/SwiftShader, actual final-source screenshots",
+    "runtimeSnapshot": "B",
+    "sameApplicationFilesAsHosted": true,
+    "report": "browser-final-captures.json",
+    "images": [
+      "after/observatory.jpg",
+      "after/loom.jpg",
+      "after/exhibition.jpg",
+      "after/mobile-observatory.jpg"
+    ],
+    "review": "All four final comparable images were individually inspected by two reviewers; qualitative appearance review is distinct from the 1347 exact textile raster comparisons."
+  },
+  "laterDocumentationCommit": "This record is committed after the application checkpoint and changes evidence/documentation only. A later final branch-head deployment must be verified through its own public build identity."
+}

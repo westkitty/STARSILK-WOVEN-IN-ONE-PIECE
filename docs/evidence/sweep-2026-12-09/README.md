@@ -71,3 +71,7 @@ The five [closeout-captures](closeout-captures/) JPEGs preserve the final presen
 ## Limits
 
 Testing used headless Chromium 158.0.8127.0 with WebGL2/SwiftShader. No physical Safari, Firefox, iOS or Android device was available. Audio checks establish Web Audio state and voice accounting, not a human listening assessment. The reports make no physical-device FPS, heap reduction, universal bug-free, or live-deployment claim. Final clean-install, unit, Python, static-build, dependency, privacy and workflow checks are preserved in the adjacent reports with their own scopes.
+
+## Verified publication
+
+[release-verification.json](release-verification.json) records application commit `f7efaae220f3a7aeec875e3300e6dd59cb737d65`, successful validation/Pages workflows, all 20 public files matching the final build, and the hosted fallback roundtrip. The cloud browser has WebGL disabled; rendered-scene proof remains the local WebGL2 evidence above. This later evidence-only commit changes no application files and requires its own final public build-identity readback.
