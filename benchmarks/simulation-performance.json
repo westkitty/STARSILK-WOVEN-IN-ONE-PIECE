@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "measuredAt": "2026-12-10T02:43:58.817Z",
+  "runtime": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "baseline": {
+    "ref": "86648b5806e12667ac5f91136f874e3ca3323b93",
+    "sourceSha256": "b98db9a33480b153b59dc58ebcacccff385e244069d84309079ab87ded00087d"
+  },
+  "candidate": {
+    "sourceSha256": "b4986297eb056e9e92d5885e695c606f72ede8246f606128b42aaf074fa9fd95"
+  },
+  "method": "One untimed full-workload warmup per implementation. Five samples by default, alternating execution order. Fixture construction, cloning and SHA-256 are outside timing. Every measured result must match the baseline result. CPU wall time only; no renderer or FPS claim.",
+  "samples": 5,
+  "scenarios": [
+    {
+      "name": "traffic",
+      "description": "1,000 persistent vessels, 1,200 fixed ticks",
+      "improvements": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "seed": 73,
+      "nodes": 24,
+      "corridors": 42,
+      "vessels": 1000,
+      "operations": 1200,
+      "baselineMs": [
+        1170.4789970000002,
+        1391.7660910000004,
+        915.8753529999994,
+        897.2757399999991,
+        844.4042770000005
+      ],
+      "candidateMs": [
+        226.90337499999987,
+        249.77729599999975,
+        196.25326999999925,
+        201.77545800000007,
+        214.70140900000115
+      ],
+      "baselineMedianMs": 915.8753529999994,
+      "candidateMedianMs": 214.70140900000115,
+      "speedup": 4.265809699460307,
+      "reductionPercent": 76.55779159284776,
+      "identicalOutputSha256": "879c3a06c03c645f1f1c07e1c90780be54b7ebdc0f247947af1d0f77a09fa422"
+    },
+    {
+      "name": "positions",
+      "description": "100,000 vessel-position reads across 128 anchors",
+      "improvements": [
+        "P02"
+      ],
+      "seed": 73,
+      "nodes": 128,
+      "corridors": 512,
+      "vessels": 1000,
+      "operations": 100000,
+      "baselineMs": [
+        146.3506809999999,
+        190.30226400000174,
+        133.47607299999981,
+        116.31852700000127,
+        114.92118000000119
+      ],
+      "candidateMs": [
+        12.621296999999686,
+        14.58483999999953,
+        12.93464799999856,
+        13.079821999999695,
+        20.823515000000043
+      ],
+      "baselineMedianMs": 133.47607299999981,
+      "candidateMedianMs": 13.079821999999695,
+      "speedup": 10.204731608733125,
+      "reductionPercent": 90.20062419726739,
+      "identicalOutputSha256": "b93dedaf62aaf71925bb3205b5d8745fab65bb5784d338322528d4c9ad8a1591"
+    },
+    {
+      "name": "routes",
+      "description": "All ordered routes across a 64-anchor, 256-corridor graph",
+      "improvements": [
+        "P03"
+      ],
+      "seed": 73,
+      "nodes": 64,
+      "corridors": 256,
+      "vessels": 0,
+      "operations": 4032,
+      "baselineMs": [
+        519.0300399999996,
+        564.6954590000005,
+        453.32869400000163,
+        489.27613700000074,
+        409.9848919999986
+      ],
+      "candidateMs": [
+        9.512668999999732,
+        8.91609999999855,
+        10.189164999999775,
+        12.93445900000006,
+        14.5653999999995
+      ],
+      "baselineMedianMs": 489.27613700000074,
+      "candidateMedianMs": 10.189164999999775,
+      "speedup": 48.019257417071124,
+      "reductionPercent": 97.9175021568649,
+      "identicalOutputSha256": "0c9fa81d6ebf5a9989d43e17ba09895d9d614a36ef5eda9fbf4c888eecf60d8b"
+    },
+    {
+      "name": "queue",
+      "description": "1,000 vessels competing for one capacity-1 corridor, 300 ticks",
+      "improvements": [
+        "P01",
+        "P02",
+        "P04"
+      ],
+      "seed": 73,
+      "nodes": 2,
+      "corridors": 1,
+      "vessels": 1000,
+      "operations": 300,
+      "baselineMs": [
+        347.1261030000005,
+        181.5958040000005,
+        198.38503300000048,
+        181.89422800000102,
+        163.7692760000009
+      ],
+      "candidateMs": [
+        17.05411599999934,
+        15.586812999999893,
+        23.082352999999785,
+        23.628545999999915,
+        15.589638999999806
+      ],
+      "baselineMedianMs": 181.89422800000102,
+      "candidateMedianMs": 17.05411599999934,
+      "speedup": 10.665708383829925,
+      "reductionPercent": 90.62415768355264,
+      "identicalOutputSha256": "082aa2f38ada1c2745b1f2f8a93f8ce78e7261679d0520082a661aee6d498a3f"
+    },
+    {
+      "name": "metrics",
+      "description": "10,000 metrics reads over a running 1,000-vessel world",
+      "improvements": [
+        "P05"
+      ],
+      "seed": 73,
+      "nodes": 24,
+      "corridors": 42,
+      "vessels": 1000,
+      "operations": 10000,
+      "baselineMs": [
+        352.7699109999994,
+        181.52666599999975,
+        199.68088700000044,
+        165.53042900000037,
+        167.7633079999996
+      ],
+      "candidateMs": [
+        43.774515000000974,
+        34.265041000000565,
+        36.78487200000018,
+        33.860193999998955,
+        38.159145999999964
+      ],
+      "baselineMedianMs": 181.52666599999975,
+      "candidateMedianMs": 36.78487200000018,
+      "speedup": 4.934818476464969,
+      "reductionPercent": 79.73583010663556,
+      "identicalOutputSha256": "6eb854fd6e833c914d5dbbdc536db2909c86dbecccfc11513b1033665f77b178"
+    }
+  ]
+}

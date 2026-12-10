@@ -11,7 +11,8 @@ export class SoundSystem {
     this.buses = {};
     this.beds = [];
     this.voices = new Set();
-    this.volumes = { music: 0.08, ambience: 0.18, effects: 0.3, ...initialVolumes };
+    this.volumes = { music: 0.08, ambience: 0.18, effects: 0.3 };
+    for (const key of Object.keys(this.volumes)) if (Number.isFinite(Number(initialVolumes[key]))) this.volumes[key] = clamp(Number(initialVolumes[key]));
     this.muted = false;
     this.disposed = false;
     this.lastError = '';
@@ -27,10 +28,17 @@ export class SoundSystem {
   }
 
   async unlock() {
+    if (this.unlocking) return this.unlocking;
+    this.unlocking = this._unlockOnce();
+    try { return await this.unlocking; } finally { this.unlocking = null; }
+  }
+
+  async _unlockOnce() {
     if (this.disposed || !this.supported) {
       this.lastError = this.disposed ? 'Sound has been disposed.' : 'Audio is unavailable in this browser.';
       return false;
     }
+    const initializing = !this.context;
     try {
       if (!this.context) {
         const Context = globalThis.AudioContext || globalThis.webkitAudioContext;
@@ -52,8 +60,9 @@ export class SoundSystem {
       }
       if (this.context.state !== 'running') await this.context.resume();
       this.lastError = '';
-      return this.context.state === 'running';
+      return !this.disposed && this.context?.state === 'running';
     } catch (error) {
+      if (initializing) await this._releaseContext();
       this.lastError = `Audio could not start: ${error.message}`;
       return false;
     }
@@ -234,7 +243,7 @@ export class SoundSystem {
       supported: this.supported,
       unlocked: Boolean(this.context),
       muted: this.muted,
-      state: this.context?.state ?? 'locked',
+      state: this.disposed ? 'closed' : this.context?.state ?? 'locked',
       volumes: { ...this.volumes },
       voices: this.voices.size + this.beds.length,
       voiceLimit: MAX_VOICES,
@@ -244,15 +253,22 @@ export class SoundSystem {
 
   async dispose() {
     this.disposed = true;
+    await this._releaseContext();
+  }
+
+  async _releaseContext() {
+    const context = this.context;
     for (const voice of [...this.voices]) voice.stop();
     for (const bed of this.beds) {
       try { bed.oscillator.stop(); } catch { /* Already stopped. */ }
       for (const node of [bed.oscillator, bed.gain, bed.panner]) { try { node?.disconnect(); } catch { /* Already detached. */ } }
     }
     this.beds.length = 0;
-    for (const bus of Object.values(this.buses)) bus.disconnect();
-    this.master?.disconnect();
-    if (this.context && this.context.state !== 'closed') await this.context.close();
+    for (const bus of Object.values(this.buses)) { try { bus.disconnect(); } catch { /* Partial initialization. */ } }
+    try { this.master?.disconnect(); } catch { /* Partial initialization. */ }
+    this.context = null; this.master = null; this.buses = {};
     this.noise = null;
+    this.lastPhase = ''; this.lastLoom = ''; this.lastTopology = null; this.lastModulation = -Infinity;
+    if (context && context.state !== 'closed') { try { await context.close(); } catch { /* Browser may already have released it. */ } }
   }
 }

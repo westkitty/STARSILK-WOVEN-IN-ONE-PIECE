@@ -52,6 +52,7 @@ Vanilla ES modules preserve the starter's JavaScript lane. Three.js is pinned at
 | `src/simulation.js` | Serializable graph, infrastructure lifecycle, deterministic routing, capacity, vessel phases and arrival history. |
 | `src/textile.js` | Persistent crossing plan, manufactured crossing flags, mapping modes and motif provenance. |
 | `src/renderer.js` | Renderer, staged camera frames, input-to-selection, derived scene state and resource disposal. |
+| `src/render-resources.js` | Instance-aware resource disposal, protected static batching, quality budgets and tested picking/layout helpers. |
 | `src/environments.js` | Original procedural observatory, anchors, vessels, worlds, loom and exhibition geometry. |
 | `src/canon.js` | Read-only public exhibit/reference data and source distinctions. |
 | `src/storage.js` | Validated session admission, atomic IndexedDB storage and explicit volatile fallback. |
@@ -94,7 +95,7 @@ Optional living capture is an explicit opt-in to `appendTrafficJourneys`. Only n
 
 Session schema version 1 contains world, current art, collection and allowlisted preferences. Every import validates before changing the active session. Unsupported versions fail rather than guessing a migration.
 
-The local database is `starsilk-woven-v1`; named sessions and two rotating autosave checkpoints share a snapshots store. Twelve named slots and twelve artworks per session are supported. An invalid current checkpoint may recover the independently validated previous checkpoint. Failed writes must surface. The memory adapter is explicitly volatile and never described as a durable save.
+The local database is `starsilk-woven-v1`; named sessions and two rotating autosave checkpoints share a snapshots store. Database version 2 adds a metadata key index without changing schema-1 packet values. Twelve named slots and up to twelve artworks within a 50 MiB aggregate packet are supported. Large captured worlds can reach the byte bound before the work-count bound. An invalid current checkpoint may recover the independently validated previous checkpoint. Failed reads/writes must surface; read requests resolve only after their transaction completes. The memory adapter is explicitly volatile and never described as a durable save.
 
 JSON export is the portable record. A failed import must leave both current state and last good recovery data intact.
 
@@ -118,7 +119,7 @@ The aggregate command is `npm run validate`. Domain tests, build checks, browser
 
 ## Build and deployment contract
 
-The build includes all source modules, the local Three.js runtime and matching controls, notices and `build.json`. It excludes private references, provenance, development dependencies, Git metadata and execution logs. All runtime paths are relative.
+The build includes all source modules, the local Three.js runtime and matching controls, notices, `build.json` and `asset-manifest.json`. Development-only esbuild 0.28.2 minifies modules/CSS while retaining relative module paths; the manifest records source/output hashes and sizes. The artifact excludes private references, provenance, development dependencies, Git metadata and execution logs. All runtime paths are relative.
 
 CI uses Node.js 24 and installs the pinned lockfile with scripts disabled. Only the configured default branch passes the Pages deployment gate. The released commit, matching Actions run, live `build.json` and public interactive check are required evidence. Push success alone is insufficient.
 
@@ -182,3 +183,15 @@ Application checkpoint `fb0ce500d8adce48a420acdf2daf2cf524c1e2da` was published 
 The public build identity matched this application commit. All 17 hosted application files matched the tested local artifact by SHA-256. The public controls commissioned a corridor, produced the first passenger arrival, captured `journey-00101` from `vessel-00100`, manufactured and installed its textile, and returned to that same vessel. The cloud browser explicitly disables WebGL; it exercised the designed semantic fallback. Local WebGL2 tests and inspected screenshots remain the source of rendered-scene evidence. These scopes must not be merged into an unobserved hosted GPU claim.
 
 Exact release observations and deployed-file hashes are in `docs/evidence/release-verification.json`. This ledger entry is a later documentation-only checkpoint. Future deployments must verify their own final SHA through public `build.json`.
+
+### 2026-12-09 · Repository sweep and twenty improvements
+
+The author explicitly requested a thorough repository bug sweep, fixes, twenty performance/asset improvements and another stage/commit/push/Pages cycle. Clean local and remote baseline `86648b5806e12667ac5f91136f874e3ca3323b93` was verified before changes. A detached source checkout and built artifact preserve the released comparison. The primary Three.js Project Engineer workflow continues; authorization preflight and a lightweight primary-source recon supported this phase.
+
+The [complete sweep report](docs/BUG_SWEEP_2026-12-09.md) records exactly P01–P20. Fixes protect phase/route chronology, actual departure provenance, atomic edits, source/crossing identities, honest live omissions, IndexedDB transaction completion, aggregate packet capacity, keyboard/native controls, history, audio initialization and GPU lifecycle. Normal simulated output remains identical across the comparison fixtures. A vessel that reaches 128 actual visited anchors waits without discarding its origin or fabricating arrival.
+
+The domain suite now contains 85 passing checks: 27 simulation, 31 textile, 15 storage, five audio and seven render-resource tests. The one-hour CPU simulation completes 95,132 arrivals with 1,000 vessels, validates its 10,786,540-byte world and resumes identically after reload. It is not a one-hour browser wall-clock claim. Textile raster verification passes 1,347 exact comparisons across eight structures and six materials. IndexedDB v1→v2 preserves twelve named records and both recovery points unchanged.
+
+Combined simulation benchmarks show 4.27× faster traffic stepping on the recorded workload, with identical hashes. Representative browser manufacture drawing takes 67.6% less time. These measurements, production payload counts, before/after UI work probes, source hashes and remaining limits are retained in the sweep evidence rather than generalized into hardware FPS claims. Incremental canvas caches add bounded auxiliary pixel storage, a deliberate documented tradeoff.
+
+The candidate uses release 0.1.1. Publication must append the actual checkpoint, matching Actions success and public file/build verification; local success alone does not complete that boundary. Previous release and source/canon ledgers remain intact. No private references, canonical sources or unrelated repositories were changed.

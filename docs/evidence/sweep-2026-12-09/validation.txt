@@ -1,0 +1,125 @@
+$ npm run validate
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> starsilk-woven-in-one-piece@0.1.1 validate
+> npm test && python3 -m unittest discover -s tests -v && npm run build
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> starsilk-woven-in-one-piece@0.1.1 test
+> node --test tests/*.test.mjs
+
+✔ audio remains locked until explicit user-gesture unlock (2.654852ms)
+✔ mechanical cues trigger on transitions and the total voice count is bounded (4.961331ms)
+✔ independent buses, mute, archival silence and suspension remain controllable (1.667207ms)
+✔ failed partial audio initialization releases its graph and can retry cleanly (3.401394ms)
+✔ concurrent unlock requests share initialization and tolerate disposal during resume (0.532591ms)
+✔ owned-tree disposal releases instance handles and shared resources exactly once (11.303338ms)
+✔ owned shader-uniform textures are released with their scene (0.906103ms)
+✔ static batching preserves mesh transforms and independently animated parts (4.481659ms)
+✔ sibling batching retains moving parent frames and transparent sorting (3.560665ms)
+✔ graph replacement keys notice changed labels and rewired identical edge IDs (0.32596ms)
+✔ picking rejects an invisible object or invisible ancestor (0.237718ms)
+✔ foundry placement converts the displayed map plane into simulation coordinates (0.590218ms)
+✔ five editable demonstrations share identical original celestial coordinates (86.624733ms)
+✔ new anchors and corridors commission before route admission (1.88148ms)
+✔ invalid connections and malformed node edits fail without partial changes (1.06415ms)
+✔ rejected anchor metadata preserves the complete state and subsequent deterministic identities (1.165633ms)
+✔ first arrival requires an operational connection and a real nine-phase vessel journey (3.824471ms)
+✔ deterministic fixed steps survive arbitrary rendering call partition and reload (96.653187ms)
+✔ suspension before magnetic lock cancels admission and restoration resumes it (1.499275ms)
+✔ committed suspension completes the existing leg but prevents a new departure (1.16373ms)
+✔ removal retains a committed physical corridor until release and never permits new traversal (1.418984ms)
+✔ uncommitted removal immediately removes a corridor without losing other valid infrastructure (0.723207ms)
+✔ capacity forms a queue and simultaneous vessels keep distinct persistent identities (2.798168ms)
+✔ closed shortest route yields an operational alternate path with stable arrival provenance (0.995167ms)
+✔ geometric crossing alone never introduces a graph interchange (0.431038ms)
+✔ manual transit waits at every phase boundary and cannot fabricate completion (1.635579ms)
+✔ return journeys preserve vessel identity while retaining unique journey IDs and bounded histories (3.514475ms)
+✔ a thousand actual vessels run, serialize and remain within bounded population and event storage (149.056204ms)
+✔ invalid imports cannot smuggle dangling entities, corrupt phases, duplicate IDs or oversized pools (14.028791ms)
+✔ imports reject malformed transit, provenance, metadata and chronological records before stepping (7.045274ms)
+✔ active journeys are unique but an arrived vessel retains its own completed journey identity (1.871133ms)
+✔ every physical phase reloads and historical arrivals survive retirement of their original corridor (2.333639ms)
+✔ reservation counts remain exact through admission, interruption and committed retirement (1.613667ms)
+✔ invalid option types and collapsing a connected anchor are atomic edits (0.850399ms)
+✔ cached routes, components and lookups remain defensive and invalidate after graph edits (0.69786ms)
+✔ optimized execution matches the released state through twenty seeded disruption and rebuilding scenarios (1082.825686ms)
+✔ repeated rerouting reaches an explicit history bound without discarding its real origin (19.00617ms)
+✔ comparison distinguishes topology and actual completed movement on the same All (1.836509ms)
+✔ historical state cannot be changed through experimental construction tools (0.678975ms)
+✔ full-session packet survives JSON round-trip without aliasing world or textile state (43.160643ms)
+✔ preferences are explicitly allowed and unknown root or prototype-like fields are discarded (24.091537ms)
+✔ schema, payload size, collection, preferences, world and textile corruption reject safely (60.450954ms)
+✔ named slots preserve complete exhibitions and failed imports cannot overwrite a valid slot (31.378295ms)
+✔ twelve-slot cap is atomic under concurrent saves and permits deliberate replacement (16.99077ms)
+✔ reserved checkpoint identities cannot be overwritten or deleted through named-save operations (11.456938ms)
+✔ autosave rotates two valid checkpoints and malformed replacement leaves both intact (29.607172ms)
+✔ recovery uses independently validated prior checkpoint after current corruption (9.880057ms)
+✔ a new autosave never rotates a corrupt current record over the last good checkpoint (17.095036ms)
+✔ storage write failures surface instead of claiming a save or silently downgrading persistence (6.620276ms)
+✔ memory fallback is explicitly marked volatile and checkpoint records do not consume named slots (14.4709ms)
+✔ non-ASCII import bytes cannot bypass the limit with fewer UTF-16 characters (197.39602ms)
+✔ capacity admission checks serialized data without cloning or modifying a valid proposal (8.588275ms)
+✔ object packet validation detaches each artwork and rejects non-restorable source provenance (27.808006ms)
+✔ save lists omit corrupt metadata without consuming or exposing packet contents (0.460442ms)
+✔ all eight drafts produce distinct crossing structures (34.730336ms)
+✔ six materials carry distinct physical render responses (23.677946ms)
+✔ topology captures exact node and edge identities without invented junctions (2.785789ms)
+✔ traffic mode refuses to invent a journey in disconnected negative control (5.405308ms)
+✔ traffic preserves arrival and persistent vessel identity in both directions (23.728993ms)
+✔ every captured journey has at least one crossing even in the smallest dense draft (0.940484ms)
+✔ manufacturing writes crossing state in a serpentine shuttle path (0.863769ms)
+✔ production resumes exactly after serialization, including partial crossing (55.2952ms)
+✔ regional capture follows selected world identities (8.69158ms)
+✔ comparative capture preserves unchanged celestial positions and records topology differences (41.206079ms)
+✔ free artistic edits persist, alter actual lifts and leave network state intact (20.697994ms)
+✔ regeneration captures new actual traffic and resets only its new production (6.366474ms)
+✔ all five modes are deterministic for equal source state and options (55.599308ms)
+✔ invalid imports reject corrupt dimensions, manufacture claims and invented journey identity (224.617479ms)
+✔ canvas output draws bare warp and real interlacing without mutating manufacturing state (30.700206ms)
+✔ integrated first connection creates a real journey and a reloadable woven identity (51.135034ms)
+✔ opt-in live traffic captures only new actual arrivals without changing old motif or woven cells (67.954677ms)
+✔ live traffic extends a fully manufactured draft and retains evicted real source arrivals (1.898254ms)
+✔ live weaving stops at bounded capacity and reports real omitted arrivals (8.662846ms)
+✔ live capture does not fabricate disconnected arrivals or silently act on another weaving mode (26.761363ms)
+✔ live capture rejects conflicting reused journey IDs before any artwork mutation (14.613776ms)
+✔ long-running live artwork retains its actual motif arrivals within a restorable world history bound (293.518879ms)
+✔ crossing inspection rejects coordinates outside the actual grid (1.695439ms)
+✔ import restores omitted crossing identity only from its validated actual motif (4.57456ms)
+✔ textile import rejects malformed source journeys, duplicate motifs and false motif metadata (174.058489ms)
+✔ complete experimental source snapshots must remain executable after an import (10.055992ms)
+✔ traffic eligibility counts real arrivals omitted by the motif bound (21.929494ms)
+✔ indexed journey lookup tracks manufactured cells, live additions and detached results (2.430116ms)
+✔ incremental canvas reuses unchanged output and repaints bounded row bands with full invalidation (41.195485ms)
+✔ live growth admits only arrivals first observed after capture and preserves honest omissions (7.868875ms)
+✔ imports reject nonexistent comparison changes and metadata without woven representation (70.019863ms)
+ℹ tests 85
+ℹ suites 0
+ℹ pass 85
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1870.053777
+test_application_landmarks_and_accessible_scene (test_template.ApplicationTests.test_application_landmarks_and_accessible_scene) ... ok
+test_local_runtime_entrypoints (test_template.ApplicationTests.test_local_runtime_entrypoints) ... ok
+test_pages_permissions_branch_gate_and_complete_builder (test_template.ApplicationTests.test_pages_permissions_branch_gate_and_complete_builder) ... ok
+test_pinned_dependency_and_lockfile_match (test_template.ApplicationTests.test_pinned_dependency_and_lockfile_match) ... ok
+test_production_artifact_has_complete_resolvable_local_modules (test_template.ApplicationTests.test_production_artifact_has_complete_resolvable_local_modules) ... ok
+test_public_runtime_excludes_private_reference_addresses (test_template.ApplicationTests.test_public_runtime_excludes_private_reference_addresses) ... ok
+test_required_project_files (test_template.ApplicationTests.test_required_project_files) ... ok
+test_yaml_syntax_when_parser_available (test_template.ApplicationTests.test_yaml_syntax_when_parser_available) ... skipped 'Optional Ruby/Psych YAML parser unavailable.'
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.531s
+
+OK (skipped=1)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> starsilk-woven-in-one-piece@0.1.1 build
+> node scripts/build.mjs
+
+Built complete static application: 2,473,818 source bytes → 1,043,177 served bytes (291,928 gzip estimate). Local module paths and dependency licenses retained.
+
+Exit: 0

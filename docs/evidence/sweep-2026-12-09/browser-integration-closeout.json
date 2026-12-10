@@ -1,0 +1,1045 @@
+{
+  "schemaVersion": 1,
+  "suite": "closeout",
+  "startedAt": "2026-12-10T03:07:28.897Z",
+  "scope": "Built static application in a real headless Chromium with WebGL2. Software rendering in CI is not a physical-device performance result.",
+  "interactionPolicy": "Continuation of the interrupted general suite. A previously exported valid two-work fixture is imported through actual UI to rebuild its state; only unfinished scenario bodies are repeated here.",
+  "browser": {
+    "version": "158.0.8127.0",
+    "headless": true,
+    "renderer": "Chromium software WebGL2",
+    "desktopViewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "mobileViewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "files": {
+    "index.html": "370c03de44dfb4630048a9889bebe19c121f36460cc805b9f0e29edcb163ba2f",
+    "app.js": "83cfc6971cf19d5d5bc6c11deba9ff2a83b13d6c3d0bbe2374fe5b4aacc705c5",
+    "styles.css": "cf870fe52c6827c263ef64d70492709c724ff004ab7a0e24b0ea31f2743c8599",
+    "src/canon.js": "2a6c6916d81f2ea12ca21a10dd40ab4b1f11891ea15c2f75f4a177cd06856d17",
+    "vendor/three.module.js": "b089b06c2779d90eb1e2db1b6c484ddf048c6053eeab3db170d39a4068b6cdd7",
+    "vendor/three.core.js": "46a96b859e9920e9dd9e3a751797d394f458e2442c7061b63b6c702ea6bd037d",
+    "vendor/OrbitControls.js": "58c0a6538b23a869abf9e9e5cead829213874b36bcbad46bd3f1f02919a798b1",
+    "src/panels.js": "be50f4aaf0b9878b2a4ac933dec6c6f09c922e4403981fb58e84f6c2c4cf2458",
+    "src/renderer.js": "228a2aca66e2a7d39d1cf15345e5c33a3aa26b1948fcf6625afd57110b887186",
+    "src/environments.js": "91558a5f8c8a65599510bbcd49cd9e89b2eab217907d2a1da38fa0644ac81f85",
+    "src/simulation.js": "e32cef3e496eb167fa02b9b336b8bbd59ebacf107c72891ec41783f5209aad41",
+    "src/textile.js": "1f598f022bcecba262fadbdde5390a7294ec947b452ec41c8f6837302e3c7e22",
+    "src/audio.js": "fd7750e30655e2a741010eb25f07b994cefa90ecd8a4c13b7ca2d1252b48eae7",
+    "src/storage.js": "7667bfd6b54c21eb11befdaf90c154f6d9df96085231c85f44aec4f29f9c4250"
+  },
+  "checks": [
+    {
+      "name": "prepare continuation with an actual imported and saved session",
+      "status": "passed",
+      "durationMs": 16913,
+      "details": {
+        "artId": "textile-65bb2622",
+        "collection": 2,
+        "vesselId": "vessel-00100"
+      }
+    },
+    {
+      "name": "repeated scene transitions keep GPU resources bounded after warmup",
+      "status": "passed",
+      "durationMs": 134816,
+      "details": {
+        "warm": {
+          "cycle": 1,
+          "camera": {
+            "position": [
+              67,
+              34.000000000000014,
+              85.00000000000004
+            ],
+            "target": [
+              5,
+              13.000000000000002,
+              0
+            ],
+            "mode": "observatory",
+            "view": "exterior"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "low",
+          "qualityRequested": "auto",
+          "threadWindow": {
+            "startCol": 0,
+            "startRow": 0,
+            "columns": 16,
+            "rows": 20
+          },
+          "tracedEdges": [],
+          "carrierPositions": [
+            0,
+            0,
+            0
+          ],
+          "work": {
+            "assetsBuilt": 5,
+            "graphBuilds": 2,
+            "graphUpdates": 24,
+            "trafficUploads": 14,
+            "localTrafficUploads": 4,
+            "textureUploads": 2,
+            "labelUpdates": 66
+          },
+          "residentAssets": [
+            "observatory",
+            "foundry",
+            "ship",
+            "loom",
+            "exhibition"
+          ],
+          "clothTexture": {
+            "width": 512,
+            "height": 768,
+            "mipmaps": false
+          },
+          "drawCalls": 70,
+          "triangles": 46396,
+          "points": 2400,
+          "geometries": 65,
+          "textures": 4,
+          "programs": 17,
+          "frameMedianMs": 16.80000000000291,
+          "frameP95Ms": 266.70000000000437,
+          "frameSamples": 600
+        },
+        "last": {
+          "cycle": 3,
+          "camera": {
+            "position": [
+              67,
+              34.000000000000014,
+              85.00000000000004
+            ],
+            "target": [
+              5,
+              13.000000000000002,
+              0
+            ],
+            "mode": "observatory",
+            "view": "exterior"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "low",
+          "qualityRequested": "auto",
+          "threadWindow": {
+            "startCol": 0,
+            "startRow": 0,
+            "columns": 16,
+            "rows": 20
+          },
+          "tracedEdges": [],
+          "carrierPositions": [
+            0,
+            0,
+            0
+          ],
+          "work": {
+            "assetsBuilt": 5,
+            "graphBuilds": 2,
+            "graphUpdates": 32,
+            "trafficUploads": 14,
+            "localTrafficUploads": 8,
+            "textureUploads": 2,
+            "labelUpdates": 90
+          },
+          "residentAssets": [
+            "observatory",
+            "foundry",
+            "ship",
+            "loom",
+            "exhibition"
+          ],
+          "clothTexture": {
+            "width": 512,
+            "height": 768,
+            "mipmaps": false
+          },
+          "drawCalls": 70,
+          "triangles": 46396,
+          "points": 2400,
+          "geometries": 65,
+          "textures": 4,
+          "programs": 17,
+          "frameMedianMs": 16.70000000001164,
+          "frameP95Ms": 200,
+          "frameSamples": 600
+        }
+      }
+    },
+    {
+      "name": "saved slot survives a real page reload",
+      "status": "passed",
+      "durationMs": 11828,
+      "details": {
+        "slots": 1,
+        "artId": "textile-65bb2622",
+        "vesselId": "vessel-00100",
+        "backend": {
+          "mode": "indexeddb",
+          "persistent": true,
+          "volatile": false,
+          "reason": "",
+          "recovery": "current"
+        }
+      }
+    },
+    {
+      "name": "presentation traverses the complete real journey-to-textile sequence",
+      "status": "passed",
+      "durationMs": 16502,
+      "details": {
+        "stages": [
+          "I / A REAL DEPARTURE",
+          "II / SOMEWHERE, IT ARRIVED",
+          "III / ONE ARRIVAL, WITHIN THE ALL",
+          "IV / THE CONNECTIONS YOU MADE",
+          "V / THE INSTRUMENT REMEMBERS",
+          "VI / EACH CROSSING, MANUFACTURED",
+          "VII / OVER. UNDER. REMEMBER.",
+          "IX / WOVEN IN ONE PIECE"
+        ],
+        "modes": [
+          "journey",
+          "all",
+          "observatory",
+          "loom",
+          "threads",
+          "exhibition"
+        ],
+        "ended": true,
+        "vesselId": "vessel-00185",
+        "artId": "textile-a8dcba76",
+        "crossings": 6144
+      }
+    },
+    {
+      "name": "all five demonstrations load through UI with persistent simulation data",
+      "status": "passed",
+      "durationMs": 59040,
+      "details": [
+        {
+          "demo": "first",
+          "nodes": 2,
+          "corridors": 0,
+          "vessels": 1,
+          "rendering": {
+            "camera": {
+              "position": [
+                35,
+                18.999999999999996,
+                38.999999999999986
+              ],
+              "target": [
+                0,
+                4,
+                -5
+              ],
+              "mode": "foundry",
+              "view": "chase"
+            },
+            "renderer": "WebGL2",
+            "three": "187",
+            "quality": "low",
+            "qualityRequested": "auto",
+            "tracedEdges": [],
+            "carrierPositions": [
+              0,
+              0,
+              0
+            ],
+            "work": {
+              "assetsBuilt": 5,
+              "graphBuilds": 4,
+              "graphUpdates": 85,
+              "trafficUploads": 84,
+              "localTrafficUploads": 9,
+              "textureUploads": 0,
+              "labelUpdates": 11
+            },
+            "residentAssets": [
+              "observatory",
+              "foundry",
+              "ship",
+              "loom",
+              "exhibition"
+            ],
+            "clothTexture": null,
+            "drawCalls": 36,
+            "triangles": 3960,
+            "points": 2400,
+            "geometries": 57,
+            "textures": 4,
+            "programs": 13,
+            "frameMedianMs": 16.700000000000728,
+            "frameP95Ms": 166.60000000000036,
+            "frameSamples": 600
+          }
+        },
+        {
+          "demo": "interchange",
+          "nodes": 24,
+          "corridors": 43,
+          "vessels": 72,
+          "rendering": {
+            "camera": {
+              "position": [
+                82.00000000000003,
+                86.99999999999999,
+                119.00000000000003
+              ],
+              "target": [
+                0,
+                0,
+                8
+              ],
+              "mode": "all",
+              "view": "chase"
+            },
+            "renderer": "WebGL2",
+            "three": "187",
+            "quality": "low",
+            "qualityRequested": "auto",
+            "tracedEdges": [],
+            "carrierPositions": [
+              0,
+              0,
+              0
+            ],
+            "work": {
+              "assetsBuilt": 5,
+              "graphBuilds": 5,
+              "graphUpdates": 101,
+              "trafficUploads": 99,
+              "localTrafficUploads": 9,
+              "textureUploads": 0,
+              "labelUpdates": 13
+            },
+            "residentAssets": [
+              "observatory",
+              "foundry",
+              "ship",
+              "loom",
+              "exhibition"
+            ],
+            "clothTexture": null,
+            "drawCalls": 94,
+            "triangles": 7008,
+            "points": 2400,
+            "geometries": 100,
+            "textures": 4,
+            "programs": 14,
+            "frameMedianMs": 16.69999999999709,
+            "frameP95Ms": 33.400000000001455,
+            "frameSamples": 600
+          }
+        },
+        {
+          "demo": "thousand",
+          "nodes": 24,
+          "corridors": 42,
+          "vessels": 1000,
+          "rendering": {
+            "camera": {
+              "position": [
+                82.00000000000003,
+                86.99999999999999,
+                119.00000000000003
+              ],
+              "target": [
+                0,
+                0,
+                8
+              ],
+              "mode": "all",
+              "view": "chase"
+            },
+            "renderer": "WebGL2",
+            "three": "187",
+            "quality": "low",
+            "qualityRequested": "auto",
+            "tracedEdges": [],
+            "carrierPositions": [
+              0,
+              0,
+              0
+            ],
+            "work": {
+              "assetsBuilt": 5,
+              "graphBuilds": 6,
+              "graphUpdates": 121,
+              "trafficUploads": 118,
+              "localTrafficUploads": 9,
+              "textureUploads": 0,
+              "labelUpdates": 15
+            },
+            "residentAssets": [
+              "observatory",
+              "foundry",
+              "ship",
+              "loom",
+              "exhibition"
+            ],
+            "clothTexture": null,
+            "drawCalls": 93,
+            "triangles": 14432,
+            "points": 2400,
+            "geometries": 99,
+            "textures": 4,
+            "programs": 14,
+            "frameMedianMs": 16.69999999999709,
+            "frameP95Ms": 33.39999999999418,
+            "frameSamples": 600
+          }
+        },
+        {
+          "demo": "silence",
+          "nodes": 8,
+          "corridors": 3,
+          "vessels": 12,
+          "rendering": {
+            "camera": {
+              "position": [
+                82.00000000000003,
+                86.99999999999999,
+                119.00000000000003
+              ],
+              "target": [
+                0,
+                0,
+                8
+              ],
+              "mode": "all",
+              "view": "chase"
+            },
+            "renderer": "WebGL2",
+            "three": "187",
+            "quality": "low",
+            "qualityRequested": "auto",
+            "tracedEdges": [],
+            "carrierPositions": [
+              0,
+              0,
+              0
+            ],
+            "work": {
+              "assetsBuilt": 5,
+              "graphBuilds": 7,
+              "graphUpdates": 137,
+              "trafficUploads": 133,
+              "localTrafficUploads": 9,
+              "textureUploads": 0,
+              "labelUpdates": 17
+            },
+            "residentAssets": [
+              "observatory",
+              "foundry",
+              "ship",
+              "loom",
+              "exhibition"
+            ],
+            "clothTexture": null,
+            "drawCalls": 22,
+            "triangles": 2560,
+            "points": 2400,
+            "geometries": 60,
+            "textures": 4,
+            "programs": 14,
+            "frameMedianMs": 16.69999999999709,
+            "frameP95Ms": 33.400000000001455,
+            "frameSamples": 600
+          }
+        },
+        {
+          "demo": "woven",
+          "nodes": 24,
+          "corridors": 42,
+          "vessels": 96,
+          "rendering": {
+            "camera": {
+              "position": [
+                82.00000000000003,
+                86.99999999999999,
+                119.00000000000003
+              ],
+              "target": [
+                0,
+                0,
+                8
+              ],
+              "mode": "all",
+              "view": "chase"
+            },
+            "renderer": "WebGL2",
+            "three": "187",
+            "quality": "low",
+            "qualityRequested": "auto",
+            "tracedEdges": [],
+            "carrierPositions": [
+              0,
+              0,
+              0
+            ],
+            "work": {
+              "assetsBuilt": 5,
+              "graphBuilds": 8,
+              "graphUpdates": 151,
+              "trafficUploads": 146,
+              "localTrafficUploads": 9,
+              "textureUploads": 0,
+              "labelUpdates": 19
+            },
+            "residentAssets": [
+              "observatory",
+              "foundry",
+              "ship",
+              "loom",
+              "exhibition"
+            ],
+            "clothTexture": null,
+            "drawCalls": 93,
+            "triangles": 7200,
+            "points": 2400,
+            "geometries": 99,
+            "textures": 4,
+            "programs": 14,
+            "frameMedianMs": 16.69999999999709,
+            "frameP95Ms": 16.80000000000291,
+            "frameSamples": 600
+          }
+        }
+      ]
+    },
+    {
+      "name": "390×844 reduced-motion touch entry remains usable",
+      "status": "passed",
+      "durationMs": 12146,
+      "details": {
+        "width": {
+          "inner": 390,
+          "scroll": 390,
+          "body": 390
+        },
+        "quality": "auto",
+        "reducedMotion": true,
+        "renderer": {
+          "camera": {
+            "position": [
+              0,
+              1.399999999999995,
+              -1
+            ],
+            "target": [
+              0,
+              0.9999999999999999,
+              -90
+            ],
+            "mode": "journey",
+            "view": "cockpit"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "low",
+          "qualityRequested": "auto",
+          "tracedEdges": [],
+          "carrierPositions": [],
+          "work": {
+            "assetsBuilt": 3,
+            "graphBuilds": 3,
+            "graphUpdates": 32,
+            "trafficUploads": 31,
+            "localTrafficUploads": 1,
+            "textureUploads": 0,
+            "labelUpdates": 8
+          },
+          "residentAssets": [
+            "observatory",
+            "foundry",
+            "ship"
+          ],
+          "clothTexture": null,
+          "drawCalls": 9,
+          "triangles": 17856,
+          "points": 2900,
+          "geometries": 50,
+          "textures": 1,
+          "programs": 13,
+          "frameMedianMs": 33.30000000000018,
+          "frameP95Ms": 83.39999999999998,
+          "frameSamples": 297
+        }
+      }
+    },
+    {
+      "name": "touch drag and pinch modify the scene without changing simulation",
+      "status": "passed",
+      "durationMs": 3565,
+      "details": {
+        "touchDrag": true,
+        "pinch": true,
+        "tickUnchanged": true,
+        "before": {
+          "position": [
+            82.00000000000003,
+            86.99999999999999,
+            119.00000000000003
+          ],
+          "target": [
+            0,
+            0,
+            8
+          ],
+          "mode": "all",
+          "view": "cockpit"
+        },
+        "after": {
+          "position": [
+            4.325773872023805,
+            74.19681514735548,
+            71.69911221833972
+          ],
+          "target": [
+            -0.6434835524983236,
+            -4.4786515809520946e-18,
+            8.050238680483613
+          ],
+          "mode": "all",
+          "view": "cockpit"
+        }
+      }
+    },
+    {
+      "name": "no console errors, page exceptions or failed assets",
+      "status": "passed",
+      "durationMs": 0,
+      "details": {
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "assetFailures": 0,
+        "warnings": 0
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "presentation-exhibition",
+      "file": "presentation-exhibition.jpg (temporary evidence)",
+      "sha256": "8feb254bd42ffb0cdd7bdf508a7e65ba35987c08ef68be85579db99d38e7658c",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "review": "pending visual inspection"
+    },
+    {
+      "name": "thousand-vessels",
+      "file": "thousand-vessels.jpg (temporary evidence)",
+      "sha256": "534abd76d382319ce78349e2162399a5c10eb21738b3aacab9c4bf73383d4649",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "review": "pending visual inspection"
+    },
+    {
+      "name": "mobile-observatory",
+      "file": "mobile-observatory.jpg (temporary evidence)",
+      "sha256": "93a64078c3ebacacd55069c78bb84006bfafc9883e3460b86607317955fc98b0",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "review": "pending visual inspection"
+    },
+    {
+      "name": "mobile",
+      "file": "mobile.jpg (temporary evidence)",
+      "sha256": "765058676e4f7dea7a53246b1173c2a0fa152dffaa76e7ef30986b319366f1f8",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "review": "pending visual inspection"
+    },
+    {
+      "name": "mobile-touch-atlas",
+      "file": "mobile-touch-atlas.jpg (temporary evidence)",
+      "sha256": "5f480e792f3fc881f16d91d12a06920d5518582c4fd492f491f8808442fa94d1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "review": "pending visual inspection"
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "assetFailures": [],
+  "resourceCycles": [
+    {
+      "cycle": 0,
+      "camera": {
+        "position": [
+          67,
+          34.000000000000014,
+          85.00000000000004
+        ],
+        "target": [
+          5,
+          13.000000000000002,
+          0
+        ],
+        "mode": "observatory",
+        "view": "exterior"
+      },
+      "renderer": "WebGL2",
+      "three": "187",
+      "quality": "low",
+      "qualityRequested": "auto",
+      "threadWindow": {
+        "startCol": 0,
+        "startRow": 0,
+        "columns": 16,
+        "rows": 20
+      },
+      "tracedEdges": [],
+      "carrierPositions": [
+        0,
+        0,
+        0
+      ],
+      "work": {
+        "assetsBuilt": 5,
+        "graphBuilds": 2,
+        "graphUpdates": 20,
+        "trafficUploads": 14,
+        "localTrafficUploads": 2,
+        "textureUploads": 2,
+        "labelUpdates": 54
+      },
+      "residentAssets": [
+        "observatory",
+        "foundry",
+        "ship",
+        "loom",
+        "exhibition"
+      ],
+      "clothTexture": {
+        "width": 512,
+        "height": 768,
+        "mipmaps": false
+      },
+      "drawCalls": 70,
+      "triangles": 46396,
+      "points": 2400,
+      "geometries": 65,
+      "textures": 4,
+      "programs": 17,
+      "frameMedianMs": 16.700000000000728,
+      "frameP95Ms": 300,
+      "frameSamples": 600
+    },
+    {
+      "cycle": 1,
+      "camera": {
+        "position": [
+          67,
+          34.000000000000014,
+          85.00000000000004
+        ],
+        "target": [
+          5,
+          13.000000000000002,
+          0
+        ],
+        "mode": "observatory",
+        "view": "exterior"
+      },
+      "renderer": "WebGL2",
+      "three": "187",
+      "quality": "low",
+      "qualityRequested": "auto",
+      "threadWindow": {
+        "startCol": 0,
+        "startRow": 0,
+        "columns": 16,
+        "rows": 20
+      },
+      "tracedEdges": [],
+      "carrierPositions": [
+        0,
+        0,
+        0
+      ],
+      "work": {
+        "assetsBuilt": 5,
+        "graphBuilds": 2,
+        "graphUpdates": 24,
+        "trafficUploads": 14,
+        "localTrafficUploads": 4,
+        "textureUploads": 2,
+        "labelUpdates": 66
+      },
+      "residentAssets": [
+        "observatory",
+        "foundry",
+        "ship",
+        "loom",
+        "exhibition"
+      ],
+      "clothTexture": {
+        "width": 512,
+        "height": 768,
+        "mipmaps": false
+      },
+      "drawCalls": 70,
+      "triangles": 46396,
+      "points": 2400,
+      "geometries": 65,
+      "textures": 4,
+      "programs": 17,
+      "frameMedianMs": 16.80000000000291,
+      "frameP95Ms": 266.70000000000437,
+      "frameSamples": 600
+    },
+    {
+      "cycle": 2,
+      "camera": {
+        "position": [
+          67,
+          34.000000000000014,
+          85.00000000000004
+        ],
+        "target": [
+          5,
+          13.000000000000002,
+          0
+        ],
+        "mode": "observatory",
+        "view": "exterior"
+      },
+      "renderer": "WebGL2",
+      "three": "187",
+      "quality": "low",
+      "qualityRequested": "auto",
+      "threadWindow": {
+        "startCol": 0,
+        "startRow": 0,
+        "columns": 16,
+        "rows": 20
+      },
+      "tracedEdges": [],
+      "carrierPositions": [
+        0,
+        0,
+        0
+      ],
+      "work": {
+        "assetsBuilt": 5,
+        "graphBuilds": 2,
+        "graphUpdates": 28,
+        "trafficUploads": 14,
+        "localTrafficUploads": 6,
+        "textureUploads": 2,
+        "labelUpdates": 78
+      },
+      "residentAssets": [
+        "observatory",
+        "foundry",
+        "ship",
+        "loom",
+        "exhibition"
+      ],
+      "clothTexture": {
+        "width": 512,
+        "height": 768,
+        "mipmaps": false
+      },
+      "drawCalls": 70,
+      "triangles": 46396,
+      "points": 2400,
+      "geometries": 65,
+      "textures": 4,
+      "programs": 17,
+      "frameMedianMs": 16.80000000000291,
+      "frameP95Ms": 166.60000000000582,
+      "frameSamples": 600
+    },
+    {
+      "cycle": 3,
+      "camera": {
+        "position": [
+          67,
+          34.000000000000014,
+          85.00000000000004
+        ],
+        "target": [
+          5,
+          13.000000000000002,
+          0
+        ],
+        "mode": "observatory",
+        "view": "exterior"
+      },
+      "renderer": "WebGL2",
+      "three": "187",
+      "quality": "low",
+      "qualityRequested": "auto",
+      "threadWindow": {
+        "startCol": 0,
+        "startRow": 0,
+        "columns": 16,
+        "rows": 20
+      },
+      "tracedEdges": [],
+      "carrierPositions": [
+        0,
+        0,
+        0
+      ],
+      "work": {
+        "assetsBuilt": 5,
+        "graphBuilds": 2,
+        "graphUpdates": 32,
+        "trafficUploads": 14,
+        "localTrafficUploads": 8,
+        "textureUploads": 2,
+        "labelUpdates": 90
+      },
+      "residentAssets": [
+        "observatory",
+        "foundry",
+        "ship",
+        "loom",
+        "exhibition"
+      ],
+      "clothTexture": {
+        "width": 512,
+        "height": 768,
+        "mipmaps": false
+      },
+      "drawCalls": 70,
+      "triangles": 46396,
+      "points": 2400,
+      "geometries": 65,
+      "textures": 4,
+      "programs": 17,
+      "frameMedianMs": 16.70000000001164,
+      "frameP95Ms": 200,
+      "frameSamples": 600
+    }
+  ],
+  "runtimeRequests": [
+    {
+      "path": "/STARSILK-WOVEN-IN-ONE-PIECE/",
+      "external": false
+    },
+    {
+      "path": "/STARSILK-WOVEN-IN-ONE-PIECE/styles.css",
+      "external": false
+    },
+    {
+      "path": "/STARSILK-WOVEN-IN-ONE-PIECE/app.js",
+      "external": false
+    },
+    {
+      "path": "/STARSILK-WOVEN-IN-ONE-PIECE/src/simulation.js",
+      "external": false
+    },
+    {
+      "path": "/STARSILK-WOVEN-IN-ONE-PIECE/src/textile.js",
+      "external": false
+    },
+    {
+      "path": "/STARSILK-WOVEN-IN-ONE-PIECE/src/canon.js",
+      "external": false
+    },
+    {
+      "path": "/STARSILK-WOVEN-IN-ONE-PIECE/src/renderer.js",
+      "external": false
+    },
+    {
+      "path": "/STARSILK-WOVEN-IN-ONE-PIECE/src/audio.js",
+      "external": false
+    },
+    {
+      "path": "/STARSILK-WOVEN-IN-ONE-PIECE/src/storage.js",
+      "external": false
+    },
+    {
+      "path": "/STARSILK-WOVEN-IN-ONE-PIECE/src/panels.js",
+      "external": false
+    },
+    {
+      "path": "/STARSILK-WOVEN-IN-ONE-PIECE/vendor/three.module.js",
+      "external": false
+    },
+    {
+      "path": "/STARSILK-WOVEN-IN-ONE-PIECE/vendor/OrbitControls.js",
+      "external": false
+    },
+    {
+      "path": "/STARSILK-WOVEN-IN-ONE-PIECE/src/environments.js",
+      "external": false
+    },
+    {
+      "path": "/STARSILK-WOVEN-IN-ONE-PIECE/src/render-resources.js",
+      "external": false
+    },
+    {
+      "path": "/STARSILK-WOVEN-IN-ONE-PIECE/vendor/three.core.js",
+      "external": false
+    }
+  ],
+  "limitations": [
+    "No physical iOS, Android, Safari or Firefox device was available.",
+    "Audible output is checked by Web Audio state and bounded voice accounting; no human listening assessment is claimed.",
+    "Camera and touch checks use real browser input; screenshot review is recorded separately."
+  ],
+  "sourceFiles": {
+    "index.html": "370c03de44dfb4630048a9889bebe19c121f36460cc805b9f0e29edcb163ba2f",
+    "styles.css": "040138fbbeea0b234e0488b17af1d76a8d83ede8c87836513480f921b22e2415",
+    "app.js": "1b7c09f70ecce8ab1ffcafea5c5468100a61c5ab3656b133b5c92d20788287af",
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "LICENSE": "f746b4984b42edec23f7f8a0ee4a4f4b9f0c295196db4761e38cb61fdef72604",
+    "src/audio.js": "0ac8a510e0016e585bbb6fa32773f7ede800a0c2423225ce80ac94c9ae1541bb",
+    "src/canon.js": "4bbbbd13a88f9e0cf53e96e74d156287035ecf13e8895cd35715b5e698e88560",
+    "src/environments.js": "b4dcaa069041879b1e9c66ff286cef710818d0ab3153fcca1f8a1bf3e284e758",
+    "src/panels.js": "6d75f23b825559019150d7c714a0f8afa9e35ef4171be8e1a39c569cee7f299c",
+    "src/render-resources.js": "cb354447578cd4adc4e391a058a57375be27a575ebb2474fbc4fb23bcd491369",
+    "src/renderer.js": "5ffbf311dfea4d77b6fae2b669bdd3594f194ac30e10c039ad179ca718d1756b",
+    "src/simulation.js": "b4986297eb056e9e92d5885e695c606f72ede8246f606128b42aaf074fa9fd95",
+    "src/storage.js": "e929784295f4e8ad276fb646ce930e231c390d3b92dda855533ab83b2162e7a8",
+    "src/textile.js": "c20cf439e39268f473f4dfa8a0b781be8d4477ee4a96bd9c080ed1aa1cfee71d",
+    "vendor/three.module.js": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+    "vendor/three.core.js": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+    "vendor/OrbitControls.js": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c",
+    "vendor/THREE-LICENSE.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  "build": {
+    "project": "starsilk-woven-in-one-piece",
+    "version": "0.1.1",
+    "commit": "local",
+    "three": "0.187.0",
+    "minifier": "0.28.2"
+  },
+  "harnessSha256": "74a14137924116775fe828331ed759041a198010d7f492495dce37bce585cdb7",
+  "runtimeVersion": "0.1.1",
+  "completedAt": "2026-12-10T03:11:44.782Z",
+  "summary": {
+    "passed": 8,
+    "failed": 0
+  },
+  "status": "passed"
+}

@@ -1,0 +1,156 @@
+{
+  "startedAt": "2026-12-10T03:00:47.889Z",
+  "scope": "Real UI rejection of oversized installations and new drafts, plus an explicit mocked oversized File proving no content read.",
+  "files": {
+    "app.js": "83cfc6971cf19d5d5bc6c11deba9ff2a83b13d6c3d0bbe2374fe5b4aacc705c5",
+    "src/storage.js": "7667bfd6b54c21eb11befdaf90c154f6d9df96085231c85f44aec4f29f9c4250",
+    "src/textile.js": "1f598f022bcecba262fadbdde5390a7294ec947b452ec41c8f6837302e3c7e22",
+    "src/renderer.js": "228a2aca66e2a7d39d1cf15345e5c33a3aa26b1948fcf6625afd57110b887186"
+  },
+  "checks": [
+    {
+      "name": "null-art import cannot exceed capacity through its fallback-created draft",
+      "status": "passed",
+      "details": {
+        "before": {
+          "stateSha256": "0511444fd18a0992d7aaff7eb65ba109d9f05a1cd118c92bbf82c762a7ae454f",
+          "tick": 5,
+          "demo": "woven",
+          "vessels": 96,
+          "artId": "textile-5f520562",
+          "title": "Woven in One Piece",
+          "manufactured": 0,
+          "collection": [],
+          "selectedMotif": null,
+          "undo": 0,
+          "redo": 0,
+          "paused": true,
+          "mode": "observatory"
+        },
+        "after": {
+          "stateSha256": "0511444fd18a0992d7aaff7eb65ba109d9f05a1cd118c92bbf82c762a7ae454f",
+          "tick": 5,
+          "demo": "woven",
+          "vessels": 96,
+          "artId": "textile-5f520562",
+          "title": "Woven in One Piece",
+          "manufactured": 0,
+          "collection": [],
+          "selectedMotif": null,
+          "undo": 0,
+          "redo": 0,
+          "paused": true,
+          "mode": "observatory"
+        },
+        "message": "Import rejected. Current session preserved. The session exceeds the 50 MB import limit."
+      }
+    },
+    {
+      "name": "a small valid null-art import creates its normal default draft",
+      "status": "passed",
+      "details": {
+        "artId": "textile-2ae0b4cc",
+        "total": 6144,
+        "manufactured": 0,
+        "sourceDemo": "first",
+        "demo": "first",
+        "collection": 0
+      }
+    },
+    {
+      "name": "capacity rejection paths leave the browser healthy",
+      "status": "passed",
+      "details": {
+        "errors": 0,
+        "renderer": {
+          "camera": {
+            "position": [
+              82.00000000000003,
+              86.99999999999999,
+              119.00000000000003
+            ],
+            "target": [
+              0,
+              0,
+              8
+            ],
+            "mode": "all",
+            "view": "exterior"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "medium",
+          "qualityRequested": "auto",
+          "tracedEdges": [],
+          "carrierPositions": [],
+          "work": {
+            "assetsBuilt": 1,
+            "graphBuilds": 2,
+            "graphUpdates": 4,
+            "trafficUploads": 4,
+            "localTrafficUploads": 0,
+            "textureUploads": 0,
+            "labelUpdates": 3
+          },
+          "residentAssets": [
+            "observatory"
+          ],
+          "clothTexture": null,
+          "drawCalls": 10,
+          "triangles": 984,
+          "points": 14400,
+          "geometries": 30,
+          "textures": 1,
+          "programs": 7,
+          "frameMedianMs": 16.699999999999932,
+          "frameP95Ms": 3199.7999999999993,
+          "frameSamples": 30
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "fixture": {
+    "bytes": 43531962,
+    "sha256": "13a2a73a31bb08e113df0c213abbbfd1dca007c7536b4cc960bad4e083cf66b3"
+  },
+  "draftFixtureBytes": 43935641,
+  "nullImportObservation": {
+    "before": {
+      "stateSha256": "0511444fd18a0992d7aaff7eb65ba109d9f05a1cd118c92bbf82c762a7ae454f",
+      "tick": 5,
+      "demo": "woven",
+      "vessels": 96,
+      "artId": "textile-5f520562",
+      "title": "Woven in One Piece",
+      "manufactured": 0,
+      "collection": [],
+      "selectedMotif": null,
+      "undo": 0,
+      "redo": 0,
+      "paused": true,
+      "mode": "observatory"
+    },
+    "after": {
+      "stateSha256": "0511444fd18a0992d7aaff7eb65ba109d9f05a1cd118c92bbf82c762a7ae454f",
+      "tick": 5,
+      "demo": "woven",
+      "vessels": 96,
+      "artId": "textile-5f520562",
+      "title": "Woven in One Piece",
+      "manufactured": 0,
+      "collection": [],
+      "selectedMotif": null,
+      "undo": 0,
+      "redo": 0,
+      "paused": true,
+      "mode": "observatory"
+    },
+    "message": "Import rejected. Current session preserved. The session exceeds the 50 MB import limit."
+  },
+  "completedAt": "2026-12-10T03:01:06.295Z",
+  "summary": {
+    "passed": 3,
+    "failed": 0
+  }
+}

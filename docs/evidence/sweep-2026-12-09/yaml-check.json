@@ -1,0 +1,8 @@
+{
+  "parser": "PyYAML",
+  "files": {
+    ".github/workflows/validate.yml": true,
+    ".github/workflows/pages.yml": true
+  },
+  "passed": true
+}

@@ -1,0 +1,101 @@
+{
+  "baselineCommit": "86648b5806e12667ac5f91136f874e3ca3323b93",
+  "baselineEvidence": "baseline-ui.json",
+  "finalPerformanceEvidence": "release-ui.json",
+  "finalPerformanceSourceFiles": {
+    "index.html": "370c03de44dfb4630048a9889bebe19c121f36460cc805b9f0e29edcb163ba2f",
+    "styles.css": "040138fbbeea0b234e0488b17af1d76a8d83ede8c87836513480f921b22e2415",
+    "app.js": "0974f56a4d68abac95f310b86c3d666d35db3f6b6bb776c012b9608e503b571f",
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "LICENSE": "f746b4984b42edec23f7f8a0ee4a4f4b9f0c295196db4761e38cb61fdef72604",
+    "src/audio.js": "0ac8a510e0016e585bbb6fa32773f7ede800a0c2423225ce80ac94c9ae1541bb",
+    "src/canon.js": "4bbbbd13a88f9e0cf53e96e74d156287035ecf13e8895cd35715b5e698e88560",
+    "src/environments.js": "b4dcaa069041879b1e9c66ff286cef710818d0ab3153fcca1f8a1bf3e284e758",
+    "src/panels.js": "6d75f23b825559019150d7c714a0f8afa9e35ef4171be8e1a39c569cee7f299c",
+    "src/render-resources.js": "cb354447578cd4adc4e391a058a57375be27a575ebb2474fbc4fb23bcd491369",
+    "src/renderer.js": "5ffbf311dfea4d77b6fae2b669bdd3594f194ac30e10c039ad179ca718d1756b",
+    "src/simulation.js": "b4986297eb056e9e92d5885e695c606f72ede8246f606128b42aaf074fa9fd95",
+    "src/storage.js": "e929784295f4e8ad276fb646ce930e231c390d3b92dda855533ab83b2162e7a8",
+    "src/textile.js": "c20cf439e39268f473f4dfa8a0b781be8d4477ee4a96bd9c080ed1aa1cfee71d",
+    "vendor/three.module.js": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+    "vendor/three.core.js": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+    "vendor/OrbitControls.js": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c",
+    "vendor/THREE-LICENSE.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  "measurements": [
+    {
+      "id": "P11",
+      "case": "Journey caption updates",
+      "metric": "captionRebuilds",
+      "baseline": 5,
+      "finalBroadSnapshot": 0,
+      "reductionPercent": 100.0,
+      "unit": "operations"
+    },
+    {
+      "id": "P12",
+      "case": "Paused textile preview",
+      "metric": "previewOps",
+      "baseline": 123408,
+      "finalBroadSnapshot": 0,
+      "reductionPercent": 100.0,
+      "unit": "operations"
+    },
+    {
+      "id": "P12",
+      "case": "Collapsed textile preview",
+      "metric": "previewOps",
+      "baseline": 30852,
+      "finalBroadSnapshot": 0,
+      "reductionPercent": 100.0,
+      "unit": "operations"
+    },
+    {
+      "id": "P13",
+      "case": "Three unchanged checkpoints",
+      "metric": "idbWrites",
+      "baseline": 6,
+      "finalBroadSnapshot": 2,
+      "reductionPercent": 66.67,
+      "unit": "operations"
+    },
+    {
+      "id": "P14",
+      "case": "Six crossing selections",
+      "metric": "panelRebuilds",
+      "baseline": 6,
+      "finalBroadSnapshot": 0,
+      "reductionPercent": 100.0,
+      "unit": "operations"
+    },
+    {
+      "id": "P15",
+      "case": "Eight topology edits",
+      "metric": "textileCloneBytes",
+      "baseline": 26872464,
+      "finalBroadSnapshot": 8061732,
+      "reductionPercent": 70.0,
+      "unit": "UTF-16 serialized code units"
+    }
+  ],
+  "gpuBuffers": {
+    "baseline": [
+      302,
+      332,
+      362,
+      390
+    ],
+    "final": [
+      299,
+      299,
+      299,
+      291
+    ]
+  },
+  "qualifications": [
+    "Operation counts from headless Chromium/SwiftShader; no physical-device FPS claim.",
+    "History probe includes one background autosave in both baseline and final broad snapshot. It measures serialization work, not physical heap allocation.",
+    "Eight-edit elapsed wall time was1596ms baseline and1799ms final; no wall-time speedup is claimed.",
+    "The final narrow import fallback patch affects only admission before source replacement. Its separate targeted proof and captures are listed in the final QA ledger."
+  ]
+}

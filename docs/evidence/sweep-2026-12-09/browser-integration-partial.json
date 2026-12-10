@@ -1,0 +1,220 @@
+{
+  "status": "interrupted",
+  "recordingMethod": "Reconstructed from observed tool stdout after the execution session was interrupted and no longer existed. No unobserved outcome is inferred.",
+  "frozenRuntime": "final-release-dist",
+  "files": {
+    "index.html": "370c03de44dfb4630048a9889bebe19c121f36460cc805b9f0e29edcb163ba2f",
+    "styles.css": "cf870fe52c6827c263ef64d70492709c724ff004ab7a0e24b0ea31f2743c8599",
+    "app.js": "73ff674481d89500aa9ecc9150b07290a1e677c65fdb13b5d95fb6c06801b865",
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "LICENSE": "f746b4984b42edec23f7f8a0ee4a4f4b9f0c295196db4761e38cb61fdef72604",
+    "src/audio.js": "fd7750e30655e2a741010eb25f07b994cefa90ecd8a4c13b7ca2d1252b48eae7",
+    "src/canon.js": "2a6c6916d81f2ea12ca21a10dd40ab4b1f11891ea15c2f75f4a177cd06856d17",
+    "src/environments.js": "91558a5f8c8a65599510bbcd49cd9e89b2eab217907d2a1da38fa0644ac81f85",
+    "src/panels.js": "be50f4aaf0b9878b2a4ac933dec6c6f09c922e4403981fb58e84f6c2c4cf2458",
+    "src/render-resources.js": "76b1bed65aecd7bbf762070a143d8b09acee3aeaedc1fbd1251151eb654ed34c",
+    "src/renderer.js": "228a2aca66e2a7d39d1cf15345e5c33a3aa26b1948fcf6625afd57110b887186",
+    "src/simulation.js": "e32cef3e496eb167fa02b9b336b8bbd59ebacf107c72891ec41783f5209aad41",
+    "src/storage.js": "7667bfd6b54c21eb11befdaf90c154f6d9df96085231c85f44aec4f29f9c4250",
+    "src/textile.js": "1f598f022bcecba262fadbdde5390a7294ec947b452ec41c8f6837302e3c7e22",
+    "vendor/three.module.js": "b089b06c2779d90eb1e2db1b6c484ddf048c6053eeab3db170d39a4068b6cdd7",
+    "vendor/three.core.js": "46a96b859e9920e9dd9e3a751797d394f458e2442c7061b63b6c702ea6bd037d",
+    "vendor/OrbitControls.js": "58c0a6538b23a869abf9e9e5cead829213874b36bcbad46bd3f1f02919a798b1",
+    "vendor/THREE-LICENSE.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  "sourceFiles": {
+    "index.html": "370c03de44dfb4630048a9889bebe19c121f36460cc805b9f0e29edcb163ba2f",
+    "styles.css": "040138fbbeea0b234e0488b17af1d76a8d83ede8c87836513480f921b22e2415",
+    "app.js": "0974f56a4d68abac95f310b86c3d666d35db3f6b6bb776c012b9608e503b571f",
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "LICENSE": "f746b4984b42edec23f7f8a0ee4a4f4b9f0c295196db4761e38cb61fdef72604",
+    "src/audio.js": "0ac8a510e0016e585bbb6fa32773f7ede800a0c2423225ce80ac94c9ae1541bb",
+    "src/canon.js": "4bbbbd13a88f9e0cf53e96e74d156287035ecf13e8895cd35715b5e698e88560",
+    "src/environments.js": "b4dcaa069041879b1e9c66ff286cef710818d0ab3153fcca1f8a1bf3e284e758",
+    "src/panels.js": "6d75f23b825559019150d7c714a0f8afa9e35ef4171be8e1a39c569cee7f299c",
+    "src/render-resources.js": "cb354447578cd4adc4e391a058a57375be27a575ebb2474fbc4fb23bcd491369",
+    "src/renderer.js": "5ffbf311dfea4d77b6fae2b669bdd3594f194ac30e10c039ad179ca718d1756b",
+    "src/simulation.js": "b4986297eb056e9e92d5885e695c606f72ede8246f606128b42aaf074fa9fd95",
+    "src/storage.js": "e929784295f4e8ad276fb646ce930e231c390d3b92dda855533ab83b2162e7a8",
+    "src/textile.js": "c20cf439e39268f473f4dfa8a0b781be8d4477ee4a96bd9c080ed1aa1cfee71d",
+    "vendor/three.module.js": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+    "vendor/three.core.js": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+    "vendor/OrbitControls.js": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c",
+    "vendor/THREE-LICENSE.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  "checks": [
+    {
+      "name": "desktop initial observatory renders",
+      "status": "passed",
+      "evidence": "Observed PASS output from the running harness before interruption"
+    },
+    {
+      "name": "all five observation scales retain the same celestial reference",
+      "status": "passed",
+      "evidence": "Observed PASS output from the running harness before interruption"
+    },
+    {
+      "name": "first connection waits until a corridor exists",
+      "status": "passed",
+      "evidence": "Observed PASS output from the running harness before interruption"
+    },
+    {
+      "name": "UI commission and single step own real state",
+      "status": "passed",
+      "evidence": "Observed PASS output from the running harness before interruption"
+    },
+    {
+      "name": "all nine Hookshot phases use one persistent vessel",
+      "status": "passed",
+      "evidence": "Observed PASS output from the running harness before interruption"
+    },
+    {
+      "name": "every journey camera retains live WebGL",
+      "status": "passed",
+      "evidence": "Observed PASS output from the running harness before interruption"
+    },
+    {
+      "name": "a subsequent real transit shows the same vessel in motion",
+      "status": "passed",
+      "evidence": "Observed PASS output from the running harness before interruption"
+    },
+    {
+      "name": "journey creates a textile with the same recorded identity",
+      "status": "passed",
+      "evidence": "Observed PASS output from the running harness before interruption"
+    },
+    {
+      "name": "manufacture and install a complete textile",
+      "status": "passed",
+      "evidence": "Observed PASS output from the running harness before interruption"
+    },
+    {
+      "name": "actual woven crossing returns to its persistent vessel",
+      "status": "passed",
+      "evidence": "Observed PASS output from the running harness before interruption"
+    },
+    {
+      "name": "archive is read only and attempted acquisition cannot create arrivals",
+      "status": "passed",
+      "evidence": "Observed PASS output from the running harness before interruption"
+    },
+    {
+      "name": "audio unlock and independent volumes",
+      "status": "passed",
+      "evidence": "Observed PASS output from the running harness before interruption"
+    },
+    {
+      "name": "IndexedDB saves a complete session and UI restores it",
+      "status": "passed",
+      "evidence": "Observed PASS output from the running harness before interruption"
+    },
+    {
+      "name": "keyboard pause, view navigation, focus and visibility",
+      "status": "passed",
+      "evidence": "Observed PASS output from the running harness before interruption"
+    },
+    {
+      "name": "orbit and wheel controls across every environment",
+      "status": "passed",
+      "evidence": "Observed PASS output from the running harness before interruption"
+    }
+  ],
+  "pending": [
+    {
+      "name": "repeated scene transitions keep GPU resources bounded after warmup",
+      "status": "not_completed_in_this_session"
+    },
+    {
+      "name": "saved slot survives a real page reload",
+      "status": "not_completed_in_this_session"
+    },
+    {
+      "name": "presentation traverses the complete real journey-to-textile sequence",
+      "status": "not_completed_in_this_session"
+    },
+    {
+      "name": "all five demonstrations load through UI with persistent simulation data",
+      "status": "not_completed_in_this_session"
+    },
+    {
+      "name": "390\u00d7844 reduced-motion touch entry remains usable",
+      "status": "not_completed_in_this_session"
+    },
+    {
+      "name": "touch drag and pinch modify the scene without changing simulation",
+      "status": "not_completed_in_this_session"
+    },
+    {
+      "name": "no console errors, page exceptions or failed assets",
+      "status": "not_completed_in_this_session"
+    }
+  ],
+  "resourceObservations": [
+    {
+      "cycle": 0,
+      "geometries": 69,
+      "textures": 3,
+      "programs": 18
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "/workspace/scratch/f838722ba756/ui-sweep/release-full-captures/camera-arrival.jpg",
+      "sha256": "7e709e2d0c6c167d1e178d4d14db651ec2448bc1203533be2cad89a007dd2fee",
+      "review": "pending"
+    },
+    {
+      "file": "/workspace/scratch/f838722ba756/ui-sweep/release-full-captures/camera-chase.jpg",
+      "sha256": "c2b4ce75cacb2f47a6ad68c6c0a7cea59b43a981f0a4d8245c11e18bc9289f98",
+      "review": "pending"
+    },
+    {
+      "file": "/workspace/scratch/f838722ba756/ui-sweep/release-full-captures/camera-cockpit.jpg",
+      "sha256": "b391b45d65413fdf69be59d9442989fbc6c37b53478e77e60c9b61059c287b71",
+      "review": "Pixels inspected: passenger window ribs frame the orbital world; controls and phase caption remain readable; no blank canvas."
+    },
+    {
+      "file": "/workspace/scratch/f838722ba756/ui-sweep/release-full-captures/camera-exterior.jpg",
+      "sha256": "169f9da33b1f0b07abe6a15968d61dbabeb5a4e3934358371737c4869acf3b65",
+      "review": "pending"
+    },
+    {
+      "file": "/workspace/scratch/f838722ba756/ui-sweep/release-full-captures/camera-mechanism.jpg",
+      "sha256": "f287da62fdb86d1cf21dd68a06c4a3ec11eb7c10bc53234e7378228bcbf9c472",
+      "review": "Pixels inspected: mechanism camera includes articulated launcher/clamp hardware and vessel structure with the orbital world behind it."
+    },
+    {
+      "file": "/workspace/scratch/f838722ba756/ui-sweep/release-full-captures/exhibition.jpg",
+      "sha256": "ab821b2428391971dc6c90ca1070afbf1abc59409054d1c48e1d00752c429c9f",
+      "review": "pending"
+    },
+    {
+      "file": "/workspace/scratch/f838722ba756/ui-sweep/release-full-captures/journey-transit.jpg",
+      "sha256": "a79362f3b844c021cf44c7ea09d51b359e8e1b4079f098ad0aa608656f8e0788",
+      "review": "Pixels inspected: persistent vessel and orbital city lights render during transit; manifest endpoints update to Study02\u2192Study01 and caption reports36% progress."
+    },
+    {
+      "file": "/workspace/scratch/f838722ba756/ui-sweep/release-full-captures/journey.jpg",
+      "sha256": "cad46b114e1d7be64debebdabc816a3b1514cd954cae2354fe016823f2b901d7",
+      "review": "pending"
+    },
+    {
+      "file": "/workspace/scratch/f838722ba756/ui-sweep/release-full-captures/loom.jpg",
+      "sha256": "5bde22076ac221a3ba57fee136ec466387f358865ffc2681aad47556b6101783",
+      "review": "pending"
+    },
+    {
+      "file": "/workspace/scratch/f838722ba756/ui-sweep/release-full-captures/observatory.jpg",
+      "sha256": "50a6f874c06cb447426ab2753eedbe14020c1ea54711d0eff103d40ff97442c3",
+      "review": "pending"
+    }
+  ],
+  "summary": {
+    "passed": 15,
+    "failedObserved": 0,
+    "notCompleted": 7
+  },
+  "limitations": [
+    "Full console/network accumulators were not written before interruption, so no whole-session zero-error claim is made for this partial report."
+  ]
+}

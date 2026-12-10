@@ -1,5 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import * as simulation from '../src/simulation.js';
+import { runScenario } from './fixtures/simulation-scenarios.mjs';
 import { STEP, PHASES, CATEGORIES, DEMOS, LIMITS, createWorld, addNode, connect, updateNode, setEdgeActive, removeEdge, dispatch, stepWorld, findRoute, components, metrics, vesselPosition, cloneWorld, validateWorld, compareWorlds, advanceManual } from '../src/simulation.js';
 
 function bare() {
@@ -184,6 +188,132 @@ test('invalid imports cannot smuggle dangling entities, corrupt phases, duplicat
     w => { w.time += 1; },
     w => { w.vessels = Array(1001).fill(w.vessels[0]); },
   ]) { const broken = cloneWorld(world); corrupt(broken); assert.throws(() => validateWorld(broken)); }
+  assert.doesNotThrow(() => validateWorld(world));
+});
+
+test('imports reject malformed transit, provenance, metadata and chronological records before stepping', () => {
+  const { world, a, b } = linked(); const v = dispatch(world, a.id, b.id);
+  until(world, () => v.phase === 'transit');
+  const corruptions = [
+    ['zero transit duration', w => { w.vessels[0].legDuration = 0; }],
+    ['inconsistent progress', w => { w.vessels[0].phaseProgress = 0.75; }],
+    ['elapsed time past its phase', w => { w.vessels[0].phaseTime = 900; }],
+    ['empty actual route', w => { w.vessels[0].actualRoute = []; }],
+    ['wrong actual origin', w => { w.vessels[0].actualRoute = [b.id]; }],
+    ['reversed planned endpoints', w => { w.vessels[0].route = [b.id, a.id]; }],
+    ['origin equals destination', w => { w.vessels[0].destination = a.id; }],
+    ['null phase history', w => { w.vessels[0].phaseHistory = [null]; }],
+    ['unknown historical phase', w => { w.vessels[0].phaseHistory = [{ phase: 'teleport', tick: 0 }]; }],
+    ['future phase history', w => { w.vessels[0].phaseHistory[0].tick = w.tick + 1; }],
+    ['missing phase sequence', w => { w.vessels[0].phaseHistory = [{ phase: 'transit', tick: w.tick }]; }],
+    ['impossible phase order', w => { w.vessels[0].phaseHistory[1].phase = 'tension'; }],
+    ['synthetic completion without arrival', w => { const v = w.vessels[0]; Object.assign(v, { currentNode: v.destination, actualRoute: [v.origin, v.destination], phase: 'completed', phaseTime: 0, phaseProgress: 1, committed: false, nextNode: null, edgeId: null, history: [], phaseHistory: [] }); }],
+    ['null node name', w => { w.nodes[0].name = null; }],
+    ['missing region', w => { delete w.nodes[0].region; }],
+    ['numeric atlas identity', w => { w.atlas[0].id = 7; }],
+    ['duplicate atlas identity', w => { w.atlas[1].id = w.atlas[0].id; }],
+    ['future event time', w => { w.events[0].time = w.time + 1; }],
+    ['negative event tick', w => { w.events[0].tick = -1; }],
+    ['duplicate event identity', w => { w.events[1].id = w.events[0].id; }],
+    ['invented arrival total', w => { w.totalArrivals++; }],
+    ['invented departure total', w => { w.totalDepartures++; }],
+    ['invented first arrival', w => { w.nodes[0].firstArrival = 'journey-fabricated'; }],
+  ];
+  const accepted = [];
+  for (const [label, mutate] of corruptions) {
+    const broken = cloneWorld(world); mutate(broken);
+    try { validateWorld(broken); accepted.push(label); } catch {}
+  }
+  assert.deepEqual(accepted, [], 'Malformed worlds must be rejected, not fail on a later animation tick');
+  assert.doesNotThrow(() => validateWorld(world));
+});
+
+test('active journeys are unique but an arrived vessel retains its own completed journey identity', () => {
+  const { world, a, b } = linked(); const first = dispatch(world, a.id, b.id), second = dispatch(world, a.id, b.id);
+  const broken = cloneWorld(world); broken.vessels[1].journeyId = first.journeyId;
+  assert.throws(() => validateWorld(broken), /journey identity/i);
+  until(world, () => first.phase === 'arrival');
+  assert.equal(world.arrivals.find(a => a.id === first.journeyId).vesselId, first.id);
+  assert.doesNotThrow(() => validateWorld(world));
+  const crossed = cloneWorld(world); crossed.arrivals[0].vesselId = second.id;
+  assert.throws(() => validateWorld(crossed), /journey|arrival/i);
+});
+
+test('every physical phase reloads and historical arrivals survive retirement of their original corridor', () => {
+  const { world, a, b, edge } = linked(); const vessel = dispatch(world, a.id, b.id);
+  for (const phase of PHASES) {
+    until(world, () => vessel.phase === phase);
+    assert.doesNotThrow(() => validateWorld(world), phase);
+  }
+  until(world, () => vessel.phase === 'completed');
+  const record = cloneWorld(world.arrivals[0]); removeEdge(world, edge.id);
+  assert.equal(world.edges.length, 0);
+  const restored = validateWorld(world);
+  assert.deepEqual(restored.arrivals[0], record);
+  assert.equal(restored.vessels[0].history[0].edgeId, edge.id);
+  assert.equal(restored.vessels[0].phase, 'completed');
+  assert.deepEqual(findRoute(restored, a.id, b.id), []);
+});
+
+test('reservation counts remain exact through admission, interruption and committed retirement', () => {
+  const { world, a, b, edge } = linked(2); const vessels = Array.from({ length: 5 }, () => dispatch(world, a.id, b.id));
+  run(world, 0.5); assert.equal(edge.occupancy, 2);
+  setEdgeActive(world, edge.id, false); assert.equal(edge.occupancy, 0);
+  assert.equal(vessels.filter(v => v.edgeId).length, 0);
+  setEdgeActive(world, edge.id, true); until(world, () => vessels.some(v => v.committed)); removeEdge(world, edge.id);
+  for (let i = 0; i < 200; i++) {
+    stepWorld(world);
+    for (const e of world.edges) assert.equal(e.occupancy, world.vessels.filter(v => v.edgeId === e.id).length);
+  }
+  assert.equal(world.edges.length, 0); assert.equal(world.totalArrivals, 2);
+  assert.doesNotThrow(() => validateWorld(world));
+});
+
+test('invalid option types and collapsing a connected anchor are atomic edits', () => {
+  const { world, a, b } = linked(), baseline = cloneWorld(world);
+  assert.throws(() => updateNode(world, a.id, { name: 'Do not apply', position: [...b.position] }), /positions/i);
+  assert.throws(() => addNode(world, { position: [1, 2, 3], maintenance: 'false' }), /maintenance/i);
+  assert.throws(() => dispatch(world, a.id, b.id, 'passenger', { manual: 'false' }), /manual/i);
+  assert.throws(() => dispatch(world, a.id, b.id, 'passenger', { repeat: 1 }), /repeat/i);
+  assert.deepEqual(world, baseline);
+});
+
+test('cached routes, components and lookups remain defensive and invalidate after graph edits', () => {
+  const { world, a, b, edge } = linked();
+  findRoute(world, a.id, b.id).splice(0); components(world)[0].splice(0);
+  assert.deepEqual(findRoute(world, a.id, b.id), [a.id, b.id]); assert.equal(metrics(world).components, 1);
+  const c = addNode(world, { position: [5, 6, 7] }); run(world, 3);
+  assert.equal(metrics(world).components, 2); assert.deepEqual(vesselPosition(world, { currentNode: c.id, legOrigin: c.id, phase: 'waiting' }), c.position);
+  const ac = connect(world, a.id, c.id), cb = connect(world, c.id, b.id); run(world, 4);
+  setEdgeActive(world, edge.id, false); assert.deepEqual(findRoute(world, a.id, b.id), [a.id, c.id, b.id]);
+  removeEdge(world, cb.id); assert.deepEqual(findRoute(world, a.id, b.id), []); assert.equal(metrics(world).components, 2);
+  setEdgeActive(world, edge.id, true); assert.deepEqual(findRoute(world, c.id, b.id), [c.id, a.id, b.id]);
+  assert.equal(world.edges.find(e => e.id === ac.id).status, 'operational');
+});
+
+test('optimized execution matches the released state through twenty seeded disruption and rebuilding scenarios', () => {
+  const fixture = JSON.parse(readFileSync(new URL('./fixtures/simulation-baseline-states.json', import.meta.url), 'utf8'));
+  for (const scenario of fixture.cases) {
+    const world = runScenario(simulation, scenario);
+    assert.equal(createHash('sha256').update(JSON.stringify(world)).digest('hex'), scenario.sha256, `${scenario.demo}, seed ${scenario.seed}`);
+    assert.doesNotThrow(() => validateWorld(world));
+  }
+});
+
+test('repeated rerouting reaches an explicit history bound without discarding its real origin', () => {
+  const world = bare(), [a, b] = world.nodes, c = addNode(world, { position: [0, 0, 50] });
+  connect(world, a.id, b.id); const ac = connect(world, a.id, c.id), bc = connect(world, b.id, c.id); run(world, 6);
+  setEdgeActive(world, ac.id, false); const vessel = dispatch(world, a.id, c.id);
+  for (let length = 2; length <= LIMITS.nodes; length++) {
+    until(world, () => vessel.actualRoute.length === length);
+    setEdgeActive(world, ac.id, vessel.currentNode === b.id);
+    setEdgeActive(world, bc.id, vessel.currentNode === a.id);
+  }
+  until(world, () => vessel.phase === 'waiting'); run(world, 5);
+  assert.match(vessel.waitReason, /history limit/i);
+  assert.equal(vessel.actualRoute.length, LIMITS.nodes);
+  assert.equal(vessel.actualRoute[0], a.id); assert.equal(vessel.actualRoute.at(-1), vessel.currentNode);
+  assert.equal(world.totalArrivals, 0); assert.ok(vessel.route.length <= LIMITS.nodes * 2 - 1);
   assert.doesNotThrow(() => validateWorld(world));
 });
 

@@ -1,0 +1,108 @@
+{
+  "baselineCommit": "86648b5806e12667ac5f91136f874e3ca3323b93",
+  "version": "0.1.1",
+  "applicationAssets": 18,
+  "changedAfterBroadSnapshot": [
+    "app.js"
+  ],
+  "reason": "Final import admission checks the generated fallback draft and merged preferences before mutating history/live state. No other application module changed.",
+  "qualification": "The interrupted broad run records15 completed original scenarios. All7 remaining scenarios plus continuation setup pass on the final patch, completing22 distinct original scenarios across the two explicit snapshots. UI17 and capacity10 retain their broad-source fingerprints. The final import branch has positive/negative proof, final domain/build validation and final-source captures.",
+  "files": {
+    ".nojekyll": {
+      "broadSnapshot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finalPatch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    "LICENSE": {
+      "broadSnapshot": "f746b4984b42edec23f7f8a0ee4a4f4b9f0c295196db4761e38cb61fdef72604",
+      "finalPatch": "f746b4984b42edec23f7f8a0ee4a4f4b9f0c295196db4761e38cb61fdef72604",
+      "unchanged": true
+    },
+    "app.js": {
+      "broadSnapshot": "73ff674481d89500aa9ecc9150b07290a1e677c65fdb13b5d95fb6c06801b865",
+      "finalPatch": "83cfc6971cf19d5d5bc6c11deba9ff2a83b13d6c3d0bbe2374fe5b4aacc705c5",
+      "unchanged": false
+    },
+    "index.html": {
+      "broadSnapshot": "370c03de44dfb4630048a9889bebe19c121f36460cc805b9f0e29edcb163ba2f",
+      "finalPatch": "370c03de44dfb4630048a9889bebe19c121f36460cc805b9f0e29edcb163ba2f",
+      "unchanged": true
+    },
+    "src/audio.js": {
+      "broadSnapshot": "fd7750e30655e2a741010eb25f07b994cefa90ecd8a4c13b7ca2d1252b48eae7",
+      "finalPatch": "fd7750e30655e2a741010eb25f07b994cefa90ecd8a4c13b7ca2d1252b48eae7",
+      "unchanged": true
+    },
+    "src/canon.js": {
+      "broadSnapshot": "2a6c6916d81f2ea12ca21a10dd40ab4b1f11891ea15c2f75f4a177cd06856d17",
+      "finalPatch": "2a6c6916d81f2ea12ca21a10dd40ab4b1f11891ea15c2f75f4a177cd06856d17",
+      "unchanged": true
+    },
+    "src/environments.js": {
+      "broadSnapshot": "91558a5f8c8a65599510bbcd49cd9e89b2eab217907d2a1da38fa0644ac81f85",
+      "finalPatch": "91558a5f8c8a65599510bbcd49cd9e89b2eab217907d2a1da38fa0644ac81f85",
+      "unchanged": true
+    },
+    "src/panels.js": {
+      "broadSnapshot": "be50f4aaf0b9878b2a4ac933dec6c6f09c922e4403981fb58e84f6c2c4cf2458",
+      "finalPatch": "be50f4aaf0b9878b2a4ac933dec6c6f09c922e4403981fb58e84f6c2c4cf2458",
+      "unchanged": true
+    },
+    "src/render-resources.js": {
+      "broadSnapshot": "76b1bed65aecd7bbf762070a143d8b09acee3aeaedc1fbd1251151eb654ed34c",
+      "finalPatch": "76b1bed65aecd7bbf762070a143d8b09acee3aeaedc1fbd1251151eb654ed34c",
+      "unchanged": true
+    },
+    "src/renderer.js": {
+      "broadSnapshot": "228a2aca66e2a7d39d1cf15345e5c33a3aa26b1948fcf6625afd57110b887186",
+      "finalPatch": "228a2aca66e2a7d39d1cf15345e5c33a3aa26b1948fcf6625afd57110b887186",
+      "unchanged": true
+    },
+    "src/simulation.js": {
+      "broadSnapshot": "e32cef3e496eb167fa02b9b336b8bbd59ebacf107c72891ec41783f5209aad41",
+      "finalPatch": "e32cef3e496eb167fa02b9b336b8bbd59ebacf107c72891ec41783f5209aad41",
+      "unchanged": true
+    },
+    "src/storage.js": {
+      "broadSnapshot": "7667bfd6b54c21eb11befdaf90c154f6d9df96085231c85f44aec4f29f9c4250",
+      "finalPatch": "7667bfd6b54c21eb11befdaf90c154f6d9df96085231c85f44aec4f29f9c4250",
+      "unchanged": true
+    },
+    "src/textile.js": {
+      "broadSnapshot": "1f598f022bcecba262fadbdde5390a7294ec947b452ec41c8f6837302e3c7e22",
+      "finalPatch": "1f598f022bcecba262fadbdde5390a7294ec947b452ec41c8f6837302e3c7e22",
+      "unchanged": true
+    },
+    "styles.css": {
+      "broadSnapshot": "cf870fe52c6827c263ef64d70492709c724ff004ab7a0e24b0ea31f2743c8599",
+      "finalPatch": "cf870fe52c6827c263ef64d70492709c724ff004ab7a0e24b0ea31f2743c8599",
+      "unchanged": true
+    },
+    "vendor/OrbitControls.js": {
+      "broadSnapshot": "58c0a6538b23a869abf9e9e5cead829213874b36bcbad46bd3f1f02919a798b1",
+      "finalPatch": "58c0a6538b23a869abf9e9e5cead829213874b36bcbad46bd3f1f02919a798b1",
+      "unchanged": true
+    },
+    "vendor/THREE-LICENSE.txt": {
+      "broadSnapshot": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "finalPatch": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "unchanged": true
+    },
+    "vendor/three.core.js": {
+      "broadSnapshot": "46a96b859e9920e9dd9e3a751797d394f458e2442c7061b63b6c702ea6bd037d",
+      "finalPatch": "46a96b859e9920e9dd9e3a751797d394f458e2442c7061b63b6c702ea6bd037d",
+      "unchanged": true
+    },
+    "vendor/three.module.js": {
+      "broadSnapshot": "b089b06c2779d90eb1e2db1b6c484ddf048c6053eeab3db170d39a4068b6cdd7",
+      "finalPatch": "b089b06c2779d90eb1e2db1b6c484ddf048c6053eeab3db170d39a4068b6cdd7",
+      "unchanged": true
+    }
+  },
+  "integrationCoverage": {
+    "broadCompleted": 15,
+    "finalPatchOriginalScenarios": 7,
+    "finalPatchSetup": 1,
+    "distinctOriginalScenariosCovered": 22
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "startedAt": "2026-12-10T03:01:06.928932+00:00",
+  "finishedAt": "2026-12-10T03:01:12.726349+00:00",
+  "command": "npm run validate",
+  "exit": 0,
+  "seconds": 5.797,
+  "sourceHashes": {
+    "app.js": "1b7c09f70ecce8ab1ffcafea5c5468100a61c5ab3656b133b5c92d20788287af",
+    "index.html": "370c03de44dfb4630048a9889bebe19c121f36460cc805b9f0e29edcb163ba2f",
+    "styles.css": "040138fbbeea0b234e0488b17af1d76a8d83ede8c87836513480f921b22e2415",
+    "package.json": "75f81551fd178fd496011054565ba4f2ff1cb7ea9e268455627212392e614f85",
+    "package-lock.json": "fe7ee27f724c81c1f1e1ca754cb4a8ab4518637829925fa04a805cbb0813242a",
+    "scripts/build.mjs": "747e46b07a9b6ec83e61ebaff9b1459b3792ddd3f1ac2fe1327e8515ea9a7bf1",
+    "scripts/list-imports.mjs": "ac3605d59a863b9efaae54868b69ea807b63c812565d4393f3021abf03458d03",
+    "src/audio.js": "0ac8a510e0016e585bbb6fa32773f7ede800a0c2423225ce80ac94c9ae1541bb",
+    "src/canon.js": "4bbbbd13a88f9e0cf53e96e74d156287035ecf13e8895cd35715b5e698e88560",
+    "src/environments.js": "b4dcaa069041879b1e9c66ff286cef710818d0ab3153fcca1f8a1bf3e284e758",
+    "src/panels.js": "6d75f23b825559019150d7c714a0f8afa9e35ef4171be8e1a39c569cee7f299c",
+    "src/render-resources.js": "cb354447578cd4adc4e391a058a57375be27a575ebb2474fbc4fb23bcd491369",
+    "src/renderer.js": "5ffbf311dfea4d77b6fae2b669bdd3594f194ac30e10c039ad179ca718d1756b",
+    "src/simulation.js": "b4986297eb056e9e92d5885e695c606f72ede8246f606128b42aaf074fa9fd95",
+    "src/storage.js": "e929784295f4e8ad276fb646ce930e231c390d3b92dda855533ab83b2162e7a8",
+    "src/textile.js": "c20cf439e39268f473f4dfa8a0b781be8d4477ee4a96bd9c080ed1aa1cfee71d",
+    "tests/audio.test.mjs": "05af9b2e15fa1966c03050a8cabf3dc4d78f6accb09ecd94b9f69ef22796a6f8",
+    "tests/render-resources.test.mjs": "0ef439eeb2dab8ab09233d80e573f1a0038a2a5883565928e4f53e3e4d89b15b",
+    "tests/simulation.test.mjs": "488fd0148898885610fd8a13d8e89dc5a131a698e1a4901a2198b00585c7d301",
+    "tests/storage.test.mjs": "90cd1de1d01727a0043d1d9502ead57066cfdfcd06e97a66ca349c0888e8edc7",
+    "tests/textile.test.mjs": "171789038ec02ceea88e0564f6b1eb1e5a0f29e5f1829b8b57335d3cc2976879",
+    "tests/test_template.py": "bb44b852c3a5711ec195677a4066aaa4b3e97a3d9d70769c6a9ba5f2bf0f198a"
+  },
+  "changedDuringRun": []
+}

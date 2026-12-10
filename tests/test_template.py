@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import unittest
+from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -23,23 +24,26 @@ REQUIRED_FILES = (
     "STARSILK_WOVEN_IN_ONE_PIECE_bible.md", ".gitignore", ".nojekyll",
     "index.html", "styles.css", "app.js", "package.json", "package-lock.json",
     "src/simulation.js", "src/textile.js", "src/storage.js", "src/audio.js",
-    "src/renderer.js", "src/environments.js", "src/canon.js",
+    "src/renderer.js", "src/render-resources.js", "src/environments.js", "src/canon.js",
     "scripts/build.mjs", PAGES, VALIDATE,
     ".github/PULL_REQUEST_TEMPLATE.md", ".github/RELEASE_CHECKLIST.md",
     f"{ISSUES}/config.yml", f"{ISSUES}/bug.yml", f"{ISSUES}/feature.yml",
     "docs/DEPLOYMENT.md", "docs/ARCHITECTURE.md", "docs/REFERENCES.md",
 )
 YAML_FILES = tuple(path for path in REQUIRED_FILES if path.endswith(".yml"))
-IMPORT = re.compile(r"(?:\bfrom\s+|\bimport\s*\(\s*)(['\"])([^'\"]+)\1")
+@lru_cache(maxsize=8)
+def module_imports(directory):
+    files = sorted(str(path) for path in directory.glob("*.js"))
+    if not shutil.which("node") or not (ROOT / "node_modules/esbuild").is_dir():
+        raise unittest.SkipTest("Install pinned development dependencies before module validation.")
+    result = subprocess.run(["node", "scripts/list-imports.mjs", *files], cwd=ROOT, capture_output=True, text=True)
+    if result.returncode:
+        raise AssertionError(result.stderr)
+    return json.loads(result.stdout)
 
 
 def imports_in(path):
-    # Upstream modules include commented usage examples with illustrative bare
-    # imports. Those are not requests made by the production application.
-    source = path.read_text(encoding="utf-8")
-    source = re.sub(r"/\*.*?\*/", "", source, flags=re.DOTALL)
-    source = re.sub(r"(?m)^\s*//.*$", "", source)
-    return IMPORT.findall(source)
+    return [(None, specifier) for specifier in module_imports(path.parent)[str(path.resolve())]]
 
 
 class PageParser(HTMLParser):
@@ -116,6 +120,8 @@ class ApplicationTests(unittest.TestCase):
         self.assertEqual(package["name"], "starsilk-woven-in-one-piece")
         self.assertRegex(package["dependencies"]["three"], r"^\d+\.\d+\.\d+$")
         self.assertEqual(package["dependencies"]["three"], lock["packages"]["node_modules/three"]["version"])
+        self.assertRegex(package["devDependencies"]["esbuild"], r"^\d+\.\d+\.\d+$")
+        self.assertEqual(package["devDependencies"]["esbuild"], lock["packages"]["node_modules/esbuild"]["version"])
         self.assertEqual(package["type"], "module")
         self.assertIn("node --test", package["scripts"]["test"])
 
@@ -144,10 +150,21 @@ class ApplicationTests(unittest.TestCase):
         out = ROOT / "dist-pages"
         self.assertTrue((out / "index.html").is_file())
         self.assertTrue((out / "vendor/THREE-LICENSE.txt").is_file())
-        self.assertEqual({item.name for item in out.iterdir()}, {"index.html", "styles.css", "app.js", ".nojekyll", "LICENSE", "src", "vendor", "build.json"})
+        self.assertEqual({item.name for item in out.iterdir()}, {"index.html", "styles.css", "app.js", ".nojekyll", "LICENSE", "src", "vendor", "build.json", "asset-manifest.json"})
+        manifest = json.loads((out / "asset-manifest.json").read_text())
+        self.assertEqual(manifest["minifier"]["name"], "esbuild")
+        self.assertLess(manifest["totalBytes"], manifest["totalSourceBytes"])
+        self.assertEqual(sum(item["bytes"] for item in manifest["files"].values()), manifest["totalBytes"])
+        for name, asset in manifest["files"].items():
+            data = (out / name).read_bytes()
+            self.assertEqual(len(data), asset["bytes"])
+            self.assertEqual(hashlib.sha256(data).hexdigest(), asset["sha256"])
         for original in [ROOT / "app.js", *(ROOT / "src").glob("*.js")]:
             copied = out / original.relative_to(ROOT)
-            self.assertEqual(hashlib.sha256(original.read_bytes()).hexdigest(), hashlib.sha256(copied.read_bytes()).hexdigest(), original.name)
+            asset = manifest["files"][str(original.relative_to(ROOT))]
+            self.assertEqual(hashlib.sha256(original.read_bytes()).hexdigest(), asset["sourceSha256"], original.name)
+            parsed = subprocess.run(["node", "--check", str(copied)], capture_output=True, text=True)
+            self.assertEqual(parsed.returncode, 0, parsed.stderr)
         imports = json.loads(self.parse_page().import_map)["imports"]
         for file in out.rglob("*.js"):
             for _, specifier in imports_in(file):

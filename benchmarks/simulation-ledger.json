@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "86648b5806e12667ac5f91136f874e3ca3323b93",
+  "candidateSourceSha256": "b4986297eb056e9e92d5885e695c606f72ede8246f606128b42aaf074fa9fd95",
+  "improvements": [
+    {
+      "id": "P01",
+      "title": "Reservation-table occupancy",
+      "change": "Use the already maintained reservation table instead of scanning the fleet separately for every corridor.",
+      "evidence": "simulation-p01-occupancy.json",
+      "isolatedBaselineSource": "b98db9a33480b153b59dc58ebcacccff385e244069d84309079ab87ded00087d",
+      "isolatedCandidateSource": "30defbdedeb8e912f6ff89e3c44586fa4f7c044d13007679ef2a8f099c1c1bb5",
+      "beforeMedianMs": 861.1596669999999,
+      "afterMedianMs": 443.236957000001,
+      "speedup": 1.9428877790982533,
+      "identicalOutputSha256": "879c3a06c03c645f1f1c07e1c90780be54b7ebdc0f247947af1d0f77a09fa422"
+    },
+    {
+      "id": "P02",
+      "title": "Indexed entity lookup",
+      "change": "Private per-world node, edge and vessel indexes rebuild on array replacement or size changes.",
+      "evidence": "simulation-p02-indexes.json",
+      "isolatedBaselineSource": "30defbdedeb8e912f6ff89e3c44586fa4f7c044d13007679ef2a8f099c1c1bb5",
+      "isolatedCandidateSource": "1eff640c93df516043c009be554c06e7223687a897532411d911b21ea983fa21",
+      "beforeMedianMs": 199.18348100000003,
+      "afterMedianMs": 14.942727999999988,
+      "speedup": 13.329793662843905,
+      "identicalOutputSha256": "b93dedaf62aaf71925bb3205b5d8745fab65bb5784d338322528d4c9ad8a1591"
+    },
+    {
+      "id": "P03",
+      "title": "Deterministic source-tree routing",
+      "change": "Cache one shortest-path predecessor tree per origin and sort candidate identities once per graph revision.",
+      "evidence": "simulation-p03-routes.json",
+      "isolatedBaselineSource": "1eff640c93df516043c009be554c06e7223687a897532411d911b21ea983fa21",
+      "isolatedCandidateSource": "c72d7fb6a44c11b99cad07259a8f2fa4142f9d409d3958097c9c4a832dfa17ff",
+      "beforeMedianMs": 515.8550289999998,
+      "afterMedianMs": 14.792441999999937,
+      "speedup": 34.87287825769417,
+      "identicalOutputSha256": "0c9fa81d6ebf5a9989d43e17ba09895d9d614a36ef5eda9fbf4c888eecf60d8b"
+    },
+    {
+      "id": "P04",
+      "title": "Waiting route-plan reuse",
+      "change": "Reuse a blocked vessel’s route, next edge and leg duration until topology or journey position changes.",
+      "evidence": "simulation-p04-waiting-plans.json",
+      "isolatedBaselineSource": "c72d7fb6a44c11b99cad07259a8f2fa4142f9d409d3958097c9c4a832dfa17ff",
+      "isolatedCandidateSource": "05260fb83ab56d4b73d198275f1ec205c162a61698708cdec4a0c1a11ae5d83e",
+      "beforeMedianMs": 216.87907299999983,
+      "afterMedianMs": 18.18431799999985,
+      "speedup": 11.926709211750566,
+      "identicalOutputSha256": "082aa2f38ada1c2745b1f2f8a93f8ce78e7261679d0520082a661aee6d498a3f"
+    },
+    {
+      "id": "P05",
+      "title": "Cached topology metrics",
+      "change": "Cache connected-component summaries and count live vessel categories in one allocation-free pass.",
+      "evidence": "simulation-p05-metrics.json",
+      "isolatedBaselineSource": "05260fb83ab56d4b73d198275f1ec205c162a61698708cdec4a0c1a11ae5d83e",
+      "isolatedCandidateSource": "32f40f4581a94b7e240b5908c3f23cb04baf1da358af06e0c4a31955f9a641cb",
+      "beforeMedianMs": 179.80672500000014,
+      "afterMedianMs": 37.77549399999998,
+      "speedup": 4.759877528007979,
+      "identicalOutputSha256": "6eb854fd6e833c914d5dbbdc536db2909c86dbecccfc11513b1033665f77b178"
+    }
+  ],
+  "bugs": [
+    {
+      "id": "SIM-B01",
+      "problem": "Malformed transit duration/progress could validate and produce NaN on the next tick.",
+      "fix": "Validate physical leg duration, phase progress, elapsed ticks and legal phase sequence before admission."
+    },
+    {
+      "id": "SIM-B02",
+      "problem": "Duplicate active journey identities and synthetic completed state could pass import validation.",
+      "fix": "Validate unique active ownership, actual route endpoints, arrival history, completed records and cumulative movement counters."
+    },
+    {
+      "id": "SIM-B03",
+      "problem": "Null metadata, invalid atlas identities, malformed histories and future or duplicate event records were accepted.",
+      "fix": "Require typed identities and metadata, bounded chronological records and internally consistent first-arrival state."
+    },
+    {
+      "id": "SIM-B04",
+      "problem": "String-valued boolean options silently enabled manual/repeat/maintenance operation.",
+      "fix": "Validate boolean options before allocating identities or mutating state."
+    },
+    {
+      "id": "SIM-B05",
+      "problem": "Moving a connected anchor could collapse an existing corridor to zero length.",
+      "fix": "Validate all affected endpoint positions before applying any node patch."
+    },
+    {
+      "id": "SIM-B06",
+      "problem": "Repeated rerouting truncated the original departure anchor and could create an unrestorable completed arrival.",
+      "fix": "Keep actual provenance intact; stop further departures at 128 visited anchors with an explicit waiting reason. Planned prefixes plus remaining paths are bounded to 255 nodes."
+    },
+    {
+      "id": "SIM-B07",
+      "problem": "Suspending an uncommitted departure left its displayed reservation occupied until another tick.",
+      "fix": "Release the corridor reservation immediately and keep the per-tick occupancy table synchronized."
+    }
+  ],
+  "validation": {
+    "simulationTestsPassed": 27,
+    "malformedImportCases": 23,
+    "releasedParityScenarios": 20,
+    "seededMutationActions": 1200,
+    "rejectedEditsProvedAtomic": 239,
+    "enduranceEvidence": "simulation-endurance.json",
+    "historicalCorridorRemovalAccepted": true,
+    "allNinePhaseSnapshotsAccepted": true
+  },
+  "compatibility": {
+    "schemaVersion": 1,
+    "publicExportsChanged": false,
+    "newSerializedFields": false,
+    "historicalArrivalEdgesNeedNotStillExist": true,
+    "normalSimulationOutputsMatchReleasedBaseline": true,
+    "rareHistoryExhaustion": "A vessel waits after 128 recorded anchors instead of discarding provenance or manufacturing a continuation arrival."
+  },
+  "measurement": "Elapsed time for pure CPU simulation workloads on the same host, with warmup and five alternating samples. Isolated stages compare successive source hashes. Final combined results compare exact released commit 86648b5. These are not browser FPS measurements."
+}

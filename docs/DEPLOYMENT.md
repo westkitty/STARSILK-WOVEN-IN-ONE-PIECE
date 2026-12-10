@@ -11,11 +11,14 @@
 | `vendor/three.module.js`, `vendor/three.core.js` | Locally served, pinned Three.js runtime. |
 | `vendor/OrbitControls.js` | Matching upstream camera controls. |
 | `LICENSE`, `vendor/THREE-LICENSE.txt` | Project and dependency notices. |
-| `build.json` | Project, version, pinned Three.js version and build commit identity. |
+| `build.json` | Project, version, pinned Three.js/minifier versions and build commit identity. |
+| `asset-manifest.json` | Per-file source/output SHA-256 hashes, byte totals and gzip estimates. |
 
 Do not restore the starter's four-file staging command. It omits the application modules and rendering runtime.
 
 All runtime references are relative to the project path. The import map resolves `three` to `./vendor/three.module.js`. Private reference assets, source records, credentials, node_modules and Git metadata are not uploaded.
+
+Exact development dependency esbuild 0.28.2 minifies JavaScript and CSS without bundling away the local module boundaries. The runtime dependency remains Three.js 0.187.0. Build tests parse emitted imports, check source/output hashes and preserve included notices. Gzip totals are diagnostic estimates; the server decides transfer compression. `scripts/list-imports.mjs` parses metadata without executing application source.
 
 ## Local validation
 
@@ -43,13 +46,9 @@ Target repository: <https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE>
 
 Expected destination, subject to deployment verification: <https://westkitty.github.io/STARSILK-WOVEN-IN-ONE-PIECE/>
 
-### Current configuration blocker
+### Verified configuration and historical failure
 
-The original starter [run 48449204541](https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE/actions/runs/48449204541) failed at `actions/configure-pages@v5`, with a Pages site lookup returning 404; deployment was skipped. This is not a run of a released application. The repository needs its Pages source set to **GitHub Actions** through an authenticated administrative path.
-
-The workflow token cannot enable Pages. The current connector supports code writes but has no supported Pages administration operation. An authenticated administrative browser/session or an appropriately authorized provider capability is therefore needed for that configuration step. Changing the source files alone cannot prove that the site is enabled. Preserve the validated candidate and its evidence while this boundary remains unresolved.
-
-No release commit or successful deployment has been recorded at this checkpoint. The release engineer will append the eventual commit and matching run after actual publication.
+The initial application deployment [run 48455914116](https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE/actions/runs/48455914116) succeeded, including Pages configuration and deployment. It supersedes the starter's historical site-lookup 404. There is no active configuration blocker established by that old run. Current release identities belong in PROJECT_STATE.md and the matching release evidence; later deployments must still verify their own final SHA and public artifact.
 
 ## Release evidence
 

@@ -1,0 +1,152 @@
+{
+  "startedAt": "2026-12-10T02:52:49.060Z",
+  "scope": "Real UI rejection of oversized installations and new drafts, plus an explicit mocked oversized File proving no content read.",
+  "files": {
+    "app.js": "58d133d5ec1cca2f3d5dc8ba7c30cd28ddd90964e02778afa0d892d2f4dca7a6",
+    "src/storage.js": "7667bfd6b54c21eb11befdaf90c154f6d9df96085231c85f44aec4f29f9c4250",
+    "src/textile.js": "1f598f022bcecba262fadbdde5390a7294ec947b452ec41c8f6837302e3c7e22",
+    "src/renderer.js": "228a2aca66e2a7d39d1cf15345e5c33a3aa26b1948fcf6625afd57110b887186"
+  },
+  "checks": [
+    {
+      "name": "Undo cancels an active presentation before restoring its prior state",
+      "status": "failed",
+      "error": "Restoring history left the old presentation sequence or carrier state active"
+    },
+    {
+      "name": "opening an existing collection work respects the aggregate current-art cap",
+      "status": "failed",
+      "error": "Opening a large collection work replaced the valid smaller current art"
+    },
+    {
+      "name": "selecting a large hanging in the 3D gallery cannot bypass capacity admission",
+      "status": "failed",
+      "error": "Gallery click did not reach a capacity rejection: textile-df955197 → textile-8c1d9d2c"
+    },
+    {
+      "name": "source restore rejects an aggregate overflow before replacing the active world",
+      "status": "failed",
+      "error": "Source restore replaced the small world with an oversized session"
+    },
+    {
+      "name": "return to a captured journey rejects oversized source replacement atomically",
+      "status": "failed",
+      "error": "Recorded journey return replaced the small world with an oversized session"
+    },
+    {
+      "name": "capacity rejection paths leave the browser healthy",
+      "status": "passed",
+      "details": {
+        "errors": 0,
+        "renderer": {
+          "camera": {
+            "position": [
+              0,
+              4.9999999999999964,
+              17.999999999999993
+            ],
+            "target": [
+              0,
+              0,
+              -40
+            ],
+            "mode": "journey",
+            "view": "chase"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "low",
+          "qualityRequested": "low",
+          "threadWindow": {
+            "startCol": 0,
+            "startRow": 0,
+            "columns": 16,
+            "rows": 20
+          },
+          "tracedEdges": [],
+          "carrierPositions": [
+            0,
+            0,
+            0
+          ],
+          "work": {
+            "assetsBuilt": 5,
+            "graphBuilds": 7,
+            "graphUpdates": 14,
+            "trafficUploads": 13,
+            "localTrafficUploads": 5,
+            "textureUploads": 5,
+            "labelUpdates": 26
+          },
+          "residentAssets": [
+            "observatory",
+            "foundry",
+            "ship",
+            "loom",
+            "exhibition"
+          ],
+          "clothTexture": {
+            "width": 512,
+            "height": 768,
+            "mipmaps": false
+          },
+          "drawCalls": 45,
+          "triangles": 21428,
+          "points": 2900,
+          "geometries": 65,
+          "textures": 5,
+          "programs": 16,
+          "frameMedianMs": 16.700000000000045,
+          "frameP95Ms": 900,
+          "frameSamples": 175
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "fixture": {
+    "bytes": 43531962,
+    "sha256": "13a2a73a31bb08e113df0c213abbbfd1dca007c7536b4cc960bad4e083cf66b3"
+  },
+  "draftFixtureBytes": 43935641,
+  "galleryObservation": {
+    "before": {
+      "tick": 36000,
+      "demo": "thousand",
+      "vessels": 1000,
+      "artId": "textile-df955197",
+      "title": "Prior valid small draft",
+      "manufactured": 0,
+      "collection": [
+        "textile-28968ae",
+        "textile-569d3a9",
+        "textile-8c1d9d2c"
+      ],
+      "undo": 2,
+      "paused": true,
+      "mode": "exhibition"
+    },
+    "after": {
+      "tick": 36000,
+      "demo": "thousand",
+      "vessels": 1000,
+      "artId": "textile-8c1d9d2c",
+      "title": "Long-running study 4",
+      "manufactured": 384,
+      "collection": [
+        "textile-28968ae",
+        "textile-569d3a9",
+        "textile-8c1d9d2c"
+      ],
+      "undo": 2,
+      "paused": true,
+      "mode": "exhibition"
+    },
+    "message": "Configuration imported and validated."
+  },
+  "completedAt": "2026-12-10T02:53:26.036Z",
+  "summary": {
+    "passed": 1,
+    "failed": 5
+  }
+}

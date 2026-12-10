@@ -1,0 +1,605 @@
+{
+  "phase": "after",
+  "startedAt": "2026-12-10T02:56:07.668Z",
+  "source": {
+    "app.js": "73ff674481d89500aa9ecc9150b07290a1e677c65fdb13b5d95fb6c06801b865",
+    "src/panels.js": "be50f4aaf0b9878b2a4ac933dec6c6f09c922e4403981fb58e84f6c2c4cf2458",
+    "src/renderer.js": "228a2aca66e2a7d39d1cf15345e5c33a3aa26b1948fcf6625afd57110b887186",
+    "src/textile.js": "1f598f022bcecba262fadbdde5390a7294ec947b452ec41c8f6837302e3c7e22",
+    "src/storage.js": "7667bfd6b54c21eb11befdaf90c154f6d9df96085231c85f44aec4f29f9c4250",
+    "index.html": "370c03de44dfb4630048a9889bebe19c121f36460cc805b9f0e29edcb163ba2f",
+    "styles.css": "cf870fe52c6827c263ef64d70492709c724ff004ab7a0e24b0ea31f2743c8599"
+  },
+  "checks": [
+    {
+      "name": "Space activates a focused button without toggling simulation",
+      "status": "passed",
+      "details": {
+        "mode": "all",
+        "paused": true
+      }
+    },
+    {
+      "name": "session import is undoable from the user file action",
+      "status": "passed"
+    },
+    {
+      "name": "partial imported audio preferences merge remaining levels",
+      "status": "passed",
+      "details": {
+        "music": 0.12,
+        "ambience": 0.18,
+        "effects": 0.3
+      }
+    },
+    {
+      "name": "preview keyboard selection does not toggle global pause",
+      "status": "passed"
+    },
+    {
+      "name": "non-integer crossing coordinates are rejected without corrupting selection",
+      "status": "passed",
+      "details": {
+        "prior": {
+          "column": 25,
+          "col": 25,
+          "row": 45,
+          "warpOver": true,
+          "woven": true,
+          "color": "#51a99c",
+          "authored": false,
+          "id": "journey:journey-00136",
+          "kind": "journey",
+          "journeyId": "journey-00136",
+          "vesselId": "vessel-00135",
+          "nodeId": "anchor-01",
+          "route": [
+            "anchor-02",
+            "anchor-01"
+          ],
+          "strength": 1,
+          "available": true,
+          "label": "anchor-02 → anchor-01",
+          "category": "passenger",
+          "time": 57.4
+        },
+        "after": {
+          "column": 25,
+          "col": 25,
+          "row": 45,
+          "warpOver": true,
+          "woven": true,
+          "color": "#51a99c",
+          "authored": false,
+          "id": "journey:journey-00136",
+          "kind": "journey",
+          "journeyId": "journey-00136",
+          "vesselId": "vessel-00135",
+          "nodeId": "anchor-01",
+          "route": [
+            "anchor-02",
+            "anchor-01"
+          ],
+          "strength": 1,
+          "available": true,
+          "label": "anchor-02 → anchor-01",
+          "category": "passenger",
+          "time": 57.4
+        }
+      }
+    },
+    {
+      "name": "replacing a session clears old selected crossing",
+      "status": "passed"
+    },
+    {
+      "name": "WebGL buffer handles remain bounded after repeated thread and environment replacement",
+      "status": "passed",
+      "details": [
+        {
+          "cycle": 0,
+          "liveBuffers": 299,
+          "created": 870,
+          "deleted": 571
+        },
+        {
+          "cycle": 1,
+          "liveBuffers": 299,
+          "created": 983,
+          "deleted": 684
+        },
+        {
+          "cycle": 2,
+          "liveBuffers": 299,
+          "created": 1084,
+          "deleted": 785
+        },
+        {
+          "cycle": 3,
+          "liveBuffers": 291,
+          "created": 1177,
+          "deleted": 886
+        }
+      ]
+    },
+    {
+      "name": "selection retains canvas, focus and unsaved loom controls",
+      "status": "passed"
+    },
+    {
+      "name": "cached undo snapshots survive later manufacturing and cell edits",
+      "status": "passed",
+      "details": {
+        "restoredManufactured": 0,
+        "workCopies": {
+          "domWrites": 110,
+          "captionBuilds": 1,
+          "panelBuilds": 54,
+          "previewDraws": 23,
+          "previewSkips": 181,
+          "selectionPatches": 39,
+          "historyCopies": 14,
+          "historyCacheHits": 28,
+          "autosaveWrites": 3,
+          "autosaveSkips": 2,
+          "graphicsSuspended": false
+        }
+      }
+    },
+    {
+      "name": "collection removal can be undone without losing provenance",
+      "status": "passed"
+    },
+    {
+      "name": "cached live capture history remains detached after new arrivals",
+      "status": "passed",
+      "details": {
+        "beforeMotifs": 2,
+        "afterMotifs": 9,
+        "restoredMotifs": 2
+      }
+    },
+    {
+      "name": "manufacture and journey manifest accessible fields stay current",
+      "status": "passed"
+    },
+    {
+      "name": "autosave skips unchanged packets and includes settings, cells and replacements",
+      "status": "passed",
+      "details": {
+        "domWrites": 172,
+        "captionBuilds": 1,
+        "panelBuilds": 71,
+        "previewDraws": 30,
+        "previewSkips": 223,
+        "selectionPatches": 39,
+        "historyCopies": 27,
+        "historyCacheHits": 41,
+        "autosaveWrites": 8,
+        "autosaveSkips": 3,
+        "graphicsSuspended": false
+      }
+    },
+    {
+      "name": "native modal close restores focus and does not swallow navigation",
+      "status": "passed"
+    },
+    {
+      "name": "WebGL context loss suspends drawing and restores the prior pause intent",
+      "status": "passed",
+      "details": {
+        "environmentalInjection": "WEBGL_lose_context extension",
+        "observations": [
+          {
+            "priorPaused": true,
+            "tickDuringLoss": 1119,
+            "restoredPaused": true
+          },
+          {
+            "priorPaused": false,
+            "tickDuringLoss": 1119,
+            "restoredPaused": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "skip link opens a usable keyboard instrument target",
+      "status": "passed"
+    },
+    {
+      "name": "no browser errors in UI sweep",
+      "status": "passed"
+    }
+  ],
+  "measurements": {
+    "pausedPreview": {
+      "previewOps": 0,
+      "captionRebuilds": 0,
+      "panelRebuilds": 0,
+      "textileClones": 0,
+      "collectionClones": 0,
+      "textileCloneBytes": 0,
+      "idbWrites": 0,
+      "bufferCreated": 573,
+      "bufferDeleted": 364,
+      "liveBuffers": 209
+    },
+    "hiddenPreview": {
+      "previewOps": 0,
+      "captionRebuilds": 0,
+      "panelRebuilds": 0,
+      "textileClones": 0,
+      "collectionClones": 0,
+      "textileCloneBytes": 0,
+      "idbWrites": 0,
+      "bufferCreated": 573,
+      "bufferDeleted": 364,
+      "liveBuffers": 209
+    },
+    "pausedJourneyHud": {
+      "previewOps": 0,
+      "captionRebuilds": 0,
+      "panelRebuilds": 0,
+      "textileClones": 0,
+      "collectionClones": 0,
+      "textileCloneBytes": 0,
+      "idbWrites": 0,
+      "bufferCreated": 656,
+      "bufferDeleted": 364,
+      "liveBuffers": 292
+    },
+    "historyEdits": {
+      "previewOps": 0,
+      "captionRebuilds": 0,
+      "panelRebuilds": 8,
+      "textileClones": 9,
+      "collectionClones": 0,
+      "textileCloneBytes": 8061732,
+      "idbWrites": 1,
+      "bufferCreated": 656,
+      "bufferDeleted": 364,
+      "liveBuffers": 292,
+      "elapsedMs": 1799
+    },
+    "repeatedUnchangedCheckpoints": {
+      "previewOps": 0,
+      "captionRebuilds": 0,
+      "panelRebuilds": 0,
+      "textileClones": 9,
+      "collectionClones": 0,
+      "textileCloneBytes": 8061732,
+      "idbWrites": 2,
+      "bufferCreated": 656,
+      "bufferDeleted": 364,
+      "liveBuffers": 292
+    },
+    "crossingSelection": {
+      "previewOps": 20582,
+      "captionRebuilds": 0,
+      "panelRebuilds": 0,
+      "textileClones": 0,
+      "collectionClones": 0,
+      "textileCloneBytes": 0,
+      "idbWrites": 0,
+      "bufferCreated": 703,
+      "bufferDeleted": 404,
+      "liveBuffers": 299
+    },
+    "bufferCycles": [
+      {
+        "cycle": 0,
+        "previewOps": 128414,
+        "captionRebuilds": 0,
+        "panelRebuilds": 8,
+        "textileClones": 3,
+        "collectionClones": 0,
+        "textileCloneBytes": 2687244,
+        "idbWrites": 0,
+        "bufferCreated": 870,
+        "bufferDeleted": 571,
+        "liveBuffers": 299,
+        "stats": {
+          "camera": {
+            "position": [
+              16.967569247602356,
+              8.764023578455753,
+              21.814472216328145
+            ],
+            "target": [
+              0,
+              1.6659521314185572,
+              -18.94554916559586
+            ],
+            "mode": "threads",
+            "view": "exterior"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "medium",
+          "qualityRequested": "auto",
+          "threadWindow": {
+            "startCol": 27,
+            "startRow": 60,
+            "columns": 16,
+            "rows": 20
+          },
+          "tracedEdges": [],
+          "carrierPositions": [],
+          "work": {
+            "assetsBuilt": 4,
+            "graphBuilds": 5,
+            "graphUpdates": 24,
+            "trafficUploads": 21,
+            "localTrafficUploads": 2,
+            "textureUploads": 3,
+            "labelUpdates": 147
+          },
+          "residentAssets": [
+            "observatory",
+            "foundry",
+            "ship",
+            "loom"
+          ],
+          "clothTexture": {
+            "width": 768,
+            "height": 1152,
+            "mipmaps": false
+          },
+          "drawCalls": 2,
+          "triangles": 30720,
+          "points": 0,
+          "geometries": 63,
+          "textures": 2,
+          "programs": 18,
+          "frameMedianMs": 33.399999999999636,
+          "frameP95Ms": 183.40000000000146,
+          "frameSamples": 600
+        }
+      },
+      {
+        "cycle": 1,
+        "previewOps": 169578,
+        "captionRebuilds": 0,
+        "panelRebuilds": 13,
+        "textileClones": 12,
+        "collectionClones": 0,
+        "textileCloneBytes": 10748976,
+        "idbWrites": 2,
+        "bufferCreated": 983,
+        "bufferDeleted": 684,
+        "liveBuffers": 299,
+        "stats": {
+          "camera": {
+            "position": [
+              13.504071853531034,
+              7.435161942091631,
+              20.32328245138551
+            ],
+            "target": [
+              0,
+              1.7017245597267785,
+              -12.500118312157367
+            ],
+            "mode": "threads",
+            "view": "exterior"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "low",
+          "qualityRequested": "auto",
+          "threadWindow": {
+            "startCol": 27,
+            "startRow": 60,
+            "columns": 16,
+            "rows": 20
+          },
+          "tracedEdges": [],
+          "carrierPositions": [],
+          "work": {
+            "assetsBuilt": 4,
+            "graphBuilds": 5,
+            "graphUpdates": 24,
+            "trafficUploads": 21,
+            "localTrafficUploads": 2,
+            "textureUploads": 4,
+            "labelUpdates": 191
+          },
+          "residentAssets": [
+            "observatory",
+            "foundry",
+            "ship",
+            "loom"
+          ],
+          "clothTexture": {
+            "width": 512,
+            "height": 768,
+            "mipmaps": false
+          },
+          "drawCalls": 2,
+          "triangles": 30720,
+          "points": 0,
+          "geometries": 63,
+          "textures": 2,
+          "programs": 18,
+          "frameMedianMs": 33.30000000000109,
+          "frameP95Ms": 250,
+          "frameSamples": 600
+        }
+      },
+      {
+        "cycle": 2,
+        "previewOps": 210742,
+        "captionRebuilds": 0,
+        "panelRebuilds": 18,
+        "textileClones": 12,
+        "collectionClones": 0,
+        "textileCloneBytes": 10748976,
+        "idbWrites": 2,
+        "bufferCreated": 1084,
+        "bufferDeleted": 785,
+        "liveBuffers": 299,
+        "stats": {
+          "camera": {
+            "position": [
+              14.448707763794427,
+              7.441372613897801,
+              18.651227573839172
+            ],
+            "target": [
+              0,
+              1.2345484789812626,
+              -15.848761934033346
+            ],
+            "mode": "threads",
+            "view": "exterior"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "low",
+          "qualityRequested": "auto",
+          "threadWindow": {
+            "startCol": 27,
+            "startRow": 60,
+            "columns": 16,
+            "rows": 20
+          },
+          "tracedEdges": [],
+          "carrierPositions": [],
+          "work": {
+            "assetsBuilt": 4,
+            "graphBuilds": 5,
+            "graphUpdates": 24,
+            "trafficUploads": 21,
+            "localTrafficUploads": 2,
+            "textureUploads": 4,
+            "labelUpdates": 230
+          },
+          "residentAssets": [
+            "observatory",
+            "foundry",
+            "ship",
+            "loom"
+          ],
+          "clothTexture": {
+            "width": 512,
+            "height": 768,
+            "mipmaps": false
+          },
+          "drawCalls": 2,
+          "triangles": 30720,
+          "points": 0,
+          "geometries": 63,
+          "textures": 2,
+          "programs": 18,
+          "frameMedianMs": 33.399999999999636,
+          "frameP95Ms": 266.59999999999854,
+          "frameSamples": 600
+        }
+      },
+      {
+        "cycle": 3,
+        "previewOps": 251906,
+        "captionRebuilds": 0,
+        "panelRebuilds": 23,
+        "textileClones": 12,
+        "collectionClones": 0,
+        "textileCloneBytes": 10748976,
+        "idbWrites": 2,
+        "bufferCreated": 1177,
+        "bufferDeleted": 886,
+        "liveBuffers": 291,
+        "stats": {
+          "camera": {
+            "position": [
+              13.469781199766793,
+              7.144831132485602,
+              17.300864808280863
+            ],
+            "target": [
+              0,
+              1.2303806291905772,
+              -13.391969250193187
+            ],
+            "mode": "threads",
+            "view": "exterior"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "low",
+          "qualityRequested": "auto",
+          "threadWindow": {
+            "startCol": 27,
+            "startRow": 60,
+            "columns": 16,
+            "rows": 20
+          },
+          "tracedEdges": [],
+          "carrierPositions": [],
+          "work": {
+            "assetsBuilt": 4,
+            "graphBuilds": 5,
+            "graphUpdates": 24,
+            "trafficUploads": 21,
+            "localTrafficUploads": 2,
+            "textureUploads": 4,
+            "labelUpdates": 267
+          },
+          "residentAssets": [
+            "observatory",
+            "foundry",
+            "ship",
+            "loom"
+          ],
+          "clothTexture": {
+            "width": 512,
+            "height": 768,
+            "mipmaps": false
+          },
+          "drawCalls": 2,
+          "triangles": 30720,
+          "points": 0,
+          "geometries": 61,
+          "textures": 2,
+          "programs": 18,
+          "frameMedianMs": 50,
+          "frameP95Ms": 266.6999999999971,
+          "frameSamples": 600
+        }
+      }
+    ]
+  },
+  "measurementUnits": {
+    "textileCloneBytes": "UTF-16 code units serialized by JSON.stringify; historical field name, not physical bytes or measured heap allocation"
+  },
+  "errors": [],
+  "limitations": [
+    "Headless SwiftShader instrumentation; no physical-device FPS claim.",
+    "Fixture setup uses the existing importSession test hook; interactions under test use visible controls."
+  ],
+  "sourceFiles": {
+    "index.html": "370c03de44dfb4630048a9889bebe19c121f36460cc805b9f0e29edcb163ba2f",
+    "styles.css": "040138fbbeea0b234e0488b17af1d76a8d83ede8c87836513480f921b22e2415",
+    "app.js": "0974f56a4d68abac95f310b86c3d666d35db3f6b6bb776c012b9608e503b571f",
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "LICENSE": "f746b4984b42edec23f7f8a0ee4a4f4b9f0c295196db4761e38cb61fdef72604",
+    "src/audio.js": "0ac8a510e0016e585bbb6fa32773f7ede800a0c2423225ce80ac94c9ae1541bb",
+    "src/canon.js": "4bbbbd13a88f9e0cf53e96e74d156287035ecf13e8895cd35715b5e698e88560",
+    "src/environments.js": "b4dcaa069041879b1e9c66ff286cef710818d0ab3153fcca1f8a1bf3e284e758",
+    "src/panels.js": "6d75f23b825559019150d7c714a0f8afa9e35ef4171be8e1a39c569cee7f299c",
+    "src/render-resources.js": "cb354447578cd4adc4e391a058a57375be27a575ebb2474fbc4fb23bcd491369",
+    "src/renderer.js": "5ffbf311dfea4d77b6fae2b669bdd3594f194ac30e10c039ad179ca718d1756b",
+    "src/simulation.js": "b4986297eb056e9e92d5885e695c606f72ede8246f606128b42aaf074fa9fd95",
+    "src/storage.js": "e929784295f4e8ad276fb646ce930e231c390d3b92dda855533ab83b2162e7a8",
+    "src/textile.js": "c20cf439e39268f473f4dfa8a0b781be8d4477ee4a96bd9c080ed1aa1cfee71d",
+    "vendor/three.module.js": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+    "vendor/three.core.js": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+    "vendor/OrbitControls.js": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c",
+    "vendor/THREE-LICENSE.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  "completedAt": "2026-12-10T02:57:58.629Z",
+  "summary": {
+    "passed": 17,
+    "failed": 0
+  }
+}

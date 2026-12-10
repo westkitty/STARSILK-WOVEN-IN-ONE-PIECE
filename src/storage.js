@@ -5,6 +5,7 @@ import { validateTextile } from './textile.js';
 
 const DATABASE = 'starsilk-woven-v1';
 const STORE = 'snapshots';
+const METADATA_INDEX = 'slot-metadata';
 const CURRENT = '__autosave-current';
 const PREVIOUS = '__autosave-previous';
 const MAX_BYTES = 50 * 1024 * 1024;
@@ -56,16 +57,40 @@ export function createPacket(world, art = null, collection = [], sessionPreferen
   return validatePacket({ schemaVersion: 1, world, art, collection, preferences: sessionPreferences });
 }
 
-export function validatePacket(value) {
+function checkSize(encoded) {
+  if (encoded.length > MAX_BYTES) throw new Error('The session exceeds the 50 MB import limit.');
+  // UTF-8 takes at most three bytes per UTF-16 code unit. Most packets can
+  // therefore pass without allocating a second full-size byte buffer.
+  if (encoded.length <= MAX_BYTES / 3 || !/[^\x00-\x7f]/.test(encoded)) return;
+  let bytes = encoded.length;
+  for (let index = 0; index < encoded.length && bytes <= MAX_BYTES; index++) {
+    const code = encoded.charCodeAt(index);
+    if (code < 0x80) continue;
+    if (code < 0x800) bytes++;
+    else if (code >= 0xd800 && code <= 0xdbff && encoded.charCodeAt(index + 1) >= 0xdc00 && encoded.charCodeAt(index + 1) <= 0xdfff) { bytes += 2; index++; }
+    else bytes += 2;
+  }
+  if (bytes > MAX_BYTES) throw new Error('The session exceeds the 50 MB import limit.');
+}
+
+/** Fast size admission for an already validated live session proposal. This
+ * does not replace validatePacket for imports or restoration. No source state
+ * is cloned or changed, and an oversized proposal never reaches persistence. */
+export function assertPacketCapacity(value) {
   let encoded;
   try { encoded = typeof value === 'string' ? value : JSON.stringify(value); }
   catch { throw new Error('The session contains data that cannot be serialized.'); }
   if (typeof encoded !== 'string') throw new Error('The session must be a JSON object.');
-  // UTF-8 bytes, not character count: non-ASCII titles cannot bypass the limit.
-  if (encoded.length > MAX_BYTES || new TextEncoder().encode(encoded).byteLength > MAX_BYTES) throw new Error('The session exceeds the 50 MB import limit.');
-  let packet;
-  try { packet = JSON.parse(encoded); }
-  catch { throw new Error('The session file is not valid JSON.'); }
+  checkSize(encoded);
+}
+
+export function validatePacket(value) {
+  let packet = value;
+  if (typeof value === 'string') {
+    checkSize(value);
+    try { packet = JSON.parse(value); }
+    catch { throw new Error('The session file is not valid JSON.'); }
+  }
   if (!packet || typeof packet !== 'object' || Array.isArray(packet) || packet.schemaVersion !== 1) throw new Error('Unsupported session schema.');
   if (!Array.isArray(packet.collection) || packet.collection.length > 12) throw new Error('An exhibition may contain up to twelve saved artworks.');
   const world = validateWorld(packet.world);
@@ -73,11 +98,20 @@ export function validatePacket(value) {
   const art = packet.art === null ? null : validateTextile(packet.art);
   const collection = packet.collection.map(item => validateTextile(item));
   if (new Set(collection.map(item => item.id)).size !== collection.length) throw new Error('The exhibition contains duplicate artwork identities.');
-  return { schemaVersion: 1, world, art, collection, preferences: preferences(packet.preferences ?? {}) };
+  for (const artwork of [art, ...collection]) {
+    if (!artwork) continue;
+    if (artwork.source.worldSnapshot.kind !== 'experimental' || (artwork.source.comparisonSnapshot && artwork.source.comparisonSnapshot.kind !== 'experimental')) throw new Error('A saved artwork must retain a complete experimental source world.');
+  }
+  const clean = { schemaVersion: 1, world, art, collection, preferences: preferences(packet.preferences ?? {}) };
+  // Domain validators already return detached JSON data. An object packet
+  // needs one serialization for its aggregate bound, not a redundant full
+  // stringify/parse cycle before every nested validator clones it again.
+  if (typeof value !== 'string') checkSize(JSON.stringify(clean));
+  return clean;
 }
 
 function meta(record) {
-  if (!record || record.kind !== 'slot' || !SLOT_ID.test(record.id) || typeof record.title !== 'string' || record.title.length > 100 || !Number.isFinite(record.updatedAt)) return null;
+  if (!record || record.kind !== 'slot' || typeof record.id !== 'string' || !SLOT_ID.test(record.id) || typeof record.title !== 'string' || !record.title.trim() || record.title.length > 100 || /[\u0000-\u001f]/.test(record.title) || !Number.isFinite(record.updatedAt)) return null;
   return { id: record.id, title: record.title, updatedAt: record.updatedAt };
 }
 
@@ -121,19 +155,22 @@ function indexedDBBackend(database) {
   function read(id) {
     return new Promise((resolve, reject) => {
       const tx = database.transaction(STORE, 'readonly'), request = tx.objectStore(STORE).get(id);
-      request.onsuccess = () => resolve(request.result);
+      let result;
+      request.onsuccess = () => { result = request.result; };
       request.onerror = () => reject(request.error);
+      tx.oncomplete = () => resolve(result);
       tx.onabort = () => reject(tx.error ?? new Error('Reading the local snapshot was interrupted.'));
     });
   }
   function list() {
     return new Promise((resolve, reject) => {
       const result = [], tx = database.transaction(STORE, 'readonly');
-      const request = tx.objectStore(STORE).openCursor();
+      const request = tx.objectStore(STORE).index(METADATA_INDEX).openKeyCursor();
       request.onsuccess = () => {
         const cursor = request.result;
         if (!cursor) return;
-        const value = meta(cursor.value); if (value) result.push(value);
+        const [kind, updatedAt, title] = cursor.key;
+        const value = meta({ id: cursor.primaryKey, kind, updatedAt, title }); if (value) result.push(value);
         cursor.continue();
       };
       tx.oncomplete = () => resolve(result.sort((a, b) => b.updatedAt - a.updatedAt || a.id.localeCompare(b.id)));
@@ -158,9 +195,11 @@ function indexedDBBackend(database) {
       return mutate((store, abort) => {
         const request = store.getAllKeys();
         request.onsuccess = () => {
-          const keys = request.result.filter(key => typeof key === 'string' && SLOT_ID.test(key));
-          if (!keys.includes(record.id) && keys.length >= MAX_SLOTS) return abort(new Error('All twelve save slots are occupied. Replace a slot or delete one first.'));
-          store.put(record);
+          try {
+            const keys = request.result.filter(key => typeof key === 'string' && SLOT_ID.test(key));
+            if (!keys.includes(record.id) && keys.length >= MAX_SLOTS) return abort(new Error('All twelve save slots are occupied. Replace a slot or delete one first.'));
+            store.put(record);
+          } catch (error) { abort(error); }
         };
       });
     },
@@ -187,10 +226,11 @@ function indexedDBBackend(database) {
 function openDatabase() {
   return new Promise((resolve, reject) => {
     let settled = false;
-    const request = globalThis.indexedDB.open(DATABASE, 1);
+    const request = globalThis.indexedDB.open(DATABASE, 2);
     request.onupgradeneeded = () => {
       const database = request.result;
-      if (!database.objectStoreNames.contains(STORE)) database.createObjectStore(STORE, { keyPath: 'id' });
+      const store = database.objectStoreNames.contains(STORE) ? request.transaction.objectStore(STORE) : database.createObjectStore(STORE, { keyPath: 'id' });
+      if (!store.indexNames.contains(METADATA_INDEX)) store.createIndex(METADATA_INDEX, ['kind', 'updatedAt', 'title']);
     };
     request.onsuccess = () => {
       const database = request.result;

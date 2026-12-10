@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "sourceVessels": 1000,
+  "sourceTime": 3600,
+  "sourceArrivals": 95132,
+  "sourceBytes": 10786532,
+  "packetBytes": 43531962,
+  "proposedInstallationBytes": 54413613,
+  "currentCollection": 3,
+  "proposedCollection": 4,
+  "limitBytes": 52428800,
+  "rejectedBeforeMutation": true,
+  "currentArtworkPreserved": true,
+  "previousNamedSavePreserved": true,
+  "autosavePreserved": true
+}

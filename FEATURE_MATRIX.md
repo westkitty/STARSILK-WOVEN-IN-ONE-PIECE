@@ -1,6 +1,6 @@
 # Feature matrix
 
-Domain execution and browser proof are separate. See [EVIDENCE.md](EVIDENCE.md) and the exact source hashes in [browser-qa.json](docs/evidence/browser-qa.json). The full browser run passed 22 scenarios; focused repairs and visual followups leave zero unresolved findings.
+Domain execution and browser proof are separate. See the [0.1.1 sweep](docs/BUG_SWEEP_2026-12-09.md), [EVIDENCE.md](EVIDENCE.md) and per-run hashes in [current sweep evidence](docs/evidence/sweep-2026-12-09/). Original release evidence remains available separately. Twenty measured/work-counted improvements and stronger regression fixtures supplement the existing application paths.
 
 | Capability | Proof | Practical boundary |
 | --- | --- | --- |
@@ -14,18 +14,18 @@ Domain execution and browser proof are separate. See [EVIDENCE.md](EVIDENCE.md) 
 | One thousand actual vessels | Domain benchmark + browser | A bounded persistent population; presentation works at capacity by following an existing vessel. |
 | Observatory, foundry, local worlds and five vessel cameras | Browser + visual review | Original procedural compositions; local frames are staged. |
 | Historical source exhibits and failed Syrin acquisition | Domain guard + browser | Read-only observations; no invented repair, route or arrival. |
-| Six materials and eight distinct weave structures | Domain execution | Different physical parameters and over/under grids; a complete comparative visual audit of every combination is not claimed. |
+| Six materials and eight distinct weave structures | Domain tests + 1,347 exact browser pixel comparisons | Full/incremental drawing matches across all combinations, manufacture, edits, highlights, resizing and live growth; no physical cloth solver is claimed. |
 | Topological, traffic, regional, comparative and free weaving | Domain tests | Ordinary artistic textile, never literal Starsilk manipulation. |
 | Real crossing manufacture and live traffic capture | Domain tests + browser | Made crossings remain stable. Captured arrival history fits the 2,400-record restorable bound. |
 | Cell editing, provenance and thread inspection | Domain tests + actual UI/3D picking | Selected neighborhood uses two instanced draw calls. |
 | Artwork ↔ captured journey | Full path + reset-collision regression | Restoration is reversible with Undo; rejected changes preserve Redo. |
 | Exhibition, moving carrier and unfolding | Browser + latest pixel review | Newest work stays centered; full collection is reported before starting another presentation. |
 | PNG artwork and JSON session exports/import | Actual browser downloads and UI import | Export contains manufactured crossings; invalid packets leave active state unchanged. |
-| Named saves, recovery and reload | Domain tests + actual IndexedDB | Twelve slots, two recovery checkpoints; volatile fallback is explicit. |
+| Named saves, recovery and reload | Domain tests + actual IndexedDB migration/failure probes | Twelve slots, two recovery checkpoints; additive v2 metadata index preserves v1 packets. Aggregate packet limit is 50 MiB; volatile fallback is explicit. |
 | Audio, keyboard, touch and reduced motion | Domain tests + browser | Web Audio state verified; physical devices and listening quality untested. |
 | Final presentation and cancellation | Full sequence + full-pool regression | Actual vessel and exact journey; separate reduced-motion behavior. |
-| Adaptive quality and resource cleanup | Browser and measured repeated cycles | No physical-device frame-rate promise. |
-| Complete static production artifact | Build/module/hash tests | Includes all modules and pinned local Three.js; no runtime CDN. |
-| GitHub Pages publication | Both workflows passed; public build SHA and all 17 runtime files matched | Hosted controls completed the causal round trip; cloud-browser WebGL is disabled, while separate local WebGL2 rendering passed. |
+| Adaptive quality and resource cleanup | Browser, actual context loss/restoration and instance-buffer accounting | Lazy asset construction, static instancing and bounded cloth quality; no physical-device frame-rate promise. |
+| Complete static production artifact | Parsed module graph + source/output hash and build tests | Minified local modules/CSS, integrity manifest, pinned Three.js and notices; no runtime CDN. |
+| GitHub Pages publication | Initial release historically passed both workflows, public SHA and 17-file verification; 0.1.1 readback pending | Hosted semantic controls and local WebGL2 rendering retain separate proof scopes. Current identity belongs in PROJECT_STATE.md and the matching release evidence. |
 
 All player coordinates, durations, capacities, populations and routes are experimental. No private reference artwork is distributed. The scene scale and cloth folds are bounded approximations, while graph, journey and crossing state are actual data.

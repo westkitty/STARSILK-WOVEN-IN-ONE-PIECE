@@ -1,0 +1,360 @@
+{
+  "phase": "baseline",
+  "startedAt": "2026-12-10T02:34:05.379Z",
+  "source": {
+    "app.js": "423a66a3f9102860ccab8503b96920cac8c5c3294e1a35815df304bde2b92583",
+    "src/panels.js": "48a72aa15fc31630a8a66cfe691fe10938b64e8e647ae6c8766ef3000a60ca86",
+    "src/renderer.js": "54c15996303185ca74cf69c330b62556583a5b541fda6ce0e9e024a34e4608cd",
+    "src/textile.js": "45aaea58646d1c5b5d945628a932ee7cbf90604725c3118db081db0d17d292b1",
+    "src/storage.js": "6274b332121112831f171aab3b65c1b20f28472966912d89d146b87657e91362",
+    "index.html": "e6a9f55a0bb5cd6f31dfb53d6a13f415dc02359ea54fe8326bf977adcd163aca",
+    "styles.css": "193d7f317c03ef4a248e156df37743a7618c7b10a2ddd48b222db6d3bd8084f3"
+  },
+  "checks": [
+    {
+      "name": "Space activates a focused button without toggling simulation",
+      "status": "failed",
+      "error": "Space was swallowed by global simulation shortcut"
+    },
+    {
+      "name": "session import is undoable from the user file action",
+      "status": "failed",
+      "error": "Imported session cleared the snapshot intended for Undo"
+    },
+    {
+      "name": "partial imported audio preferences merge remaining levels",
+      "status": "failed",
+      "error": "Partial volume preferences discarded other levels"
+    },
+    {
+      "name": "preview keyboard selection does not toggle global pause",
+      "status": "failed",
+      "error": "Canvas selection also triggered global pause"
+    },
+    {
+      "name": "non-integer crossing coordinates are rejected without corrupting selection",
+      "status": "failed",
+      "error": "Fractional crossing entered selected state"
+    },
+    {
+      "name": "replacing a session clears old selected crossing",
+      "status": "failed",
+      "error": "Selected crossing from old artwork survived replacement"
+    },
+    {
+      "name": "no browser errors in UI sweep",
+      "status": "passed"
+    }
+  ],
+  "measurements": {
+    "pausedPreview": {
+      "previewOps": 123408,
+      "captionRebuilds": 0,
+      "panelRebuilds": 0,
+      "textileClones": 0,
+      "collectionClones": 0,
+      "textileCloneBytes": 0,
+      "idbWrites": 0,
+      "bufferCreated": 452,
+      "bufferDeleted": 273,
+      "liveBuffers": 179
+    },
+    "hiddenPreview": {
+      "previewOps": 30852,
+      "captionRebuilds": 0,
+      "panelRebuilds": 0,
+      "textileClones": 0,
+      "collectionClones": 0,
+      "textileCloneBytes": 0,
+      "idbWrites": 0,
+      "bufferCreated": 452,
+      "bufferDeleted": 273,
+      "liveBuffers": 179
+    },
+    "pausedJourneyHud": {
+      "previewOps": 0,
+      "captionRebuilds": 5,
+      "panelRebuilds": 0,
+      "textileClones": 0,
+      "collectionClones": 0,
+      "textileCloneBytes": 0,
+      "idbWrites": 0,
+      "bufferCreated": 525,
+      "bufferDeleted": 273,
+      "liveBuffers": 252
+    },
+    "historyEdits": {
+      "previewOps": 0,
+      "captionRebuilds": 0,
+      "panelRebuilds": 8,
+      "textileClones": 14,
+      "collectionClones": 8,
+      "textileCloneBytes": 26872464,
+      "idbWrites": 1,
+      "bufferCreated": 525,
+      "bufferDeleted": 273,
+      "liveBuffers": 252,
+      "elapsedMs": 1596
+    },
+    "repeatedUnchangedCheckpoints": {
+      "previewOps": 0,
+      "captionRebuilds": 0,
+      "panelRebuilds": 0,
+      "textileClones": 27,
+      "collectionClones": 0,
+      "textileCloneBytes": 24185196,
+      "idbWrites": 6,
+      "bufferCreated": 525,
+      "bufferDeleted": 273,
+      "liveBuffers": 252
+    },
+    "crossingSelection": {
+      "previewOps": 330336,
+      "captionRebuilds": 0,
+      "panelRebuilds": 6,
+      "textileClones": 0,
+      "collectionClones": 0,
+      "textileCloneBytes": 0,
+      "idbWrites": 0,
+      "bufferCreated": 567,
+      "bufferDeleted": 293,
+      "liveBuffers": 274
+    },
+    "bufferCycles": [
+      {
+        "cycle": 0,
+        "previewOps": 1743300,
+        "captionRebuilds": 3,
+        "panelRebuilds": 24,
+        "textileClones": 12,
+        "collectionClones": 0,
+        "textileCloneBytes": 10748976,
+        "idbWrites": 2,
+        "bufferCreated": 728,
+        "bufferDeleted": 426,
+        "liveBuffers": 302,
+        "stats": {
+          "camera": {
+            "position": [
+              19.81692374915778,
+              13.541388140722894,
+              30.469250555642535
+            ],
+            "target": [
+              0,
+              5.078764658908847,
+              -3.258384660255833
+            ],
+            "mode": "threads",
+            "view": "exterior"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "medium",
+          "qualityRequested": "auto",
+          "threadWindow": {
+            "startCol": 27,
+            "startRow": 60,
+            "columns": 16,
+            "rows": 20
+          },
+          "tracedEdges": [
+            "corridor-00103"
+          ],
+          "carrierPositions": [
+            0,
+            0,
+            0
+          ],
+          "drawCalls": 2,
+          "triangles": 30720,
+          "points": 0,
+          "geometries": 60,
+          "textures": 2,
+          "programs": 16,
+          "frameMedianMs": 33.30000000000109,
+          "frameP95Ms": 599.8999999999942,
+          "frameSamples": 514
+        }
+      },
+      {
+        "cycle": 1,
+        "previewOps": 2631078,
+        "captionRebuilds": 9,
+        "panelRebuilds": 37,
+        "textileClones": 12,
+        "collectionClones": 0,
+        "textileCloneBytes": 10748976,
+        "idbWrites": 2,
+        "bufferCreated": 828,
+        "bufferDeleted": 496,
+        "liveBuffers": 332,
+        "stats": {
+          "camera": {
+            "position": [
+              18.21923375366111,
+              13.102660116490366,
+              30.44822855863079
+            ],
+            "target": [
+              0,
+              5.352909507424691,
+              -0.3462222545393138
+            ],
+            "mode": "threads",
+            "view": "exterior"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "low",
+          "qualityRequested": "auto",
+          "threadWindow": {
+            "startCol": 27,
+            "startRow": 60,
+            "columns": 16,
+            "rows": 20
+          },
+          "tracedEdges": [
+            "corridor-00103"
+          ],
+          "carrierPositions": [
+            0,
+            0,
+            0
+          ],
+          "drawCalls": 2,
+          "triangles": 30720,
+          "points": 0,
+          "geometries": 60,
+          "textures": 2,
+          "programs": 16,
+          "frameMedianMs": 33.400000000001455,
+          "frameP95Ms": 683.2999999999993,
+          "frameSamples": 581
+        }
+      },
+      {
+        "cycle": 2,
+        "previewOps": 3518856,
+        "captionRebuilds": 15,
+        "panelRebuilds": 50,
+        "textileClones": 21,
+        "collectionClones": 0,
+        "textileCloneBytes": 18810708,
+        "idbWrites": 4,
+        "bufferCreated": 928,
+        "bufferDeleted": 566,
+        "liveBuffers": 362,
+        "stats": {
+          "camera": {
+            "position": [
+              15.168435692634718,
+              10.57200188233531,
+              25.567854684966512
+            ],
+            "target": [
+              0,
+              4.05367650586825,
+              -2.3772685076682056
+            ],
+            "mode": "threads",
+            "view": "exterior"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "low",
+          "qualityRequested": "auto",
+          "threadWindow": {
+            "startCol": 27,
+            "startRow": 60,
+            "columns": 16,
+            "rows": 20
+          },
+          "tracedEdges": [
+            "corridor-00103"
+          ],
+          "carrierPositions": [
+            0,
+            0,
+            0
+          ],
+          "drawCalls": 2,
+          "triangles": 30720,
+          "points": 0,
+          "geometries": 60,
+          "textures": 2,
+          "programs": 16,
+          "frameMedianMs": 66.59999999999854,
+          "frameP95Ms": 750,
+          "frameSamples": 600
+        }
+      },
+      {
+        "cycle": 3,
+        "previewOps": 4365342,
+        "captionRebuilds": 21,
+        "panelRebuilds": 63,
+        "textileClones": 21,
+        "collectionClones": 0,
+        "textileCloneBytes": 18810708,
+        "idbWrites": 4,
+        "bufferCreated": 1026,
+        "bufferDeleted": 636,
+        "liveBuffers": 390,
+        "stats": {
+          "camera": {
+            "position": [
+              11.317547002608173,
+              8.139199141554492,
+              24.158868937710412
+            ],
+            "target": [
+              0,
+              3.3251565773897216,
+              -0.2736217493827874
+            ],
+            "mode": "threads",
+            "view": "exterior"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "low",
+          "qualityRequested": "auto",
+          "threadWindow": {
+            "startCol": 27,
+            "startRow": 60,
+            "columns": 16,
+            "rows": 20
+          },
+          "tracedEdges": [
+            "corridor-00103"
+          ],
+          "carrierPositions": [
+            0,
+            0,
+            0
+          ],
+          "drawCalls": 2,
+          "triangles": 30720,
+          "points": 0,
+          "geometries": 60,
+          "textures": 2,
+          "programs": 16,
+          "frameMedianMs": 83.29999999999927,
+          "frameP95Ms": 766.7000000000116,
+          "frameSamples": 600
+        }
+      }
+    ]
+  },
+  "errors": [],
+  "limitations": [
+    "Headless SwiftShader instrumentation; no physical-device FPS claim.",
+    "Fixture setup uses the existing importSession test hook; interactions under test use visible controls."
+  ],
+  "completedAt": "2026-12-10T02:36:21.088Z",
+  "summary": {
+    "passed": 1,
+    "failed": 6
+  }
+}

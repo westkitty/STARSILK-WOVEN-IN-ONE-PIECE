@@ -1,0 +1,518 @@
+{
+  "startedAt": "2026-12-10T02:54:35.558Z",
+  "scope": "Real UI rejection of oversized installations and new drafts, plus an explicit mocked oversized File proving no content read.",
+  "files": {
+    "app.js": "73ff674481d89500aa9ecc9150b07290a1e677c65fdb13b5d95fb6c06801b865",
+    "src/storage.js": "7667bfd6b54c21eb11befdaf90c154f6d9df96085231c85f44aec4f29f9c4250",
+    "src/textile.js": "1f598f022bcecba262fadbdde5390a7294ec947b452ec41c8f6837302e3c7e22",
+    "src/renderer.js": "228a2aca66e2a7d39d1cf15345e5c33a3aa26b1948fcf6625afd57110b887186"
+  },
+  "checks": [
+    {
+      "name": "Undo cancels an active presentation before restoring its prior state",
+      "status": "passed",
+      "details": {
+        "ended": true,
+        "reveal": 1,
+        "transport": 1
+      }
+    },
+    {
+      "name": "oversized File is rejected before text() can be invoked",
+      "status": "passed",
+      "details": {
+        "reads": 0,
+        "message": "Import rejected. Current session preserved. This configuration exceeds the 50 MB import limit."
+      }
+    },
+    {
+      "name": "installation exceeding aggregate cap preserves existing art and collection",
+      "status": "passed",
+      "details": {
+        "before": {
+          "stateSha256": "924ee41e86dddcb9607897c66b2d1ea0eae206b136b631f999e7a0742ecd3533",
+          "tick": 0,
+          "demo": "first",
+          "vessels": 1,
+          "artId": "textile-27340bbb",
+          "title": "Long-running study 1",
+          "manufactured": 384,
+          "collection": [
+            "textile-28968ae",
+            "textile-569d3a9",
+            "textile-8c1d9d2c"
+          ],
+          "selectedMotif": null,
+          "undo": 1,
+          "redo": 0,
+          "paused": true,
+          "mode": "loom"
+        },
+        "after": {
+          "stateSha256": "924ee41e86dddcb9607897c66b2d1ea0eae206b136b631f999e7a0742ecd3533",
+          "tick": 0,
+          "demo": "first",
+          "vessels": 1,
+          "artId": "textile-27340bbb",
+          "title": "Long-running study 1",
+          "manufactured": 384,
+          "collection": [
+            "textile-28968ae",
+            "textile-569d3a9",
+            "textile-8c1d9d2c"
+          ],
+          "selectedMotif": null,
+          "undo": 1,
+          "redo": 0,
+          "paused": true,
+          "mode": "loom"
+        },
+        "message": "This textile could not be installed. The session exceeds the 50 MB import limit. Export the current work or remove an older collection work first."
+      }
+    },
+    {
+      "name": "oversized regenerated draft cannot replace a valid current artwork",
+      "status": "passed",
+      "details": {
+        "before": {
+          "stateSha256": "211c932c4975aa2d3c036a9915adc082bd7cc9e6a50e8481242bc97cc2f4c7d7",
+          "tick": 36000,
+          "demo": "thousand",
+          "vessels": 1000,
+          "artId": "textile-df955197",
+          "title": "Prior valid small draft",
+          "manufactured": 0,
+          "collection": [
+            "textile-28968ae",
+            "textile-569d3a9",
+            "textile-8c1d9d2c"
+          ],
+          "selectedMotif": null,
+          "undo": 2,
+          "redo": 0,
+          "paused": true,
+          "mode": "loom"
+        },
+        "after": {
+          "stateSha256": "211c932c4975aa2d3c036a9915adc082bd7cc9e6a50e8481242bc97cc2f4c7d7",
+          "tick": 36000,
+          "demo": "thousand",
+          "vessels": 1000,
+          "artId": "textile-df955197",
+          "title": "Prior valid small draft",
+          "manufactured": 0,
+          "collection": [
+            "textile-28968ae",
+            "textile-569d3a9",
+            "textile-8c1d9d2c"
+          ],
+          "selectedMotif": null,
+          "undo": 2,
+          "redo": 0,
+          "paused": true,
+          "mode": "loom"
+        },
+        "message": "The new draft cannot fit this configuration. The session exceeds the 50 MB import limit. Export or remove an older collection work first."
+      }
+    },
+    {
+      "name": "presentation rejects an oversized new source draft without changing the prior collection",
+      "status": "passed",
+      "details": {
+        "before": {
+          "stateSha256": "211c932c4975aa2d3c036a9915adc082bd7cc9e6a50e8481242bc97cc2f4c7d7",
+          "tick": 36000,
+          "demo": "thousand",
+          "vessels": 1000,
+          "artId": "textile-df955197",
+          "title": "Prior valid small draft",
+          "manufactured": 0,
+          "collection": [
+            "textile-28968ae",
+            "textile-569d3a9",
+            "textile-8c1d9d2c"
+          ],
+          "selectedMotif": null,
+          "undo": 2,
+          "redo": 0,
+          "paused": true,
+          "mode": "loom"
+        },
+        "after": {
+          "stateSha256": "7dc49d1063250322a217079994d7dbc87c34f34d8a28fdb9a974c20164a46fc2",
+          "tick": 36465,
+          "demo": "thousand",
+          "vessels": 1000,
+          "artId": "textile-df955197",
+          "title": "Prior valid small draft",
+          "manufactured": 0,
+          "collection": [
+            "textile-28968ae",
+            "textile-569d3a9",
+            "textile-8c1d9d2c"
+          ],
+          "selectedMotif": null,
+          "undo": 2,
+          "redo": 0,
+          "paused": true,
+          "mode": "observatory"
+        },
+        "stages": [
+          "I / A REAL DEPARTURE",
+          "II / SOMEWHERE, IT ARRIVED",
+          "III / ONE ARRIVAL, WITHIN THE ALL",
+          "IV / THE CONNECTIONS YOU MADE",
+          "V / THE INSTRUMENT REMEMBERS"
+        ],
+        "message": "The new draft cannot fit this configuration. The session exceeds the 50 MB import limit. Export or remove an older collection work first.",
+        "ended": true
+      }
+    },
+    {
+      "name": "opening an existing collection work respects the aggregate current-art cap",
+      "status": "passed",
+      "details": {
+        "before": {
+          "stateSha256": "550997d4681f6671a154d192e162b6e74a50ad0ee9631c5888dfbb4cdd58ae7e",
+          "tick": 36000,
+          "demo": "thousand",
+          "vessels": 1000,
+          "artId": "textile-df955197",
+          "title": "Prior valid small draft",
+          "manufactured": 0,
+          "collection": [
+            "textile-28968ae",
+            "textile-569d3a9",
+            "textile-8c1d9d2c"
+          ],
+          "selectedMotif": null,
+          "undo": 3,
+          "redo": 0,
+          "paused": true,
+          "mode": "exhibition"
+        },
+        "after": {
+          "stateSha256": "550997d4681f6671a154d192e162b6e74a50ad0ee9631c5888dfbb4cdd58ae7e",
+          "tick": 36000,
+          "demo": "thousand",
+          "vessels": 1000,
+          "artId": "textile-df955197",
+          "title": "Prior valid small draft",
+          "manufactured": 0,
+          "collection": [
+            "textile-28968ae",
+            "textile-569d3a9",
+            "textile-8c1d9d2c"
+          ],
+          "selectedMotif": null,
+          "undo": 3,
+          "redo": 0,
+          "paused": true,
+          "mode": "exhibition"
+        }
+      }
+    },
+    {
+      "name": "selecting a large hanging in the 3D gallery cannot bypass capacity admission",
+      "status": "passed",
+      "details": {
+        "before": {
+          "stateSha256": "550997d4681f6671a154d192e162b6e74a50ad0ee9631c5888dfbb4cdd58ae7e",
+          "tick": 36000,
+          "demo": "thousand",
+          "vessels": 1000,
+          "artId": "textile-df955197",
+          "title": "Prior valid small draft",
+          "manufactured": 0,
+          "collection": [
+            "textile-28968ae",
+            "textile-569d3a9",
+            "textile-8c1d9d2c"
+          ],
+          "selectedMotif": null,
+          "undo": 4,
+          "redo": 0,
+          "paused": true,
+          "mode": "exhibition"
+        },
+        "after": {
+          "stateSha256": "550997d4681f6671a154d192e162b6e74a50ad0ee9631c5888dfbb4cdd58ae7e",
+          "tick": 36000,
+          "demo": "thousand",
+          "vessels": 1000,
+          "artId": "textile-df955197",
+          "title": "Prior valid small draft",
+          "manufactured": 0,
+          "collection": [
+            "textile-28968ae",
+            "textile-569d3a9",
+            "textile-8c1d9d2c"
+          ],
+          "selectedMotif": null,
+          "undo": 4,
+          "redo": 0,
+          "paused": true,
+          "mode": "exhibition"
+        },
+        "message": "The selected artwork cannot fit this configuration. The session exceeds the 50 MB import limit. Export or remove an older collection work first."
+      }
+    },
+    {
+      "name": "source restore rejects an aggregate overflow before replacing the active world",
+      "status": "passed",
+      "details": {
+        "before": {
+          "stateSha256": "f57facf6b57b0b8272f3dfc8c3f22f1d8b96c3144215a8b3c60fe4e1e72b8f7f",
+          "tick": 0,
+          "demo": "first",
+          "vessels": 1,
+          "artId": "textile-27340bbb",
+          "title": "Long-running study 1",
+          "manufactured": 384,
+          "collection": [
+            "textile-28968ae",
+            "textile-569d3a9",
+            "textile-8c1d9d2c"
+          ],
+          "selectedMotif": null,
+          "undo": 5,
+          "redo": 0,
+          "paused": true,
+          "mode": "exhibition"
+        },
+        "after": {
+          "stateSha256": "f57facf6b57b0b8272f3dfc8c3f22f1d8b96c3144215a8b3c60fe4e1e72b8f7f",
+          "tick": 0,
+          "demo": "first",
+          "vessels": 1,
+          "artId": "textile-27340bbb",
+          "title": "Long-running study 1",
+          "manufactured": 384,
+          "collection": [
+            "textile-28968ae",
+            "textile-569d3a9",
+            "textile-8c1d9d2c"
+          ],
+          "selectedMotif": null,
+          "undo": 5,
+          "redo": 0,
+          "paused": true,
+          "mode": "exhibition"
+        }
+      }
+    },
+    {
+      "name": "return to a captured journey rejects oversized source replacement atomically",
+      "status": "passed",
+      "details": {
+        "before": {
+          "stateSha256": "da2efbf68d88e0cf419e9fac5b8b504ed25a53773e4ac1ff77703a9453871134",
+          "tick": 0,
+          "demo": "first",
+          "vessels": 1,
+          "artId": "textile-27340bbb",
+          "title": "Long-running study 1",
+          "manufactured": 384,
+          "collection": [
+            "textile-28968ae",
+            "textile-569d3a9",
+            "textile-8c1d9d2c"
+          ],
+          "selectedMotif": {
+            "column": 3,
+            "col": 3,
+            "row": 3,
+            "warpOver": true,
+            "woven": true,
+            "color": "#51a99c",
+            "authored": false,
+            "id": "journey:journey-2048578",
+            "kind": "journey",
+            "journeyId": "journey-2048578",
+            "vesselId": "vessel-00742",
+            "nodeId": "anchor-13",
+            "route": [
+              "anchor-12",
+              "anchor-11",
+              "anchor-10",
+              "anchor-13"
+            ],
+            "strength": 3,
+            "available": true,
+            "label": "anchor-12 → anchor-13",
+            "category": "passenger",
+            "time": 3593.1
+          },
+          "undo": 6,
+          "redo": 0,
+          "paused": true,
+          "mode": "threads"
+        },
+        "after": {
+          "stateSha256": "da2efbf68d88e0cf419e9fac5b8b504ed25a53773e4ac1ff77703a9453871134",
+          "tick": 0,
+          "demo": "first",
+          "vessels": 1,
+          "artId": "textile-27340bbb",
+          "title": "Long-running study 1",
+          "manufactured": 384,
+          "collection": [
+            "textile-28968ae",
+            "textile-569d3a9",
+            "textile-8c1d9d2c"
+          ],
+          "selectedMotif": {
+            "column": 3,
+            "col": 3,
+            "row": 3,
+            "warpOver": true,
+            "woven": true,
+            "color": "#51a99c",
+            "authored": false,
+            "id": "journey:journey-2048578",
+            "kind": "journey",
+            "journeyId": "journey-2048578",
+            "vesselId": "vessel-00742",
+            "nodeId": "anchor-13",
+            "route": [
+              "anchor-12",
+              "anchor-11",
+              "anchor-10",
+              "anchor-13"
+            ],
+            "strength": 3,
+            "available": true,
+            "label": "anchor-12 → anchor-13",
+            "category": "passenger",
+            "time": 3593.1
+          },
+          "undo": 6,
+          "redo": 0,
+          "paused": true,
+          "mode": "threads"
+        }
+      }
+    },
+    {
+      "name": "capacity rejection paths leave the browser healthy",
+      "status": "passed",
+      "details": {
+        "errors": 0,
+        "renderer": {
+          "camera": {
+            "position": [
+              0,
+              8.572527594031472e-16,
+              14
+            ],
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "mode": "threads",
+            "view": "chase"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "low",
+          "qualityRequested": "low",
+          "threadWindow": {
+            "startCol": 0,
+            "startRow": 0,
+            "columns": 16,
+            "rows": 20
+          },
+          "tracedEdges": [],
+          "carrierPositions": [
+            0,
+            0,
+            0
+          ],
+          "work": {
+            "assetsBuilt": 5,
+            "graphBuilds": 9,
+            "graphUpdates": 17,
+            "trafficUploads": 16,
+            "localTrafficUploads": 5,
+            "textureUploads": 7,
+            "labelUpdates": 31
+          },
+          "residentAssets": [
+            "observatory",
+            "foundry",
+            "ship",
+            "loom",
+            "exhibition"
+          ],
+          "clothTexture": {
+            "width": 512,
+            "height": 768,
+            "mipmaps": false
+          },
+          "drawCalls": 2,
+          "triangles": 30720,
+          "points": 0,
+          "geometries": 70,
+          "textures": 5,
+          "programs": 13,
+          "frameMedianMs": 16.700000000000728,
+          "frameP95Ms": 1166.7000000000044,
+          "frameSamples": 240
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "fixture": {
+    "bytes": 43531962,
+    "sha256": "13a2a73a31bb08e113df0c213abbbfd1dca007c7536b4cc960bad4e083cf66b3"
+  },
+  "draftFixtureBytes": 43935641,
+  "galleryObservation": {
+    "before": {
+      "stateSha256": "550997d4681f6671a154d192e162b6e74a50ad0ee9631c5888dfbb4cdd58ae7e",
+      "tick": 36000,
+      "demo": "thousand",
+      "vessels": 1000,
+      "artId": "textile-df955197",
+      "title": "Prior valid small draft",
+      "manufactured": 0,
+      "collection": [
+        "textile-28968ae",
+        "textile-569d3a9",
+        "textile-8c1d9d2c"
+      ],
+      "selectedMotif": null,
+      "undo": 4,
+      "redo": 0,
+      "paused": true,
+      "mode": "exhibition"
+    },
+    "after": {
+      "stateSha256": "550997d4681f6671a154d192e162b6e74a50ad0ee9631c5888dfbb4cdd58ae7e",
+      "tick": 36000,
+      "demo": "thousand",
+      "vessels": 1000,
+      "artId": "textile-df955197",
+      "title": "Prior valid small draft",
+      "manufactured": 0,
+      "collection": [
+        "textile-28968ae",
+        "textile-569d3a9",
+        "textile-8c1d9d2c"
+      ],
+      "selectedMotif": null,
+      "undo": 4,
+      "redo": 0,
+      "paused": true,
+      "mode": "exhibition"
+    },
+    "message": "The selected artwork cannot fit this configuration. The session exceeds the 50 MB import limit. Export or remove an older collection work first."
+  },
+  "completedAt": "2026-12-10T02:55:28.218Z",
+  "summary": {
+    "passed": 10,
+    "failed": 0
+  }
+}

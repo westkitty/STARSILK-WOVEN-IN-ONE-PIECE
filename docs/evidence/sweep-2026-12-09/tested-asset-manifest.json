@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "minifier": {
+    "name": "esbuild",
+    "version": "0.28.2"
+  },
+  "files": {
+    "index.html": {
+      "bytes": 6008,
+      "gzipBytes": 2399,
+      "sha256": "370c03de44dfb4630048a9889bebe19c121f36460cc805b9f0e29edcb163ba2f",
+      "sourceBytes": 6008,
+      "sourceSha256": "370c03de44dfb4630048a9889bebe19c121f36460cc805b9f0e29edcb163ba2f"
+    },
+    "styles.css": {
+      "bytes": 16635,
+      "gzipBytes": 4646,
+      "sha256": "cf870fe52c6827c263ef64d70492709c724ff004ab7a0e24b0ea31f2743c8599",
+      "sourceBytes": 16741,
+      "sourceSha256": "040138fbbeea0b234e0488b17af1d76a8d83ede8c87836513480f921b22e2415"
+    },
+    "app.js": {
+      "bytes": 37714,
+      "gzipBytes": 13965,
+      "sha256": "83cfc6971cf19d5d5bc6c11deba9ff2a83b13d6c3d0bbe2374fe5b4aacc705c5",
+      "sourceBytes": 47068,
+      "sourceSha256": "1b7c09f70ecce8ab1ffcafea5c5468100a61c5ab3656b133b5c92d20788287af"
+    },
+    ".nojekyll": {
+      "bytes": 0,
+      "gzipBytes": 20,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceBytes": 0,
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "LICENSE": {
+      "bytes": 1066,
+      "gzipBytes": 653,
+      "sha256": "f746b4984b42edec23f7f8a0ee4a4f4b9f0c295196db4761e38cb61fdef72604",
+      "sourceBytes": 1066,
+      "sourceSha256": "f746b4984b42edec23f7f8a0ee4a4f4b9f0c295196db4761e38cb61fdef72604"
+    },
+    "src/audio.js": {
+      "bytes": 7862,
+      "gzipBytes": 2875,
+      "sha256": "fd7750e30655e2a741010eb25f07b994cefa90ecd8a4c13b7ca2d1252b48eae7",
+      "sourceBytes": 11985,
+      "sourceSha256": "0ac8a510e0016e585bbb6fa32773f7ede800a0c2423225ce80ac94c9ae1541bb"
+    },
+    "src/canon.js": {
+      "bytes": 7593,
+      "gzipBytes": 3040,
+      "sha256": "2a6c6916d81f2ea12ca21a10dd40ab4b1f11891ea15c2f75f4a177cd06856d17",
+      "sourceBytes": 8446,
+      "sourceSha256": "4bbbbd13a88f9e0cf53e96e74d156287035ecf13e8895cd35715b5e698e88560"
+    },
+    "src/environments.js": {
+      "bytes": 22487,
+      "gzipBytes": 8735,
+      "sha256": "91558a5f8c8a65599510bbcd49cd9e89b2eab217907d2a1da38fa0644ac81f85",
+      "sourceBytes": 28910,
+      "sourceSha256": "b4dcaa069041879b1e9c66ff286cef710818d0ab3153fcca1f8a1bf3e284e758"
+    },
+    "src/panels.js": {
+      "bytes": 27881,
+      "gzipBytes": 9811,
+      "sha256": "be50f4aaf0b9878b2a4ac933dec6c6f09c922e4403981fb58e84f6c2c4cf2458",
+      "sourceBytes": 32981,
+      "sourceSha256": "6d75f23b825559019150d7c714a0f8afa9e35ef4171be8e1a39c569cee7f299c"
+    },
+    "src/render-resources.js": {
+      "bytes": 2814,
+      "gzipBytes": 1314,
+      "sha256": "76b1bed65aecd7bbf762070a143d8b09acee3aeaedc1fbd1251151eb654ed34c",
+      "sourceBytes": 4519,
+      "sourceSha256": "cb354447578cd4adc4e391a058a57375be27a575ebb2474fbc4fb23bcd491369"
+    },
+    "src/renderer.js": {
+      "bytes": 33075,
+      "gzipBytes": 10789,
+      "sha256": "228a2aca66e2a7d39d1cf15345e5c33a3aa26b1948fcf6625afd57110b887186",
+      "sourceBytes": 37888,
+      "sourceSha256": "5ffbf311dfea4d77b6fae2b669bdd3594f194ac30e10c039ad179ca718d1756b"
+    },
+    "src/simulation.js": {
+      "bytes": 29719,
+      "gzipBytes": 10132,
+      "sha256": "e32cef3e496eb167fa02b9b336b8bbd59ebacf107c72891ec41783f5209aad41",
+      "sourceBytes": 42787,
+      "sourceSha256": "b4986297eb056e9e92d5885e695c606f72ede8246f606128b42aaf074fa9fd95"
+    },
+    "src/storage.js": {
+      "bytes": 9048,
+      "gzipBytes": 3581,
+      "sha256": "7667bfd6b54c21eb11befdaf90c154f6d9df96085231c85f44aec4f29f9c4250",
+      "sourceBytes": 15024,
+      "sourceSha256": "e929784295f4e8ad276fb646ce930e231c390d3b92dda855533ab83b2162e7a8"
+    },
+    "src/textile.js": {
+      "bytes": 26327,
+      "gzipBytes": 9798,
+      "sha256": "1f598f022bcecba262fadbdde5390a7294ec947b452ec41c8f6837302e3c7e22",
+      "sourceBytes": 44697,
+      "sourceSha256": "c20cf439e39268f473f4dfa8a0b781be8d4477ee4a96bd9c080ed1aa1cfee71d"
+    },
+    "vendor/three.module.js": {
+      "bytes": 385768,
+      "gzipBytes": 95528,
+      "sha256": "b089b06c2779d90eb1e2db1b6c484ddf048c6053eeab3db170d39a4068b6cdd7",
+      "sourceBytes": 658900,
+      "sourceSha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341"
+    },
+    "vendor/three.core.js": {
+      "bytes": 407537,
+      "gzipBytes": 109368,
+      "sha256": "46a96b859e9920e9dd9e3a751797d394f458e2442c7061b63b6c702ea6bd037d",
+      "sourceBytes": 1474799,
+      "sourceSha256": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578"
+    },
+    "vendor/OrbitControls.js": {
+      "bytes": 20562,
+      "gzipBytes": 4607,
+      "sha256": "58c0a6538b23a869abf9e9e5cead829213874b36bcbad46bd3f1f02919a798b1",
+      "sourceBytes": 40918,
+      "sourceSha256": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c"
+    },
+    "vendor/THREE-LICENSE.txt": {
+      "bytes": 1081,
+      "gzipBytes": 667,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "sourceBytes": 1081,
+      "sourceSha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    }
+  },
+  "totalSourceBytes": 2473818,
+  "totalBytes": 1043177,
+  "totalGzipBytes": 291928
+}

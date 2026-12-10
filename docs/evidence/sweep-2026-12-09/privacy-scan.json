@@ -1,0 +1,9 @@
+{
+  "scope": "Private-reference identifiers and mixed-case ID tokens from the three admitted private source records; identifiers are deliberately not emitted. All staged tracked candidate bytes scanned.",
+  "privateSourceFilesPresent": 3,
+  "identifiersScanned": 33,
+  "candidateFilesScanned": 127,
+  "matchingFiles": [],
+  "passed": true,
+  "recordedAtUtc": "2026-12-10T03:15:45.592968+00:00"
+}

@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T02:45:48.503Z",
+  "scope": "Real headless Chromium, same origin and persistent context. Timings are host-specific; quota failure is injected into a real atomic IDB transaction.",
+  "browser": "158.0.8127.0",
+  "checks": [
+    {
+      "name": "Eight structures and six materials preserve baseline pixels and incremental manufacture",
+      "status": "passed",
+      "details": {
+        "structures": 8,
+        "materials": 6,
+        "comparisons": 1347,
+        "exactPixelEquality": true,
+        "resolutions": [
+          [
+            320,
+            480
+          ],
+          [
+            321,
+            479
+          ]
+        ],
+        "fractionalBoundaryPolicy": "Unclipped scratch-surface rasterization preserves exact antialiasing before the integer pixel band is copied."
+      }
+    },
+    {
+      "name": "Canvas row-band repaint reduces real browser drawing work",
+      "status": "passed",
+      "details": {
+        "id": "P08",
+        "frames": 20,
+        "canvas": [
+          1024,
+          1536
+        ],
+        "beforeMedianMs": 452.1999999997206,
+        "afterMedianMs": 146.5,
+        "reductionPercent": 67.60283060590658,
+        "samples": 5,
+        "initialAssetRasterExcluded": true
+      }
+    },
+    {
+      "name": "Version one storage retains twelve real saved packets and both checkpoints",
+      "status": "passed",
+      "details": {
+        "version": 1,
+        "metadata": [
+          {
+            "id": "slot-11",
+            "title": "Saved 11",
+            "updatedAt": 1796870783383
+          },
+          {
+            "id": "slot-10",
+            "title": "Saved 10",
+            "updatedAt": 1796870783350
+          },
+          {
+            "id": "slot-9",
+            "title": "Saved 9",
+            "updatedAt": 1796870783318
+          },
+          {
+            "id": "slot-8",
+            "title": "Saved 8",
+            "updatedAt": 1796870783278
+          },
+          {
+            "id": "slot-7",
+            "title": "Saved 7",
+            "updatedAt": 1796870783244
+          },
+          {
+            "id": "slot-6",
+            "title": "Saved 6",
+            "updatedAt": 1796870783211
+          },
+          {
+            "id": "slot-5",
+            "title": "Saved 5",
+            "updatedAt": 1796870783180
+          },
+          {
+            "id": "slot-4",
+            "title": "Saved 4",
+            "updatedAt": 1796870783136
+          },
+          {
+            "id": "slot-3",
+            "title": "Saved 3",
+            "updatedAt": 1796870783103
+          },
+          {
+            "id": "slot-2",
+            "title": "Saved 2",
+            "updatedAt": 1796870783068
+          },
+          {
+            "id": "slot-1",
+            "title": "Saved 1",
+            "updatedAt": 1796870783034
+          },
+          {
+            "id": "slot-0",
+            "title": "Saved 0",
+            "updatedAt": 1796870782937
+          }
+        ],
+        "recordHash": "9baabd0106fffcd1dfbdef72edbb9b68dc3187185c8f6844dd18c88892bf3898",
+        "beforeMedianMs": 107.39999999990687,
+        "samples": 7,
+        "manufactured": 945,
+        "journeyId": "journey-00101"
+      }
+    },
+    {
+      "name": "Additive v2 index migrates unchanged v1 records and lists metadata without value cursors",
+      "status": "passed",
+      "details": {
+        "id": "P10",
+        "version": 2,
+        "recordsPreserved": true,
+        "slots": 12,
+        "valueCursorCalls": 0,
+        "metadataKeyCursorCalls": 8,
+        "beforeMedianMs": 107.39999999990687,
+        "afterMedianMs": 0.7000000001862645,
+        "reductionPercent": 99.34823091230272,
+        "samples": 7
+      }
+    },
+    {
+      "name": "Read transaction aborts cannot resolve as successful loads",
+      "status": "passed",
+      "details": {
+        "abortedReadRejected": true,
+        "existingRecordPreserved": true
+      }
+    },
+    {
+      "name": "Injected quota failure atomically preserves current, previous and named saves",
+      "status": "passed",
+      "details": {
+        "rejectedWrites": 2,
+        "atomicPreviousPreserved": true,
+        "persistenceRetained": true,
+        "quotaScope": "Injected DOMException in real IDB readwrite transactions; disk exhaustion not claimed."
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "id": "P08",
+      "frames": 20,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "beforeMedianMs": 452.1999999997206,
+      "afterMedianMs": 146.5,
+      "reductionPercent": 67.60283060590658,
+      "samples": 5,
+      "initialAssetRasterExcluded": true
+    },
+    {
+      "id": "P10",
+      "version": 2,
+      "recordsPreserved": true,
+      "slots": 12,
+      "valueCursorCalls": 0,
+      "metadataKeyCursorCalls": 8,
+      "beforeMedianMs": 107.39999999990687,
+      "afterMedianMs": 0.7000000001862645,
+      "reductionPercent": 99.34823091230272,
+      "samples": 7
+    }
+  ],
+  "hashes": {
+    "baseline/textile": "45aaea58646d1c5b5d945628a932ee7cbf90604725c3118db081db0d17d292b1",
+    "baseline/storage": "6274b332121112831f171aab3b65c1b20f28472966912d89d146b87657e91362",
+    "baseline/simulation": "b98db9a33480b153b59dc58ebcacccff385e244069d84309079ab87ded00087d",
+    "current/textile": "c20cf439e39268f473f4dfa8a0b781be8d4477ee4a96bd9c080ed1aa1cfee71d",
+    "current/storage": "e929784295f4e8ad276fb646ce930e231c390d3b92dda855533ab83b2162e7a8",
+    "current/simulation": "b4986297eb056e9e92d5885e695c606f72ede8246f606128b42aaf074fa9fd95"
+  }
+}

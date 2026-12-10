@@ -76,3 +76,26 @@ test('independent buses, mute, archival silence and suspension remain controllab
   assert.equal(sound.getStatus().state, 'running');
   await sound.dispose();
 });
+
+test('failed partial audio initialization releases its graph and can retry cleanly', async () => {
+  const broken=fakeContext(),healthy=fakeContext();let attempts=0,oscillators=0;
+  const makeOscillator=broken.createOscillator;
+  broken.createOscillator=()=>{if(++oscillators===2)throw new Error('Audio resource allocation failed');return makeOscillator();};
+  const sound=new SoundSystem({contextFactory:()=>++attempts===1?broken:healthy});
+  assert.equal(await sound.unlock(),false);
+  assert.equal(sound.getStatus().voices,0);
+  assert.equal(sound.getStatus().unlocked,false);
+  assert.equal(broken.state,'closed');assert(broken.nodes.every(node=>!node.connected));
+  assert.equal(await sound.unlock(),true);assert.equal(attempts,2);assert.equal(sound.getStatus().voices,5);
+  await sound.dispose();
+});
+
+test('concurrent unlock requests share initialization and tolerate disposal during resume', async () => {
+  const context=fakeContext();let resumeResolve,created=0;
+  context.resume=()=>new Promise(resolve=>{resumeResolve=()=>{if(context.state!=='closed')context.state='running';resolve();};});
+  const sound=new SoundSystem({contextFactory:()=>{created++;return context;}});
+  const first=sound.unlock(),second=sound.unlock();
+  assert.equal(created,1);assert.equal(sound.getStatus().voices,5);
+  await sound.dispose();resumeResolve();
+  assert.equal(await first,false);assert.equal(await second,false);assert.equal(sound.getStatus().state,'closed');
+});

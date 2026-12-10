@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createWorld, connect, stepWorld } from '../src/simulation.js';
 import { createTextile, manufacture } from '../src/textile.js';
-import { createPacket, validatePacket, saveSlot, loadSlot, listSlots, deleteSlot, autosave, recoverAutosave, getStorageStatus, createMemoryBackend, setStorageBackend } from '../src/storage.js';
+import { createPacket, validatePacket, assertPacketCapacity, saveSlot, loadSlot, listSlots, deleteSlot, autosave, recoverAutosave, getStorageStatus, createMemoryBackend, setStorageBackend } from '../src/storage.js';
 
 const copy = value => JSON.parse(JSON.stringify(value));
 function fixture() {
@@ -117,4 +117,41 @@ test('memory fallback is explicitly marked volatile and checkpoint records do no
   assert.deepEqual(await listSlots(), []);
   await Promise.all(Array.from({ length: 12 }, (_, i) => saveSlot(`named-${i}`, packet)));
   assert.equal((await listSlots()).length, 12); assert.deepEqual(await recoverAutosave(), packet);
+});
+
+test('non-ASCII import bytes cannot bypass the limit with fewer UTF-16 characters', () => {
+  const overLimit = '{"padding":"' + '\u6587'.repeat(Math.ceil(50 * 1024 * 1024 / 3)) + '"}';
+  assert(overLimit.length < 50 * 1024 * 1024);
+  assert.throws(() => validatePacket(overLimit), /50 MB/);
+  assert.throws(() => assertPacketCapacity(overLimit), /50 MB/);
+});
+
+test('capacity admission checks serialized data without cloning or modifying a valid proposal', () => {
+  const packet = fixture(), before = copy(packet);
+  assert.doesNotThrow(() => assertPacketCapacity(packet));
+  assert.deepEqual(packet, before);
+  const cyclic = {}; cyclic.self = cyclic;
+  assert.throws(() => assertPacketCapacity(cyclic), /cannot be serialized/);
+});
+
+test('object packet validation detaches each artwork and rejects non-restorable source provenance', () => {
+  const packet = fixture();
+  const restored = validatePacket(packet);
+  restored.collection[0].cells[0].color = '#ffffff';
+  assert.notEqual(restored.art.cells[0].color, '#ffffff');
+  assert.notEqual(packet.collection[0].cells[0].color, '#ffffff');
+  const damaged = copy(packet);
+  damaged.art.source.worldSnapshot.kind = 'partial';
+  assert.throws(() => validatePacket(damaged), /complete experimental source/);
+  assert.deepEqual(validatePacket(packet), packet);
+});
+
+test('save lists omit corrupt metadata without consuming or exposing packet contents', async () => {
+  memory([
+    { id: 'valid', kind: 'slot', title: 'Valid', updatedAt: 12, packet: null },
+    { id: 'bad-title', kind: 'slot', title: 'Bad\nTitle', updatedAt: 13, packet: null },
+    { id: 'empty-title', kind: 'slot', title: '   ', updatedAt: 14, packet: null },
+    { id: 'bad-date', kind: 'slot', title: 'Bad date', updatedAt: 'today', packet: null },
+  ]);
+  assert.deepEqual(await listSlots(), [{ id: 'valid', title: 'Valid', updatedAt: 12 }]);
 });

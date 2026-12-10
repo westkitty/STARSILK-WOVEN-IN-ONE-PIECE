@@ -7,3 +7,6 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 .anchor-list{max-height:220px;overflow:auto;scrollbar-width:thin}.comparison-table{width:100%;font-size:10px;border-collapse:collapse;margin:14px 0}.comparison-table th,.comparison-table td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}.comparison-table td{color:var(--gold)}.network-edge{border-bottom:1px solid var(--line);padding-bottom:8px}.mode-nav button{font-size:10px}@media(max-width:700px){.mode-nav button{font-size:9px}.anchor-list{max-height:160px}}
+
+/* Keyboard focus remains visible in both immersive and instrument views. */
+canvas#universe:focus-visible{outline:2px solid var(--gold);outline-offset:-6px}.weave-preview:focus-visible,.instrument:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.view-only .masthead:focus-within,.view-only .instrument:focus-within,.view-only .intro:focus-within,.view-only .footer:focus-within,.view-only .reopen:focus{opacity:1;pointer-events:auto}

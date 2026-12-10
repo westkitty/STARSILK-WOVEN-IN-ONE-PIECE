@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "measuredAt": "2026-12-10T02:43:42.381Z",
+  "baselineCommit": "86648b5806e12667ac5f91136f874e3ca3323b93",
+  "baselineSourceSha256": "b98db9a33480b153b59dc58ebcacccff385e244069d84309079ab87ded00087d",
+  "candidateSourceSha256": "b4986297eb056e9e92d5885e695c606f72ede8246f606128b42aaf074fa9fd95",
+  "mutationRuns": [
+    {
+      "seed": 73,
+      "actions": 400,
+      "accepted": 324,
+      "rejectedAtomically": 76,
+      "tick": 645,
+      "vessels": 134,
+      "arrivals": 48,
+      "stateSha256": "9363fa7801794493245b435932075e4d80a5ba429815f9910aab5004793387cb"
+    },
+    {
+      "seed": 879,
+      "actions": 400,
+      "accepted": 311,
+      "rejectedAtomically": 89,
+      "tick": 540,
+      "vessels": 134,
+      "arrivals": 74,
+      "stateSha256": "87706ea0068cff0bb9126a49ad2216049deab8dc85d63400187391b9033c8840"
+    },
+    {
+      "seed": 4294967295,
+      "actions": 400,
+      "accepted": 326,
+      "rejectedAtomically": 74,
+      "tick": 587,
+      "vessels": 135,
+      "arrivals": 45,
+      "stateSha256": "4d536ce87cdf00f3045f4f7a6bebefc2ba19ac7082a47bf7eee8bc3bdccf185c"
+    }
+  ],
+  "historyBound": {
+    "baseline": {
+      "origin": "anchor-01",
+      "retainedRouteOrigin": "anchor-02",
+      "phase": "completed",
+      "waitingReason": "",
+      "actualRouteLength": 128,
+      "arrivals": 1,
+      "valid": false,
+      "error": "Invalid vessel route."
+    },
+    "candidate": {
+      "origin": "anchor-01",
+      "retainedRouteOrigin": "anchor-01",
+      "phase": "waiting",
+      "waitingReason": "Journey history limit reached; dispatch a new journey from this anchor",
+      "actualRouteLength": 128,
+      "arrivals": 0,
+      "valid": true,
+      "error": null
+    }
+  }
+}

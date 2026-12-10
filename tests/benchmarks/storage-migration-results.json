@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-10T02:55:48.610Z",
+  "baselineCommit": "86648b5806e12667ac5f91136f874e3ca3323b93",
+  "scope": "Focused real Chromium IndexedDB migration. SHA-256 of every raw record value serialized as UTF-8 JSON is compared before and after migration; hashing occurs before packet validation and after the readonly transaction completes. No raster or timing workload is rerun.",
+  "browser": "158.0.8127.0",
+  "sourceHashes": {
+    "baseline/simulation": "b98db9a33480b153b59dc58ebcacccff385e244069d84309079ab87ded00087d",
+    "baseline/textile": "45aaea58646d1c5b5d945628a932ee7cbf90604725c3118db081db0d17d292b1",
+    "baseline/storage": "6274b332121112831f171aab3b65c1b20f28472966912d89d146b87657e91362",
+    "current/simulation": "b4986297eb056e9e92d5885e695c606f72ede8246f606128b42aaf074fa9fd95",
+    "current/textile": "c20cf439e39268f473f4dfa8a0b781be8d4477ee4a96bd9c080ed1aa1cfee71d",
+    "current/storage": "e929784295f4e8ad276fb646ce930e231c390d3b92dda855533ab83b2162e7a8"
+  },
+  "existingEvidence": {
+    "textile-storage-results.json": {
+      "beforeSha256": "95eda907fcbcee4fe7245794bedea089d54c439e65369cba5a1bb009845ae702",
+      "afterSha256": "95eda907fcbcee4fe7245794bedea089d54c439e65369cba5a1bb009845ae702",
+      "unchanged": true
+    },
+    "textile-storage-browser-results.json": {
+      "beforeSha256": "4a89968eeb428e7c452e2355ca063dd7aa402a7655675c5c8640ac0d3a67c178",
+      "afterSha256": "4a89968eeb428e7c452e2355ca063dd7aa402a7655675c5c8640ac0d3a67c178",
+      "unchanged": true
+    }
+  },
+  "checks": [
+    {
+      "name": "Released v1 fixture contains twelve named records and both distinct checkpoints",
+      "status": "passed",
+      "records": 14
+    },
+    {
+      "name": "All twelve named values and both checkpoint values retain identical raw hashes after v1-to-v2 migration",
+      "status": "passed",
+      "namedRecords": 12,
+      "checkpoints": 2,
+      "matchedRecordHashes": 14,
+      "metadataMatched": true
+    },
+    {
+      "name": "All migrated named sessions and both recovery packets remain valid",
+      "status": "passed",
+      "namedRecordsValidated": 12,
+      "checkpointsValidated": 2,
+      "currentRecoveryPassed": true
+    }
+  ],
+  "before": {
+    "version": 1,
+    "records": [
+      {
+        "id": "__autosave-current",
+        "kind": "autosave",
+        "bytes": 1796705,
+        "sha256": "d3dbecf6d5b684b8e7ff87bba2f27e515a05dc2933864a44ecaff8316ea3529d"
+      },
+      {
+        "id": "__autosave-previous",
+        "kind": "autosave",
+        "bytes": 1796707,
+        "sha256": "6359306ef9ff6ebd1c6450405637f9fa96e40c23e350c7ea865c16b17be616ac"
+      },
+      {
+        "id": "slot-0",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "0031fb26f8dd1c7d91d3580c26398167d1074eea2e20983b053ec10a773855dd"
+      },
+      {
+        "id": "slot-1",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "696489a97e40f2a76fc9f94fa366ecb49c481c3553f9ce12800e690d4d23ef77"
+      },
+      {
+        "id": "slot-10",
+        "kind": "slot",
+        "bytes": 1796679,
+        "sha256": "e55aa88df892e146919fdda9309af937949102944c45c5bd57470ae225b66dcd"
+      },
+      {
+        "id": "slot-11",
+        "kind": "slot",
+        "bytes": 1796679,
+        "sha256": "87cc7e6756abddebe936def9276a0c667ab5c61fa70103d5d0211fbc1f5789fe"
+      },
+      {
+        "id": "slot-2",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "ad894fb514ab7ef9dbaac2d1097ba44cf223b351a0609399439f2b6529a890b5"
+      },
+      {
+        "id": "slot-3",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "b0443f93f9fcdb7a5f608ec3196f4ba75f9c3f187f673beb8c6113a2345f4632"
+      },
+      {
+        "id": "slot-4",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "b9b9e104923a5a5a8aba54929caee7cf96607cbed7e3ea8bd8cd6a914444af6f"
+      },
+      {
+        "id": "slot-5",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "71723246e3ea4a82b8ab95767a9e86a850ecddd5484c23466b47d3b48d56566f"
+      },
+      {
+        "id": "slot-6",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "dca111dec1eb5a66f03ae3eb306499c18130938f8b0e4e936cde0ad2373b6b9a"
+      },
+      {
+        "id": "slot-7",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "b7c2a8bb4d9a86257f433af3236f8b8bd90bdd16edb6efc0d463315b55aa17ec"
+      },
+      {
+        "id": "slot-8",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "44c2a231eb67b49710d2bbb9b5b9f1824a89f3b39af6447162793d3608ce0e6b"
+      },
+      {
+        "id": "slot-9",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "a93bcf390fd8e8df7c6565e27d196c81ad123c6ff7d964297879b4bea547d49b"
+      }
+    ]
+  },
+  "after": {
+    "version": 2,
+    "records": [
+      {
+        "id": "__autosave-current",
+        "kind": "autosave",
+        "bytes": 1796705,
+        "sha256": "d3dbecf6d5b684b8e7ff87bba2f27e515a05dc2933864a44ecaff8316ea3529d"
+      },
+      {
+        "id": "__autosave-previous",
+        "kind": "autosave",
+        "bytes": 1796707,
+        "sha256": "6359306ef9ff6ebd1c6450405637f9fa96e40c23e350c7ea865c16b17be616ac"
+      },
+      {
+        "id": "slot-0",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "0031fb26f8dd1c7d91d3580c26398167d1074eea2e20983b053ec10a773855dd"
+      },
+      {
+        "id": "slot-1",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "696489a97e40f2a76fc9f94fa366ecb49c481c3553f9ce12800e690d4d23ef77"
+      },
+      {
+        "id": "slot-10",
+        "kind": "slot",
+        "bytes": 1796679,
+        "sha256": "e55aa88df892e146919fdda9309af937949102944c45c5bd57470ae225b66dcd"
+      },
+      {
+        "id": "slot-11",
+        "kind": "slot",
+        "bytes": 1796679,
+        "sha256": "87cc7e6756abddebe936def9276a0c667ab5c61fa70103d5d0211fbc1f5789fe"
+      },
+      {
+        "id": "slot-2",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "ad894fb514ab7ef9dbaac2d1097ba44cf223b351a0609399439f2b6529a890b5"
+      },
+      {
+        "id": "slot-3",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "b0443f93f9fcdb7a5f608ec3196f4ba75f9c3f187f673beb8c6113a2345f4632"
+      },
+      {
+        "id": "slot-4",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "b9b9e104923a5a5a8aba54929caee7cf96607cbed7e3ea8bd8cd6a914444af6f"
+      },
+      {
+        "id": "slot-5",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "71723246e3ea4a82b8ab95767a9e86a850ecddd5484c23466b47d3b48d56566f"
+      },
+      {
+        "id": "slot-6",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "dca111dec1eb5a66f03ae3eb306499c18130938f8b0e4e936cde0ad2373b6b9a"
+      },
+      {
+        "id": "slot-7",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "b7c2a8bb4d9a86257f433af3236f8b8bd90bdd16edb6efc0d463315b55aa17ec"
+      },
+      {
+        "id": "slot-8",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "44c2a231eb67b49710d2bbb9b5b9f1824a89f3b39af6447162793d3608ce0e6b"
+      },
+      {
+        "id": "slot-9",
+        "kind": "slot",
+        "bytes": 1796677,
+        "sha256": "a93bcf390fd8e8df7c6565e27d196c81ad123c6ff7d964297879b4bea547d49b"
+      }
+    ]
+  },
+  "completedAt": "2026-12-10T02:55:52.098Z",
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "existingRasterAndPerformanceEvidenceUnchanged": true
+  }
+}

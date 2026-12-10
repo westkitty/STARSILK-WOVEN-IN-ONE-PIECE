@@ -8,7 +8,7 @@ Woven in One Piece is an experimental browser instrument linking a transportatio
 
 [Open the experience](https://westkitty.github.io/STARSILK-WOVEN-IN-ONE-PIECE/) · [Repository](https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE) · [Evidence](EVIDENCE.md) · [Feature status](FEATURE_MATRIX.md)
 
-**Current status:** published and verified. The application checkpoint `fb0ce500d8adce48a420acdf2daf2cf524c1e2da` passed both GitHub workflows, and the public build identity matched it. All 17 deployed application files matched the tested build byte for byte. The hosted controls completed the connection → arrival → textile → exhibition → same vessel path. All 55 JavaScript tests, seven local Python checks and the complete build pass; the full WebGL2 suite passed 22 scenarios, with subsequent focused findings resolved. See [evidence and release state](EVIDENCE.md) for the exact proof scopes, including the hosted cloud browser's disabled WebGL.
+**Current work:** release 0.1.1 completes a repository bug sweep and **twenty implemented performance and asset improvements**. It repairs state admission, journey provenance, keyboard/history behavior, collection capacity, audio startup and GPU resource cleanup. The same 1,000-vessel CPU workload is 4.27× faster; representative incremental textile drawing takes 67.6% less time, with exact output/pixel checks. These are measured host workloads, not device FPS promises. See the [complete sweep report](docs/BUG_SWEEP_2026-12-09.md), [evidence](EVIDENCE.md) and [current release state](PROJECT_STATE.md) for validation and exact publication identities.
 
 ## Begin with one connection
 
@@ -42,7 +42,7 @@ Automatic quality starts at low detail on narrow screens and can reduce desktop 
 
 ## Run locally
 
-Node.js 24 and Python 3 are used by the project checks. Install the one pinned runtime dependency and build the complete static application:
+Node.js 24 and Python 3 are used by the project checks. Install the pinned runtime and development-only build tool, then build the complete static application:
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
@@ -56,7 +56,7 @@ Open <http://127.0.0.1:8000/>. Serve the **built directory**, not the source roo
 
 IndexedDB stores named local sessions and two rotating autosave checkpoints. A session contains the world, current textile, exhibition collection and relevant preferences. JSON import validates the full packet before changing the active state. The schema starts at version 1; unsupported versions are rejected rather than silently reinterpreted.
 
-The application supports twelve named save slots and twelve saved artworks per exhibition packet. Browser storage can be unavailable or cleared by the browser. The storage adapter reports its volatile fallback explicitly; downloadable JSON remains the portable record.
+The application supports twelve named save slots and up to twelve saved artworks within a **50 MiB aggregate packet limit**. Large captured worlds can reach the byte limit with fewer works; installation and draft creation check capacity before replacing valid state. IndexedDB database version 2 adds a metadata index while retaining packet schema 1 and existing records. Browser storage can be unavailable or cleared by the browser. The storage adapter reports its volatile fallback explicitly; downloadable JSON remains the portable record.
 
 All player coordinates, capacities, transit durations, populations, arrangements and authored routes are experimental. They do not modify Starsilk canon. [Reference boundaries and source-to-feature mapping](docs/REFERENCES.md) distinguish public canon, explicit author constraints and privately inspected visual influence. No private reference originals are bundled.
 
@@ -66,7 +66,7 @@ The astronomical and inhabited environments are bounded procedural compositions.
 
 ## Validation and release
 
-`npm test` runs deterministic simulation, textile, storage and audio-contract checks. Python checks validate the actual application shell, local module graph, pinned dependency and complete deployment artifact. These checks are not substitutes for browser playtesting or actual-device performance measurement.
+`npm test` runs deterministic simulation, textile, storage, audio and rendering-resource checks. Python checks validate the actual application shell, parsed local module graph, pinned dependencies and complete deployment artifact. The production build minifies local modules/CSS and writes `asset-manifest.json` with source/output hashes and byte totals. These checks are not substitutes for browser playtesting or actual-device performance measurement.
 
 See [EVIDENCE.md](EVIDENCE.md) for the measured proof states and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the release process. Read [OPERATIONAL_STATE.md](OPERATIONAL_STATE.md) and the [project bible](STARSILK_WOVEN_IN_ONE_PIECE_bible.md) before continuing development.
 

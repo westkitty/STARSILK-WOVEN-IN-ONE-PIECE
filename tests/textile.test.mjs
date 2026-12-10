@@ -361,3 +361,146 @@ test('long-running live artwork retains its actual motif arrivals within a resto
   stepWorld(restoredWorld);
   assert.doesNotThrow(() => validateWorld(restoredWorld), 'restored source state remains executable');
 });
+
+test('crossing inspection rejects coordinates outside the actual grid', () => {
+  const art = createTextile(fixture(), { columns: 8, rows: 8 });
+  manufacture(art, 100);
+  for (const [column, row] of [[8, 0], [-1, 1], [0, 8], [0, -1], [0.5, 0], [NaN, 0], [0, Infinity]]) {
+    assert.equal(crossingIsManufactured(art, column, row), false);
+  }
+});
+
+test('import restores omitted crossing identity only from its validated actual motif', () => {
+  const art = createTextile(fixture(), { mode: 'traffic', columns: 16, rows: 24 });
+  const expected = motifsForJourney(art, 'journey-01');
+  for (const cell of art.cells) for (const key of ['nodeId', 'journeyId', 'vesselId']) delete cell[key];
+  const restored = validateTextile(art);
+  assert.deepEqual(motifsForJourney(restored, 'journey-01'), expected);
+  assert.deepEqual(motifsForJourney(restored, 'vessel-01'), expected);
+  assert.equal(art.cells.some(cell => cell.journeyId), false, 'validation must not mutate its input');
+});
+
+test('textile import rejects malformed source journeys, duplicate motifs and false motif metadata', () => {
+  const art = createTextile(fixture(), { mode: 'traffic' });
+  for (const mutate of [
+    bad => { bad.source.worldSnapshot.arrivals[0].route = []; bad.source.motifs[0].route = []; },
+    bad => { bad.source.worldSnapshot.arrivals[0].route.reverse(); bad.source.motifs[0].route.reverse(); },
+    bad => { bad.source.worldSnapshot.arrivals[0].vesselId = 'absent'; bad.source.motifs[0].vesselId = 'absent'; },
+    bad => { bad.source.worldSnapshot.vessels.push(copy(bad.source.worldSnapshot.vessels[0])); },
+    bad => { bad.source.motifs.push(copy(bad.source.motifs[0])); },
+    bad => { bad.source.motifs[0].nodeId = 'anchor-03'; },
+    bad => { bad.source.motifs[0].time = -100; },
+    bad => { bad.source.motifs[0].category = 'fabricated'; },
+    bad => { bad.cells[0].authored = 'false'; },
+    bad => { bad.cells[0].accent = 'false'; },
+  ]) { const bad = copy(art); mutate(bad); assert.throws(() => validateTextile(bad)); }
+});
+
+test('complete experimental source snapshots must remain executable after an import', () => {
+  const world = createWorld('first');
+  const art = createTextile(world);
+  art.source.worldSnapshot.vessels[0].phase = 'invented';
+  assert.throws(() => validateTextile(art), /vessel|phase/i);
+});
+
+test('traffic eligibility counts real arrivals omitted by the motif bound', () => {
+  const world = fixture();
+  world.arrivals = Array.from({ length: 2400 }, (_, i) => ({ ...world.arrivals[0], id: `journey-${i}` }));
+  const art = createTextile(world, { mode: 'traffic', columns: 128, rows: 192 });
+  assert.equal(art.source.eligibleMotifs, 2400);
+  assert.equal(art.source.capturedMotifs, 2048);
+  assert.equal(art.source.omittedMotifs, 352);
+});
+
+test('indexed journey lookup tracks manufactured cells, live additions and detached results', () => {
+  const world = fixture();
+  const art = createTextile(world, { mode: 'traffic', columns: 16, rows: 24 });
+  const first = motifsForJourney(art, 'journey-01');
+  first[0].woven = true; first[0].journeyId = 'changed';
+  assert.equal(motifsForJourney(art, 'journey-01')[0].woven, false);
+  assert.equal(motifsForJourney(art, 'absent').length, 0);
+  assert.equal(motifsForJourney(art, undefined).length, 0, 'an absent identity must never match unassigned ground crossings');
+  manufacture(art, 100);
+  assert(motifsForJourney(art, 'journey-01').every(cell => cell.woven));
+  world.arrivals.push({ ...world.arrivals[0], id: 'journey-02', time: 15 });
+  appendTrafficJourneys(art, world);
+  const next = motifsForJourney(art, 'journey-02');
+  assert(next.length > 0);
+  assert(next.every(cell => !cell.woven));
+  assert.equal(motifsForJourney(art, 'vessel-01').length, first.length + next.length);
+  assert.deepEqual(motifsForJourney(validateTextile(art), 'vessel-01'), motifsForJourney(art, 'vessel-01'));
+});
+
+test('incremental canvas reuses unchanged output and repaints bounded row bands with full invalidation', () => {
+  const calls = [];
+  const context = {
+    clearRect(...args) { calls.push(['clear', ...args]); }, fillRect(...args) { calls.push(['fill', ...args]); },
+    createLinearGradient() { return { addColorStop() {} }; }, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {},
+    save() { calls.push(['save']); }, restore() { calls.push(['restore']); }, rect() {}, clip() {},
+  };
+  const canvas = { width: 1024, height: 1536, getContext() { return context; } };
+  const art = createTextile(fixture(), { mode: 'traffic', columns: 64, rows: 96 });
+  manufacture(art, 10);
+  drawTextile(canvas, art, { incremental: true });
+  assert.deepEqual(calls.find(call => call[0] === 'clear'), ['clear', 0, 0, 1024, 1536]);
+  calls.length = 0;
+  drawTextile(canvas, art, { incremental: true });
+  assert.equal(calls.length, 0);
+  manufacture(art, 0.1);
+  drawTextile(canvas, art, { incremental: true });
+  assert(calls.some(call => call[0] === 'save'));
+  assert(calls.find(call => call[0] === 'clear')[4] < canvas.height / 8);
+  assert.equal(calls.at(-1)[0], 'restore');
+  for (const change of [
+    () => setCell(art, 4, 4),
+    () => { canvas.width = 1000; },
+    () => { art.config.spacing = 0.2; },
+  ]) {
+    calls.length = 0; change(); drawTextile(canvas, art, { incremental: true });
+    assert.equal(calls.find(call => call[0] === 'clear')[4], canvas.height);
+  }
+  calls.length = 0; drawTextile(canvas, art, { incremental: true, highlightJourney: 'journey-01' });
+  assert.equal(calls.find(call => call[0] === 'clear')[4], canvas.height);
+  calls.length = 0; drawTextile(canvas, art, { complete: true, incremental: true });
+  assert.equal(calls.find(call => call[0] === 'clear')[4], canvas.height);
+  calls.length = 0; drawTextile(canvas, art);
+  assert.equal(calls.find(call => call[0] === 'clear')[4], canvas.height, 'ordinary/export rendering always draws a complete fresh view');
+});
+
+test('live growth admits only arrivals first observed after capture and preserves honest omissions', () => {
+  const world = createWorld('first'); connect(world, world.nodes[0].id, world.nodes[1].id);
+  while (world.arrivals.length < 8) stepWorld(world);
+  const art = createTextile(world, { mode: 'traffic', columns: 8, rows: 8 });
+  manufacture(art, 100);
+  const originalIds = new Set(art.source.motifs.map(motif => motif.journeyId));
+  const sourceIds = new Set(world.arrivals.map(arrival => arrival.id));
+  const originalCells = copy(art.cells);
+  assert.equal(art.source.omittedMotifs, 4);
+  assert.equal(appendTrafficJourneys(art, world).captured, 0, 'previously omitted real records are not new arrivals');
+  while (world.arrivals.length === 8) stepWorld(world);
+  const arrival = world.arrivals.at(-1);
+  assert.equal(appendTrafficJourneys(art, world).captured, 1);
+  assert(art.source.motifs.some(motif => motif.journeyId === arrival.id));
+  assert(art.source.motifs.every(motif => originalIds.has(motif.journeyId) || !sourceIds.has(motif.journeyId)));
+  assert.deepEqual(art.cells.slice(0, originalCells.length), originalCells);
+  assert.equal(art.source.eligibleMotifs, 9);
+  assert.equal(art.source.capturedMotifs, 5);
+  assert.equal(art.source.omittedMotifs, 4);
+  assert.doesNotThrow(() => validateTextile(art));
+});
+
+test('imports reject nonexistent comparison changes and metadata without woven representation', () => {
+  const before = fixture(), after = copy(before); after.edges[0].status = 'suspended';
+  const comparative = createTextile(after, { mode: 'comparative' }, before);
+  const falseChange = copy(comparative); falseChange.source.motifs[0].difference = 'added';
+  assert.throws(() => validateTextile(falseChange), /actual network difference/);
+  const missing = createTextile(fixture(), { mode: 'traffic', columns: 16, rows: 24 });
+  for (const cell of missing.cells) { cell.motifIndex = -1; delete cell.nodeId; delete cell.journeyId; delete cell.vesselId; }
+  assert.throws(() => validateTextile(missing), /no crossing/);
+  const counts = createTextile(fixture()); counts.source.eligibleMotifs++;
+  assert.throws(() => validateTextile(counts), /counts/);
+  const completed = createTextile(fixture()); manufacture(completed, 100); completed.fraction = 0.5;
+  assert.throws(() => validateTextile(completed), /unfinished crossing/);
+  const invented = createTextile(fixture()); invented.source.motifs[0].vesselId = 'vessel-01';
+  assert.throws(() => validateTextile(invented), /cannot claim a completed journey/);
+});

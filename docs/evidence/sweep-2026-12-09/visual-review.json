@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-10T03:15:10.895769+00:00",
+  "method": "Native Playwright JPEGs, without image generation, compositing or editing. Reviewed images were opened as actual pixels with view_image. Inspection is qualitative; no pixel-difference threshold or physical GPU rendering claim.",
+  "images": [
+    {
+      "path": "before/observatory.jpg",
+      "sha256": "80a46fcde5ce2aa55c28ef1b8dfbb719e6bd76d3164a272e75356f6fe3d3d866",
+      "snapshot": "baseline86648b5",
+      "report": "baseline-captures.json",
+      "status": "pixels-inspected",
+      "review": "Pixels inspected: instrument rings, observatory architecture, text and controls render. No blank canvas."
+    },
+    {
+      "path": "before/loom.jpg",
+      "sha256": "dc09a20517c4323437c5a7056ab2e1e3368647f23dbdd7e30f734c665f796b38",
+      "snapshot": "baseline86648b5",
+      "report": "baseline-captures.json",
+      "status": "pixels-inspected",
+      "review": "Pixels inspected: manufactured textile and full loom render; baseline panel begins scrolled, clipping its title beneath sticky header."
+    },
+    {
+      "path": "before/exhibition.jpg",
+      "sha256": "9429e6f31d3860c5784a5b6f66c84935b7f94df027b92f30ba3d41946570015f",
+      "snapshot": "baseline86648b5",
+      "report": "baseline-captures.json",
+      "status": "pixels-inspected",
+      "review": "Pixels inspected: two works present, latest work centered; provenance controls visible."
+    },
+    {
+      "path": "before/mobile-observatory.jpg",
+      "sha256": "f115e27b103b432a47ff6b71a0573305fa5166252779e927df57c0114c0daf89",
+      "snapshot": "baseline86648b5",
+      "report": "baseline-captures.json",
+      "status": "pixels-inspected",
+      "review": "Pixels inspected at390\u00d7844: readable intro and seven navigation targets, no horizontal overflow."
+    },
+    {
+      "path": "broad-captures/camera-arrival.jpg",
+      "sha256": "7e709e2d0c6c167d1e178d4d14db651ec2448bc1203533be2cad89a007dd2fee",
+      "snapshot": "A",
+      "report": "browser-integration-partial.json",
+      "status": "capture-preserved-not-pixel-reviewed-by-this-agent",
+      "review": null
+    },
+    {
+      "path": "broad-captures/camera-chase.jpg",
+      "sha256": "c2b4ce75cacb2f47a6ad68c6c0a7cea59b43a981f0a4d8245c11e18bc9289f98",
+      "snapshot": "A",
+      "report": "browser-integration-partial.json",
+      "status": "capture-preserved-not-pixel-reviewed-by-this-agent",
+      "review": null
+    },
+    {
+      "path": "broad-captures/camera-cockpit.jpg",
+      "sha256": "b391b45d65413fdf69be59d9442989fbc6c37b53478e77e60c9b61059c287b71",
+      "snapshot": "A",
+      "report": "browser-integration-partial.json",
+      "status": "pixels-inspected",
+      "review": "Pixels inspected: passenger window ribs frame the orbital world; controls and phase caption remain readable; no blank canvas."
+    },
+    {
+      "path": "broad-captures/camera-exterior.jpg",
+      "sha256": "169f9da33b1f0b07abe6a15968d61dbabeb5a4e3934358371737c4869acf3b65",
+      "snapshot": "A",
+      "report": "browser-integration-partial.json",
+      "status": "capture-preserved-not-pixel-reviewed-by-this-agent",
+      "review": null
+    },
+    {
+      "path": "broad-captures/camera-mechanism.jpg",
+      "sha256": "f287da62fdb86d1cf21dd68a06c4a3ec11eb7c10bc53234e7378228bcbf9c472",
+      "snapshot": "A",
+      "report": "browser-integration-partial.json",
+      "status": "pixels-inspected",
+      "review": "Pixels inspected: mechanism camera includes articulated launcher/clamp hardware and vessel structure with the orbital world behind it."
+    },
+    {
+      "path": "broad-captures/exhibition.jpg",
+      "sha256": "ab821b2428391971dc6c90ca1070afbf1abc59409054d1c48e1d00752c429c9f",
+      "snapshot": "A",
+      "report": "browser-integration-partial.json",
+      "status": "capture-preserved-not-pixel-reviewed-by-this-agent",
+      "review": null
+    },
+    {
+      "path": "broad-captures/journey-transit.jpg",
+      "sha256": "a79362f3b844c021cf44c7ea09d51b359e8e1b4079f098ad0aa608656f8e0788",
+      "snapshot": "A",
+      "report": "browser-integration-partial.json",
+      "status": "pixels-inspected",
+      "review": "Pixels inspected: persistent vessel and orbital city lights render during transit; manifest endpoints update to Study02\u2192Study01 and caption reports36% progress."
+    },
+    {
+      "path": "broad-captures/journey.jpg",
+      "sha256": "cad46b114e1d7be64debebdabc816a3b1514cd954cae2354fe016823f2b901d7",
+      "snapshot": "A",
+      "report": "browser-integration-partial.json",
+      "status": "capture-preserved-not-pixel-reviewed-by-this-agent",
+      "review": null
+    },
+    {
+      "path": "broad-captures/loom.jpg",
+      "sha256": "5bde22076ac221a3ba57fee136ec466387f358865ffc2681aad47556b6101783",
+      "snapshot": "A",
+      "report": "browser-integration-partial.json",
+      "status": "capture-preserved-not-pixel-reviewed-by-this-agent",
+      "review": null
+    },
+    {
+      "path": "broad-captures/observatory.jpg",
+      "sha256": "50a6f874c06cb447426ab2753eedbe14020c1ea54711d0eff103d40ff97442c3",
+      "snapshot": "A",
+      "report": "browser-integration-partial.json",
+      "status": "capture-preserved-not-pixel-reviewed-by-this-agent",
+      "review": null
+    },
+    {
+      "path": "after/observatory.jpg",
+      "sha256": "7ee446c798c5a6aa3e9d68a40381f3a63a49bde159519d1d70fc09676572972f",
+      "snapshot": "B",
+      "report": "browser-final-captures.json",
+      "status": "pixels-inspected",
+      "review": "Individually inspected final JPEG pixels: monumental ring instrument, map particles, floor lighting and architecture render; heading, entry controls and seven-item navigation are readable; no blank canvas or overlapping control labels observed."
+    },
+    {
+      "path": "after/loom.jpg",
+      "sha256": "96a620c963b75f5facf9d87933d1fb64e5f8931ceb7758b39deede3dfa28b288",
+      "snapshot": "B",
+      "report": "browser-final-captures.json",
+      "status": "pixels-inspected",
+      "review": "Individually inspected final JPEG pixels: the full mechanical loom and completed patterned textile render, with a matching preview and 6,144/6,144 crossing count. The instrument panel starts at its title after mode entry; the baseline stale-scroll title clipping is absent."
+    },
+    {
+      "path": "after/exhibition.jpg",
+      "sha256": "6cf0e9aeb96170ad185f6e3d1068af631fa54434cf1f071f7ae9578055612e7e",
+      "snapshot": "B",
+      "report": "browser-final-captures.json",
+      "status": "pixels-inspected",
+      "review": "Individually inspected final JPEG pixels: two completed textiles hang separately; the newest selected work occupies the central hanging. Collection title, provenance list, source-restore/export controls and Undo controls are visible; no blank canvas observed."
+    },
+    {
+      "path": "after/mobile-observatory.jpg",
+      "sha256": "9bc7d25c3f92c74f1298761065718630d64b57c8c23396c65a8b5183b32641fd",
+      "snapshot": "B",
+      "report": "browser-final-captures.json",
+      "status": "pixels-inspected",
+      "review": "Individually inspected final390\u00d7844 JPEG pixels: the intro, entry control, background ring architecture and all seven navigation items fit within the portrait viewport. Text and header controls are readable, with no visible horizontal overflow."
+    },
+    {
+      "path": "closeout-captures/presentation-exhibition.jpg",
+      "sha256": "8feb254bd42ffb0cdd7bdf508a7e65ba35987c08ef68be85579db99d38e7658c",
+      "snapshot": "B",
+      "report": "browser-integration-closeout.json",
+      "status": "capture-preserved-not-pixel-reviewed-by-this-agent",
+      "review": null
+    },
+    {
+      "path": "closeout-captures/thousand-vessels.jpg",
+      "sha256": "534abd76d382319ce78349e2162399a5c10eb21738b3aacab9c4bf73383d4649",
+      "snapshot": "B",
+      "report": "browser-integration-closeout.json",
+      "status": "capture-preserved-not-pixel-reviewed-by-this-agent",
+      "review": null
+    },
+    {
+      "path": "closeout-captures/mobile-observatory.jpg",
+      "sha256": "93a64078c3ebacacd55069c78bb84006bfafc9883e3460b86607317955fc98b0",
+      "snapshot": "B",
+      "report": "browser-integration-closeout.json",
+      "status": "capture-preserved-not-pixel-reviewed-by-this-agent",
+      "review": null
+    },
+    {
+      "path": "closeout-captures/mobile.jpg",
+      "sha256": "765058676e4f7dea7a53246b1173c2a0fa152dffaa76e7ef30986b319366f1f8",
+      "snapshot": "B",
+      "report": "browser-integration-closeout.json",
+      "status": "capture-preserved-not-pixel-reviewed-by-this-agent",
+      "review": null
+    },
+    {
+      "path": "closeout-captures/mobile-touch-atlas.jpg",
+      "sha256": "5f480e792f3fc881f16d91d12a06920d5518582c4fd492f491f8808442fa94d1",
+      "snapshot": "B",
+      "report": "browser-integration-closeout.json",
+      "status": "capture-preserved-not-pixel-reviewed-by-this-agent",
+      "review": null
+    }
+  ],
+  "independentRootReview": {
+    "snapshot": "B",
+    "source": "Parent root independently opened the four final JPEGs and sent observations after this agent had individually inspected them.",
+    "observations": [
+      {
+        "path": "after/observatory.jpg",
+        "observation": "Observatory rings/platform and entry copy intact."
+      },
+      {
+        "path": "after/loom.jpg",
+        "observation": "Loom cloth/threads visible with complete 6,144-crossing preview."
+      },
+      {
+        "path": "after/exhibition.jpg",
+        "observation": "Exhibition textiles and collection controls intact."
+      },
+      {
+        "path": "after/mobile-observatory.jpg",
+        "observation": "390px mobile title/CTA/navigation fit without horizontal clipping."
+      }
+    ],
+    "conclusion": "No blocking visual loss observed; qualitative screenshot review only."
+  }
+}

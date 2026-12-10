@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "measuredAt": "2026-12-10T02:35:22.418Z",
+  "runtime": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "baseline": {
+    "ref": null,
+    "sourceSha256": "c72d7fb6a44c11b99cad07259a8f2fa4142f9d409d3958097c9c4a832dfa17ff"
+  },
+  "candidate": {
+    "sourceSha256": "05260fb83ab56d4b73d198275f1ec205c162a61698708cdec4a0c1a11ae5d83e"
+  },
+  "method": "One untimed full-workload warmup per implementation. Five samples by default, alternating execution order. Fixture construction, cloning and SHA-256 are outside timing. Every measured result must match the baseline result. CPU wall time only; no renderer or FPS claim.",
+  "samples": 5,
+  "scenarios": [
+    {
+      "name": "queue",
+      "description": "1,000 vessels competing for one capacity-1 corridor, 300 ticks",
+      "improvements": [
+        "P01",
+        "P02",
+        "P04"
+      ],
+      "seed": 73,
+      "nodes": 2,
+      "corridors": 1,
+      "vessels": 1000,
+      "operations": 300,
+      "baselineMs": [
+        295.7317019999999,
+        292.96016800000007,
+        201.926332,
+        195.51280599999996,
+        216.87907299999983
+      ],
+      "candidateMs": [
+        20.78022199999998,
+        25.991788000000042,
+        17.096317,
+        16.189810999999963,
+        18.18431799999985
+      ],
+      "baselineMedianMs": 216.87907299999983,
+      "candidateMedianMs": 18.18431799999985,
+      "speedup": 11.926709211750566,
+      "reductionPercent": 91.61545752272748,
+      "identicalOutputSha256": "082aa2f38ada1c2745b1f2f8a93f8ce78e7261679d0520082a661aee6d498a3f"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "startedAt": "2026-12-10T02:59:50.406Z",
+  "scope": "Real UI rejection of oversized installations and new drafts, plus an explicit mocked oversized File proving no content read.",
+  "files": {
+    "app.js": "73ff674481d89500aa9ecc9150b07290a1e677c65fdb13b5d95fb6c06801b865",
+    "src/storage.js": "7667bfd6b54c21eb11befdaf90c154f6d9df96085231c85f44aec4f29f9c4250",
+    "src/textile.js": "1f598f022bcecba262fadbdde5390a7294ec947b452ec41c8f6837302e3c7e22",
+    "src/renderer.js": "228a2aca66e2a7d39d1cf15345e5c33a3aa26b1948fcf6625afd57110b887186"
+  },
+  "checks": [
+    {
+      "name": "null-art import cannot exceed capacity through its fallback-created draft",
+      "status": "failed",
+      "error": "Null-art fallback was accepted above the aggregate capacity"
+    },
+    {
+      "name": "a small valid null-art import creates its normal default draft",
+      "status": "passed",
+      "details": {
+        "artId": "textile-2ae0b4cc",
+        "total": 6144,
+        "manufactured": 0,
+        "sourceDemo": "first",
+        "demo": "first",
+        "collection": 0
+      }
+    },
+    {
+      "name": "capacity rejection paths leave the browser healthy",
+      "status": "passed",
+      "details": {
+        "errors": 0,
+        "renderer": {
+          "camera": {
+            "position": [
+              82.00000000000003,
+              86.99999999999999,
+              119.00000000000003
+            ],
+            "target": [
+              0,
+              0,
+              8
+            ],
+            "mode": "all",
+            "view": "exterior"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "low",
+          "qualityRequested": "low",
+          "tracedEdges": [],
+          "carrierPositions": [],
+          "work": {
+            "assetsBuilt": 1,
+            "graphBuilds": 3,
+            "graphUpdates": 6,
+            "trafficUploads": 6,
+            "localTrafficUploads": 0,
+            "textureUploads": 0,
+            "labelUpdates": 4
+          },
+          "residentAssets": [
+            "observatory"
+          ],
+          "clothTexture": null,
+          "drawCalls": 7,
+          "triangles": 984,
+          "points": 2400,
+          "geometries": 30,
+          "textures": 1,
+          "programs": 7,
+          "frameMedianMs": 16.700000000000045,
+          "frameP95Ms": 2766.5999999999985,
+          "frameSamples": 30
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "fixture": {
+    "bytes": 43531962,
+    "sha256": "13a2a73a31bb08e113df0c213abbbfd1dca007c7536b4cc960bad4e083cf66b3"
+  },
+  "draftFixtureBytes": 43935641,
+  "nullImportObservation": {
+    "before": {
+      "stateSha256": "9b867104687ecc96d3eecb53111a6731fd703fc736df3f2ef3ea616738c73554",
+      "tick": 6,
+      "demo": "woven",
+      "vessels": 96,
+      "artId": "textile-5f520562",
+      "title": "Woven in One Piece",
+      "manufactured": 0,
+      "collection": [],
+      "selectedMotif": null,
+      "undo": 0,
+      "redo": 0,
+      "paused": true,
+      "mode": "observatory"
+    },
+    "after": {
+      "stateSha256": "e1ba0ade89e3ff9265842c79867ed32151fa6413e2228d9ff304e91f9bd8cdc1",
+      "tick": 36000,
+      "demo": "thousand",
+      "vessels": 1000,
+      "artId": "textile-faa06f36",
+      "title": "Woven in One Piece",
+      "manufactured": 0,
+      "collection": [
+        "textile-28968ae",
+        "textile-569d3a9",
+        "textile-8c1d9d2c"
+      ],
+      "selectedMotif": null,
+      "undo": 1,
+      "redo": 0,
+      "paused": true,
+      "mode": "all"
+    },
+    "message": "Configuration imported and validated."
+  },
+  "completedAt": "2026-12-10T03:00:09.669Z",
+  "summary": {
+    "passed": 2,
+    "failed": 1
+  }
+}

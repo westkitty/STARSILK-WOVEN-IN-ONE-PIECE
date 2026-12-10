@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "86648b5806e12667ac5f91136f874e3ca3323b93",
+  "sourceSha256": "b98db9a33480b153b59dc58ebcacccff385e244069d84309079ab87ded00087d",
+  "description": "Twenty released-state oracles: all five demos, four seeds, 480 ticks, live suspension/restoration/retirement/reconnection, capacity changes and commissioning.",
+  "cases": [
+    {
+      "demo": "first",
+      "seed": 1,
+      "ticks": 480,
+      "sha256": "c783fabd2ab347a1251523ca7c1132f16415d8f50ee01f8ab379add7713c2f85",
+      "arrivals": 1,
+      "departures": 3
+    },
+    {
+      "demo": "first",
+      "seed": 73,
+      "ticks": 480,
+      "sha256": "ab59cb6e62479e47501aab775b87da732accbe440c528b2b48d41b7ddfa59810",
+      "arrivals": 1,
+      "departures": 3
+    },
+    {
+      "demo": "first",
+      "seed": 879,
+      "ticks": 480,
+      "sha256": "669812a19fbd769cef27f09516893777f6e0bd92b1ca440d0fc3f0792da5f789",
+      "arrivals": 1,
+      "departures": 3
+    },
+    {
+      "demo": "first",
+      "seed": 4294967295,
+      "ticks": 480,
+      "sha256": "06dce46c999e85fc367d6c87f802215d59a7cb16a9165e60f9e547326ebadfa9",
+      "arrivals": 1,
+      "departures": 3
+    },
+    {
+      "demo": "interchange",
+      "seed": 1,
+      "ticks": 480,
+      "sha256": "6301811b91431b51082486ee2d83558b7cff13dbb2ef61358c06533c99248133",
+      "arrivals": 74,
+      "departures": 213
+    },
+    {
+      "demo": "interchange",
+      "seed": 73,
+      "ticks": 480,
+      "sha256": "2633fb635d087dad65cb12977a8c27d44bfb501dfd7d394ededd51c47287d7ba",
+      "arrivals": 63,
+      "departures": 194
+    },
+    {
+      "demo": "interchange",
+      "seed": 879,
+      "ticks": 480,
+      "sha256": "7c0cb9dadda0ec0d2c29d94df2505cc66344d6cfc2d788554f4f8378cd6d227d",
+      "arrivals": 85,
+      "departures": 209
+    },
+    {
+      "demo": "interchange",
+      "seed": 4294967295,
+      "ticks": 480,
+      "sha256": "623386d4b67a9cb4de4e503c4f7f3bef274bb49e5d5025d2a9e57181717d1d47",
+      "arrivals": 84,
+      "departures": 218
+    },
+    {
+      "demo": "thousand",
+      "seed": 1,
+      "ticks": 480,
+      "sha256": "ad5a1235ea584d2725b0add52b1a56277484cf6dca2e801aaf39f42f615adfbe",
+      "arrivals": 658,
+      "departures": 2846
+    },
+    {
+      "demo": "thousand",
+      "seed": 73,
+      "ticks": 480,
+      "sha256": "186f9807a7ba54146dcb0d0a1d15a4bec7cba9ee9bb5640db58b18503f89722e",
+      "arrivals": 686,
+      "departures": 2889
+    },
+    {
+      "demo": "thousand",
+      "seed": 879,
+      "ticks": 480,
+      "sha256": "37c8866d4709075abfc44b4fe0b8440e3b7608b0109fcb11fe43fcccd89a9a4c",
+      "arrivals": 667,
+      "departures": 2822
+    },
+    {
+      "demo": "thousand",
+      "seed": 4294967295,
+      "ticks": 480,
+      "sha256": "af9b13babf3c4c10c1f41f46c0b9f065a7094e5ea88430a83bda2b7155f2e05f",
+      "arrivals": 667,
+      "departures": 2867
+    },
+    {
+      "demo": "silence",
+      "seed": 1,
+      "ticks": 480,
+      "sha256": "33435a2528ac6682e864b74f0c9f21c3c9bfd5d6418f9dc2be39a2fd889ae0b6",
+      "arrivals": 4,
+      "departures": 7
+    },
+    {
+      "demo": "silence",
+      "seed": 73,
+      "ticks": 480,
+      "sha256": "a858b7269e9bd69867c2977058867bddd2d069bf7bc039c123a50e8d6268f391",
+      "arrivals": 0,
+      "departures": 0
+    },
+    {
+      "demo": "silence",
+      "seed": 879,
+      "ticks": 480,
+      "sha256": "268c5a5389a236faec762324998f3293190a0d8ca45480d99904109a5ca6ef17",
+      "arrivals": 0,
+      "departures": 0
+    },
+    {
+      "demo": "silence",
+      "seed": 4294967295,
+      "ticks": 480,
+      "sha256": "11c2d367b4c296e3e6068ae3c98914d20bcd59291a4ba54cc147f065cedc9e2a",
+      "arrivals": 6,
+      "departures": 8
+    },
+    {
+      "demo": "woven",
+      "seed": 1,
+      "ticks": 480,
+      "sha256": "8fa0e35bb06dc50138fa0e52ae8245d0c1af3502b192c9bfd70c3db9b6dbca3f",
+      "arrivals": 87,
+      "departures": 347
+    },
+    {
+      "demo": "woven",
+      "seed": 73,
+      "ticks": 480,
+      "sha256": "c9d44bbe8a3b223057636ed82949b8f1f7ad5e32a40576f55d9afc2cf729d341",
+      "arrivals": 82,
+      "departures": 349
+    },
+    {
+      "demo": "woven",
+      "seed": 879,
+      "ticks": 480,
+      "sha256": "501c1d9ab1662c9fd68f13b4fa9643e86a05392b7bd7dbce4ec8afd6a844e49e",
+      "arrivals": 96,
+      "departures": 360
+    },
+    {
+      "demo": "woven",
+      "seed": 4294967295,
+      "ticks": 480,
+      "sha256": "1daced4255f5fbe2483358efa700313635f993e686aebba9fe2a85789fb080d6",
+      "arrivals": 84,
+      "departures": 353
+    }
+  ]
+}

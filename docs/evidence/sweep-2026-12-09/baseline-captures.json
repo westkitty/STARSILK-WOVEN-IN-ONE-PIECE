@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "suite": "comparison-captures",
+  "startedAt": "2026-12-10T02:43:23.549Z",
+  "scope": "Built static application in a real headless Chromium with WebGL2. Software rendering in CI is not a physical-device performance result.",
+  "interactionPolicy": "Actual UI import of a previously exported session creates matching before/after scenes. No simulation mutation hooks; native browser screenshots.",
+  "browser": {
+    "version": "158.0.8127.0",
+    "headless": true,
+    "renderer": "Chromium software WebGL2",
+    "desktopViewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "mobileViewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "files": {
+    "index.html": "e6a9f55a0bb5cd6f31dfb53d6a13f415dc02359ea54fe8326bf977adcd163aca",
+    "app.js": "423a66a3f9102860ccab8503b96920cac8c5c3294e1a35815df304bde2b92583",
+    "styles.css": "193d7f317c03ef4a248e156df37743a7618c7b10a2ddd48b222db6d3bd8084f3",
+    "src/canon.js": "4bbbbd13a88f9e0cf53e96e74d156287035ecf13e8895cd35715b5e698e88560",
+    "vendor/three.module.js": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+    "vendor/three.core.js": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+    "vendor/OrbitControls.js": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c",
+    "src/panels.js": "48a72aa15fc31630a8a66cfe691fe10938b64e8e647ae6c8766ef3000a60ca86",
+    "src/renderer.js": "54c15996303185ca74cf69c330b62556583a5b541fda6ce0e9e024a34e4608cd",
+    "src/environments.js": "b4dcaa069041879b1e9c66ff286cef710818d0ab3153fcca1f8a1bf3e284e758",
+    "src/simulation.js": "b98db9a33480b153b59dc58ebcacccff385e244069d84309079ab87ded00087d",
+    "src/textile.js": "45aaea58646d1c5b5d945628a932ee7cbf90604725c3118db081db0d17d292b1",
+    "src/audio.js": "78c4e2306868af6351fe75b15cbbd0324107751e4aa5363cde41045b92e243b8",
+    "src/storage.js": "6274b332121112831f171aab3b65c1b20f28472966912d89d146b87657e91362"
+  },
+  "checks": [
+    {
+      "name": "controlled desktop observatory and collection captures",
+      "status": "passed",
+      "durationMs": 38320,
+      "details": {
+        "initialRenderer": {
+          "camera": {
+            "position": [
+              67,
+              34.000000000000014,
+              85.00000000000004
+            ],
+            "target": [
+              5,
+              13.000000000000002,
+              0
+            ],
+            "mode": "observatory",
+            "view": "exterior"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "medium",
+          "qualityRequested": "auto",
+          "tracedEdges": [],
+          "carrierPositions": [
+            0,
+            0,
+            0
+          ],
+          "drawCalls": 206,
+          "triangles": 52604,
+          "points": 14400,
+          "geometries": 72,
+          "textures": 1,
+          "programs": 8,
+          "frameMedianMs": 16.69999999999999,
+          "frameP95Ms": 183.342,
+          "frameSamples": 30
+        },
+        "collection": [
+          {
+            "id": "textile-7de5c94f",
+            "title": "Journey journey-00117"
+          },
+          {
+            "id": "textile-65bb2622",
+            "title": "Woven in One Piece"
+          }
+        ],
+        "selected": "textile-65bb2622",
+        "finalRenderer": {
+          "camera": {
+            "position": [
+              0,
+              18.999999999999996,
+              60
+            ],
+            "target": [
+              0,
+              19.999999999999996,
+              -17
+            ],
+            "mode": "exhibition",
+            "view": "exterior"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "low",
+          "qualityRequested": "auto",
+          "threadWindow": {
+            "startCol": 0,
+            "startRow": 0,
+            "columns": 16,
+            "rows": 20
+          },
+          "tracedEdges": [],
+          "carrierPositions": [
+            0,
+            0,
+            0
+          ],
+          "drawCalls": 34,
+          "triangles": 17068,
+          "points": 0,
+          "geometries": 41,
+          "textures": 4,
+          "programs": 10,
+          "frameMedianMs": 33.20000000000073,
+          "frameP95Ms": 433.2999999999993,
+          "frameSamples": 359
+        }
+      }
+    },
+    {
+      "name": "controlled 390\u00d7844 mobile observatory capture",
+      "status": "passed",
+      "durationMs": 13712,
+      "details": {
+        "width": {
+          "width": 390,
+          "scroll": 390
+        },
+        "renderer": {
+          "camera": {
+            "position": [
+              72,
+              37,
+              107.99999999999999
+            ],
+            "target": [
+              7,
+              14,
+              0
+            ],
+            "mode": "observatory",
+            "view": "exterior"
+          },
+          "renderer": "WebGL2",
+          "three": "187",
+          "quality": "low",
+          "qualityRequested": "auto",
+          "tracedEdges": [],
+          "carrierPositions": [
+            0,
+            0,
+            0
+          ],
+          "drawCalls": 191,
+          "triangles": 52280,
+          "points": 2400,
+          "geometries": 69,
+          "textures": 1,
+          "programs": 8,
+          "frameMedianMs": 150,
+          "frameP95Ms": 3499.0240000001863,
+          "frameSamples": 29
+        }
+      }
+    },
+    {
+      "name": "comparison capture browser health",
+      "status": "passed",
+      "durationMs": 0,
+      "details": {
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "assetFailures": 0
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "observatory",
+      "file": "observatory.jpg (temporary evidence)",
+      "sha256": "80a46fcde5ce2aa55c28ef1b8dfbb719e6bd76d3164a272e75356f6fe3d3d866",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "review": "Pixels inspected: instrument rings, observatory architecture, text and controls render. No blank canvas."
+    },
+    {
+      "name": "loom",
+      "file": "loom.jpg (temporary evidence)",
+      "sha256": "dc09a20517c4323437c5a7056ab2e1e3368647f23dbdd7e30f734c665f796b38",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "review": "Pixels inspected: manufactured textile and full loom render; baseline panel begins scrolled, clipping its title beneath sticky header."
+    },
+    {
+      "name": "exhibition",
+      "file": "exhibition.jpg (temporary evidence)",
+      "sha256": "9429e6f31d3860c5784a5b6f66c84935b7f94df027b92f30ba3d41946570015f",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "review": "Pixels inspected: two works present, latest work centered; provenance controls visible."
+    },
+    {
+      "name": "mobile-observatory",
+      "file": "mobile-observatory.jpg (temporary evidence)",
+      "sha256": "f115e27b103b432a47ff6b71a0573305fa5166252779e927df57c0114c0daf89",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "review": "Pixels inspected at390\u00d7844: readable intro and seven navigation targets, no horizontal overflow."
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "assetFailures": [],
+  "resourceCycles": [],
+  "limitations": [
+    "No physical iOS, Android, Safari or Firefox device was available.",
+    "Audible output is checked by Web Audio state and bounded voice accounting; no human listening assessment is claimed.",
+    "Camera and touch checks use real browser input; screenshot review is recorded separately."
+  ],
+  "harnessSha256": "770d5aafd55ce24934c873ff762a3e4e4e86398c57a6b0460b4acb795d5ecfd9",
+  "completedAt": "2026-12-10T02:44:18.254Z",
+  "summary": {
+    "passed": 3,
+    "failed": 0
+  },
+  "status": "passed"
+}
