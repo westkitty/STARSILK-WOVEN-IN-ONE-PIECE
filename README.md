@@ -6,9 +6,9 @@ Construct a connection. Follow the journey it makes possible. Manufacture a text
 
 Woven in One Piece is an experimental browser instrument linking a transportation graph, persistent vessel journeys and procedural woven artwork. Its observatory, anchor foundry, travel scenes, archive, loom and exhibition read the same underlying state. The artistic textile is ordinary manufactured cloth. It is **not literal Starsilk**.
 
-[Experience destination](https://westkitty.github.io/STARSILK-WOVEN-IN-ONE-PIECE/) · [Repository](https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE) · [Evidence](EVIDENCE.md) · [Feature status](FEATURE_MATRIX.md)
+[Open the experience](https://westkitty.github.io/STARSILK-WOVEN-IN-ONE-PIECE/) · [Repository](https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE) · [Evidence](EVIDENCE.md) · [Feature status](FEATURE_MATRIX.md)
 
-**Current status:** validated implementation ready for publication. All 55 JavaScript tests, seven Python application/packaging checks and the complete build pass. The real Chromium/WebGL2 suite passed 22 scenarios; targeted final-source checks and visual readbacks resolved all subsequent findings. Repository Pages configuration is checked separately during deployment. See [evidence and release state](EVIDENCE.md).
+**Current status:** published and verified. The application checkpoint `fb0ce500d8adce48a420acdf2daf2cf524c1e2da` passed both GitHub workflows, and the public build identity matched it. All 17 deployed application files matched the tested build byte for byte. The hosted controls completed the connection → arrival → textile → exhibition → same vessel path. All 55 JavaScript tests, seven local Python checks and the complete build pass; the full WebGL2 suite passed 22 scenarios, with subsequent focused findings resolved. See [evidence and release state](EVIDENCE.md) for the exact proof scopes, including the hosted cloud browser's disabled WebGL.
 
 ## Begin with one connection
 

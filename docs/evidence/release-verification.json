@@ -1,0 +1,161 @@
+{
+  "url": "https://westkitty.github.io/STARSILK-WOVEN-IN-ONE-PIECE/",
+  "build": {
+    "project": "starsilk-woven-in-one-piece",
+    "version": "0.1.0",
+    "commit": "fb0ce500d8adce48a420acdf2daf2cf524c1e2da",
+    "three": "0.187.0"
+  },
+  "files": [
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "styles.css",
+      "bytes": 16290,
+      "sha256": "193d7f317c03ef4a248e156df37743a7618c7b10a2ddd48b222db6d3bd8084f3",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "index.html",
+      "bytes": 5977,
+      "sha256": "e6a9f55a0bb5cd6f31dfb53d6a13f415dc02359ea54fe8326bf977adcd163aca",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1066,
+      "sha256": "f746b4984b42edec23f7f8a0ee4a4f4b9f0c295196db4761e38cb61fdef72604",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "app.js",
+      "bytes": 36610,
+      "sha256": "423a66a3f9102860ccab8503b96920cac8c5c3294e1a35815df304bde2b92583",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "src/panels.js",
+      "bytes": 32486,
+      "sha256": "48a72aa15fc31630a8a66cfe691fe10938b64e8e647ae6c8766ef3000a60ca86",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "src/audio.js",
+      "bytes": 11098,
+      "sha256": "78c4e2306868af6351fe75b15cbbd0324107751e4aa5363cde41045b92e243b8",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "src/storage.js",
+      "bytes": 12839,
+      "sha256": "6274b332121112831f171aab3b65c1b20f28472966912d89d146b87657e91362",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "src/renderer.js",
+      "bytes": 31376,
+      "sha256": "54c15996303185ca74cf69c330b62556583a5b541fda6ce0e9e024a34e4608cd",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "src/textile.js",
+      "bytes": 33955,
+      "sha256": "45aaea58646d1c5b5d945628a932ee7cbf90604725c3118db081db0d17d292b1",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "src/environments.js",
+      "bytes": 28910,
+      "sha256": "b4dcaa069041879b1e9c66ff286cef710818d0ab3153fcca1f8a1bf3e284e758",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "src/canon.js",
+      "bytes": 8446,
+      "sha256": "4bbbbd13a88f9e0cf53e96e74d156287035ecf13e8895cd35715b5e698e88560",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "src/simulation.js",
+      "bytes": 32638,
+      "sha256": "b98db9a33480b153b59dc58ebcacccff385e244069d84309079ab87ded00087d",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "vendor/THREE-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "vendor/OrbitControls.js",
+      "bytes": 40918,
+      "sha256": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "vendor/three.module.js",
+      "bytes": 658900,
+      "sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "vendor/three.core.js",
+      "bytes": 1474799,
+      "sha256": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+      "matchesLocalBuild": true
+    }
+  ],
+  "allMatch": true,
+  "recordedAtUtc": "2026-12-10T02:25:26.704786+00:00",
+  "applicationCommit": "fb0ce500d8adce48a420acdf2daf2cf524c1e2da",
+  "branch": "main",
+  "localAndRemoteTree": "e4ae1d08331386c6d7c4ddb1f966b0f103bd442a",
+  "validationRun": {
+    "id": 48455914150,
+    "conclusion": "success",
+    "url": "https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE/actions/runs/48455914150"
+  },
+  "deploymentRun": {
+    "id": 48455914116,
+    "conclusion": "success",
+    "url": "https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE/actions/runs/48455914116",
+    "buildJob": 148843817308,
+    "deployJob": 148843932941,
+    "configuration": "success",
+    "artifactUpload": "success",
+    "actualDeployment": "success"
+  },
+  "hostedBrowser": {
+    "method": "Cloud browser, actual semantic UI controls and visible accessibility readbacks",
+    "url": "https://westkitty.github.io/STARSILK-WOVEN-IN-ONE-PIECE/",
+    "publicBuildIdentityMatched": true,
+    "webgl": "Disabled by the cloud browser; designed graphics fallback displayed",
+    "expectedGraphicsErrors": "WebGL context could not be created; GL_VENDOR and GL_RENDERER reported Disabled",
+    "observedSteps": [
+      "Begin with one connection opened the foundry with two anchors, zero operational corridors and zero arrivals.",
+      "Commission this connection and 12x simulation speed produced one operational corridor and a real passenger arrival.",
+      "The journey manifest followed vessel-00100 from Study 01 to Study 02 and displayed reorientation.",
+      "Weave this vessel completed journeys captured journey-00101 from vessel-00100; initial manufacturing was zero of 6144 crossings.",
+      "Install in exhibition became available after manufacture and added Journey journey-00101, one recorded motif, captured tick 330.",
+      "Return through this woven relationship returned to vessel-00100 with the explicit recorded journey-00101 association.",
+      "Returned to the observatory, paused the simulation and retained the live tab for review."
+    ],
+    "result": "passed",
+    "scope": "Hosted build identity and semantic interaction, not hosted 3D/GPU proof"
+  },
+  "renderedEvidence": {
+    "source": "Local Chromium 158 WebGL2 tests and inspected native screenshots",
+    "report": "browser-qa.json",
+    "screenshots": [
+      "observatory.jpg",
+      "exhibition.jpg"
+    ],
+    "sameRuntimeFilesAsHosted": true
+  },
+  "laterDocumentationCommit": "This evidence is committed after the tested application checkpoint. It does not alter runtime files. Any subsequent deployment must read back its own build.json identity."
+}

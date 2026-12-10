@@ -62,12 +62,20 @@ The historical Syrin exhibit cannot manufacture an operational solution. The Sie
 
 ## Release and hosted verification
 
-Publication is the next step after this validated checkpoint. The release engineer records the actual code SHA and matching workflow result here after the attempt; no successful live deployment is inferred from a push.
+**Verified application checkpoint:** `fb0ce500d8adce48a420acdf2daf2cf524c1e2da` on `main`.
 
-The starter's original [Pages run 48449204541](https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE/actions/runs/48449204541) failed at `configure-pages@v5` with a Pages site lookup 404. It is evidence about the baseline, not the new application. The new workflow builds, validates and uploads the complete artifact before checking Pages configuration in the deployment job.
+- [Validation run 48455914150](https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE/actions/runs/48455914150): **success**.
+- [Pages run 48455914116](https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE/actions/runs/48455914116): **success**, including complete artifact upload, Pages configuration and deployment.
+- [Public experience](https://westkitty.github.io/STARSILK-WOVEN-IN-ONE-PIECE/) and [build identity](https://westkitty.github.io/STARSILK-WOVEN-IN-ONE-PIECE/build.json): opened successfully; the observed build commit matched the application checkpoint.
+- All **17 deployed application files** were downloaded and compared by SHA-256 with the tested local build; every file matched. Exact hashes and observations are retained in [release-verification.json](docs/evidence/release-verification.json).
+- Actual hosted controls commissioned the first connection, produced a real passenger arrival, captured `journey-00101` from `vessel-00100`, manufactured and installed the textile, then returned through that woven relationship to the same vessel.
 
-Required repository setting: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The standard workflow token cannot enable a missing Pages site. A new release run must be checked rather than assuming this old failure still describes the current provider state.
+The hosted cloud browser explicitly reports WebGL as disabled. It displayed the designed graphics fallback and completed the interaction path through semantic controls. Its expected WebGL context errors are recorded separately from the successful local WebGL2 tests; no hosted 3D screenshot or hosted GPU-performance claim is made. The public runtime files are byte-identical to the locally rendered and visually inspected build.
+
+This release record is committed after the application checkpoint without changing runtime code. Its later documentation commit triggers another normal Pages deployment; live `build.json` remains the authoritative current deployment identity.
+
+The starter's original [Pages run 48449204541](https://github.com/westkitty/STARSILK-WOVEN-IN-ONE-PIECE/actions/runs/48449204541) failed with a site lookup 404. The new release's successful configuration and deployment supersede that historical blocker. No additional account sign-in or Pages permission change was needed for this release.
 
 ## Practical limits
 
-The atlas and local scenes are bounded procedural compositions. Observation uses staged coordinate frames instead of a continuous physically scaled universe. Textile drape is analytic; actual interlacing and manufacture are explicit persistent data. Transportation models capacity, routing, journeys and local activity rather than an entire society. Twelve save slots, twelve installed works, bounded histories and explicit import limits are deliberate constraints. No actual-device or hosted runtime claim is made without its own evidence.
+The atlas and local scenes are bounded procedural compositions. Observation uses staged coordinate frames instead of a continuous physically scaled universe. Textile drape is analytic; actual interlacing and manufacture are explicit persistent data. Transportation models capacity, routing, journeys and local activity rather than an entire society. Twelve save slots, twelve installed works, bounded histories and explicit import limits are deliberate constraints. Physical-device rendering, human listening quality and a one-hour endurance session remain unverified. Hosted control execution and local rendered execution retain their separate evidence scopes.

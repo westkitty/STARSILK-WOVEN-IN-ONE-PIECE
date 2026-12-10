@@ -22,7 +22,7 @@ Create two valid nodes; commission a connection; dispatch a vessel through all n
 
 ## Current state
 
-VALIDATED_READY_TO_PUBLISH. The current 55 JavaScript tests pass (19 simulation, 22 textile, 11 persistence, three audio). Seven Python checks and the complete static build pass; optional Ruby/Psych parsing is skipped locally, while both workflow YAML files were independently parsed with PyYAML.
+RELEASED_VERIFIED at application checkpoint `fb0ce500d8adce48a420acdf2daf2cf524c1e2da`. The current 55 JavaScript tests pass (19 simulation, 22 textile, 11 persistence, three audio). Seven Python checks and the complete static build pass; optional Ruby/Psych parsing is skipped locally, while both workflow YAML files were independently parsed with PyYAML.
 
 Real Chromium158/WebGL2 exercised 22 full scenarios. Focused final-source repairs and final visual readbacks leave zero unresolved failures. The current built runtime matches the latest recorded visual-run hashes. See `docs/evidence/browser-qa.json`, `docs/evidence/validation.txt` and `docs/evidence/simulation-benchmark.json`.
 
@@ -30,7 +30,9 @@ Important repaired invariants: exact source arrival identity across demo resets;
 
 ## Release boundary
 
-The current commission explicitly authorizes publishing this repository's `main`. Inspect the final diff, publish without force, and observe the exact matching CI and deployment runs. The starter's original Pages run failed at site configuration. New code publication must be followed by a fresh deployment readback and public build-identity check; otherwise record the precise blocker.
+The current commission explicitly authorizes publishing this repository's `main`. The application was published without force after comparing local and remote tree identity and guarding the expected branch head. Validation run 48455914150 and Pages run 48455914116 succeeded. Public build identity matched the application checkpoint, all 17 deployed application files matched the tested build, and the hosted controls completed the full causal round trip. See `docs/evidence/release-verification.json`.
+
+The hosted cloud browser has WebGL disabled; its successful semantic-control path is distinct from local WebGL2 visual evidence. The old starter Pages configuration failure is no longer active. This subsequent documentation record does not change runtime files. For future publication, observe the new matching workflows and read back the public build identity again.
 
 The Pages configuration action is in the deploy job, after complete artifact validation and upload. Do not change source repositories or private reference sharing. Do not claim successful Pages publication from push or artifact upload alone.
 

@@ -174,3 +174,11 @@ The completed Chromium158/WebGL2 full suite passed 22 scenarios. Focused source 
 Close thread inspection now uses two instanced batches and shows the selected global cell neighborhood. The carrier physically translates before unfolding; the newest work is centrally mounted. Three representative final scene cycles retained identical GPU resource counts. The CPU-only 1,000-vessel benchmark averaged1.48ms per fixed tick in this environment; no physical-device frame rate is implied.
 
 The application is validated for publication. The release engineer must still record the actual pushed SHA, matching Actions outcome and public build identity, or the exact provider/configuration blocker. The earlier starter failure is not evidence of the new release outcome.
+
+### 2026-12-09 · Published and publicly verified
+
+Application checkpoint `fb0ce500d8adce48a420acdf2daf2cf524c1e2da` was published to the verified `main` after exact local/remote tree comparison and an expected-head-guarded, non-force update. Validation run 48455914150 and Pages run 48455914116 both succeeded, including Pages configuration and actual deployment. The historical starter configuration failure is superseded.
+
+The public build identity matched this application commit. All 17 hosted application files matched the tested local artifact by SHA-256. The public controls commissioned a corridor, produced the first passenger arrival, captured `journey-00101` from `vessel-00100`, manufactured and installed its textile, and returned to that same vessel. The cloud browser explicitly disables WebGL; it exercised the designed semantic fallback. Local WebGL2 tests and inspected screenshots remain the source of rendered-scene evidence. These scopes must not be merged into an unobserved hosted GPU claim.
+
+Exact release observations and deployed-file hashes are in `docs/evidence/release-verification.json`. This ledger entry is a later documentation-only checkpoint. Future deployments must verify their own final SHA through public `build.json`.

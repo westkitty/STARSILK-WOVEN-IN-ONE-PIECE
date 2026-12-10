@@ -26,6 +26,6 @@ Domain execution and browser proof are separate. See [EVIDENCE.md](EVIDENCE.md) 
 | Final presentation and cancellation | Full sequence + full-pool regression | Actual vessel and exact journey; separate reduced-motion behavior. |
 | Adaptive quality and resource cleanup | Browser and measured repeated cycles | No physical-device frame-rate promise. |
 | Complete static production artifact | Build/module/hash tests | Includes all modules and pinned local Three.js; no runtime CDN. |
-| GitHub Pages publication | Awaiting release attempt | Must verify new workflow and public build SHA independently. |
+| GitHub Pages publication | Both workflows passed; public build SHA and all 17 runtime files matched | Hosted controls completed the causal round trip; cloud-browser WebGL is disabled, while separate local WebGL2 rendering passed. |
 
 All player coordinates, durations, capacities, populations and routes are experimental. No private reference artwork is distributed. The scene scale and cloth folds are bounded approximations, while graph, journey and crossing state are actual data.
